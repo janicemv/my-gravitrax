@@ -341,3 +341,22 @@ msgstr "Próxima"
 #, python-format
 msgid "Everything here comes from %(link)s, by %(author)s"
 msgstr "Tudo aqui vem da %(link)s, por %(author)s"
+
+msgid "Favorite"
+msgstr "Favoritar"
+
+msgid "My favorites"
+msgstr "Minhas favoritas"
+
+msgid "All favorites"
+msgstr "Todas as favoritas"
+
+msgid "No favorites yet. Tap the heart on a track to keep it here."
+msgstr "Nenhuma favorita ainda. Toque no coração de uma track para guardá-la aqui."
+
+msgid "None of your favorites match these filters."
+msgstr "Nenhuma das suas favoritas combina com esses filtros."
+
+#, python-format
+msgid "Favorite: %(title)s"
+msgstr "Favoritar: %(title)s"

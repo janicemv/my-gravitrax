@@ -54,6 +54,33 @@ for (const image of document.querySelectorAll(".cover img")) {
   if (image.complete && !image.naturalWidth && image.currentSrc) replaceBroken(image);
 }
 
+// Hearts fill in right away and go back if saving fails.
+for (const form of document.querySelectorAll("[data-favorite]")) {
+  const button = form.querySelector("button");
+  const show = (on) => {
+    button.setAttribute("aria-pressed", on);
+    button.value = on ? "0" : "1";
+  };
+  let busy = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    busy = true;
+    const wanted = button.value === "1";
+    const body = new FormData(form);
+    body.set("favorite", button.value);
+    show(wanted);
+    try {
+      const response = await fetch(form.action, { method: "POST", body, keepalive: true, headers: { Accept: "application/json" } });
+      if (!response.ok || response.redirected) throw new Error(response.status);
+    } catch {
+      show(!wanted);
+      say(toast.dataset.saveFailed);
+    }
+    busy = false;
+  });
+}
+
 // YouTube videos play in place. The player loads only after a tap, so a page
 // with many tracks stays light, and one video plays at a time.
 let playing = null;

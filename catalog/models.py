@@ -214,3 +214,14 @@ class OwnedSet(models.Model):
 
     def __str__(self):
         return f"{self.quantity} × {self.gravi_set}"
+
+
+class FavoriteTrack(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="favorite_tracks")
+    track = models.ForeignKey(Track, on_delete=models.CASCADE, related_name="favorites")
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "track"], name="unique_favorite_track")]
+
+    def __str__(self):
+        return f"{self.user} ♥ {self.track}"

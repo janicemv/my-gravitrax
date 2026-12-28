@@ -8,6 +8,10 @@ class QuantityForm(forms.Form):
     quantity = forms.IntegerField(min_value=0, max_value=MAX_SETS_OWNED)
 
 
+class FavoriteForm(forms.Form):
+    favorite = forms.TypedChoiceField(choices=[("1", ""), ("0", "")], coerce=lambda value: value == "1")
+
+
 class SetFilterForm(forms.Form):
     q = forms.CharField(required=False, max_length=80)
     line = forms.ChoiceField(required=False, choices=[("", _("All lines")), *Line.choices])
@@ -31,6 +35,7 @@ class TrackFilterForm(forms.Form):
 
     q = forms.CharField(required=False, max_length=80)
     buildable = forms.BooleanField(required=False)
+    favorites = forms.BooleanField(required=False)
     line = forms.ChoiceField(required=False, choices=LINES)
     sort = forms.ChoiceField(required=False, choices=SORTS)
 

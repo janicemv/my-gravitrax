@@ -4,6 +4,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 from django.db import transaction
+from django.db.models import F
 
 from .models import GraviSet, OwnedSet, Piece, PieceCategory, SetCategory, SetPiece, Track, TrackPiece
 
@@ -34,6 +35,23 @@ def pick_covers(sets):
     }
 
 
+def follow_moved_tracks(items):
+    """Give saved tracks the row they have now, so favorites follow the track and not the row.
+
+    Tracks are recognized by app code. The ones that left the sheet stay out of the way,
+    on rows past its end, until they are deleted.
+    """
+    rows = {item["app_code"]: item["source_row"] for item in items if item["app_code"]}
+    saved = dict(Track.objects.values_list("source_row", "app_code"))
+    if all(rows.get(code) == row for row, code in saved.items() if code):
+        return
+    past_the_end = max([*saved, *rows.values()]) + 1
+    Track.objects.update(source_row=F("source_row") + past_the_end)
+    for row, code in saved.items():
+        if code in rows:
+            Track.objects.filter(source_row=row + past_the_end).update(source_row=rows.pop(code))
+
+
 @transaction.atomic
 def load(data):
     piece_categories = upsert(PieceCategory, "slug", data["piece_categories"])
@@ -52,6 +70,7 @@ def load(data):
         for s in data["sets"] for slug, count in s["contents"].items()
     )
 
+    follow_moved_tracks(data["tracks"])
     tracks = upsert(Track, "source_row", [
         {k: v for k, v in t.items() if k not in ("contents", "marbles")}
         | {

@@ -6,6 +6,7 @@ app_name = "catalog"
 urlpatterns = [
     path("", views.track_list, name="track_list"),
     path("tracks/<int:pk>/", views.track_detail, name="track_detail"),
+    path("tracks/<int:pk>/favorite/", views.set_favorite, name="set_favorite"),
     path("sets/", views.set_list, name="set_list"),
     path("sets/<slug:slug>/", views.set_detail, name="set_detail"),
     path("sets/<slug:slug>/quantity/", views.set_quantity, name="set_quantity"),

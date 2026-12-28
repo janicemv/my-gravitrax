@@ -342,3 +342,22 @@ msgstr "Volgende"
 #, python-format
 msgid "Everything here comes from %(link)s, by %(author)s"
 msgstr "Alles hier komt uit %(link)s, door %(author)s"
+
+msgid "Favorite"
+msgstr "Favoriet"
+
+msgid "My favorites"
+msgstr "Mijn favorieten"
+
+msgid "All favorites"
+msgstr "Alle favorieten"
+
+msgid "No favorites yet. Tap the heart on a track to keep it here."
+msgstr "Nog geen favorieten. Tik op het hartje bij een baan om die hier te bewaren."
+
+msgid "None of your favorites match these filters."
+msgstr "Geen van je favorieten past bij deze filters."
+
+#, python-format
+msgid "Favorite: %(title)s"
+msgstr "Favoriet: %(title)s"

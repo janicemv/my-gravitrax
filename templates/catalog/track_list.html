@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% load i18n icons %}
-{% block head_title %}{% translate 'Tracks to build' %}{% endblock %}
+{% block head_title %}{% if filters.favorites %}{% translate 'My favorites' %}{% else %}{% translate 'Tracks to build' %}{% endif %}{% endblock %}
 {% block content %}
-<h1>{% translate 'Tracks to build' %}</h1>
+<h1>{% if filters.favorites %}{% translate 'My favorites' %}{% else %}{% translate 'Tracks to build' %}{% endif %}</h1>
 <form class="filters" method="get" data-filters>
+  {% if filters.favorites %}<input type="hidden" name="favorites" value="1">{% endif %}
   <label class="switch hero"><input type="checkbox" name="buildable" value="1" {% if filters.buildable %}checked{% endif %}><span>{% translate 'Only what I can build with my sets' %}</span><b>{{ buildable_total }}</b></label>
   <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search tracks' %}</span><input type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Name, author or code' %}" maxlength="80"></label>
   <label class="select"><span class="sr">{% translate 'Line' %}</span><select name="line">{% for value, label in form.LINES %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
@@ -16,16 +17,25 @@
   {% for track in page %}
   <li class="track">
     {% include "catalog/_cover.html" with in_list=True %}
+    <div class="track-head">
     <a class="track-main" href="{{ track.get_absolute_url }}">
       <strong>{{ track.display_title }}</strong>
       {% if track.contributor %}<span class="by">{% blocktranslate with name=track.contributor %}by {{ name }}{% endblocktranslate %}</span>{% endif %}
     </a>
+    {% include "catalog/_favorite.html" %}
+    </div>
     <p class="track-meta">{% if track.total_pieces %}{% include "catalog/_piece_count.html" with total=track.total_pieces %}{% endif %}{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
     {% include "catalog/_track_status.html" with missing=track.missing %}
     <div class="track-actions">{% include "catalog/_track_actions.html" with in_list=True %}<a class="button quiet" href="{{ track.get_absolute_url }}">{% translate 'Pieces' %}</a></div>
   </li>
   {% empty %}
+  {% if filters.favorites and not filters.q and not filters.line and not filters.buildable %}
+  <li class="empty"><p>{% translate 'No favorites yet. Tap the heart on a track to keep it here.' %}</p><a class="button" href="{% url 'catalog:track_list' %}">{% translate 'All tracks' %}</a></li>
+  {% elif filters.favorites %}
+  <li class="empty"><p>{% translate 'None of your favorites match these filters.' %}</p><a class="button" href="{% url 'catalog:track_list' %}?favorites=1">{% translate 'All favorites' %}</a></li>
+  {% else %}
   <li class="empty"><p>{% if filters.buildable %}{% translate 'No tracks with these filters can be built with your sets.' %}{% else %}{% translate 'No tracks match these filters.' %}{% endif %}</p><a class="button" href="{% url 'catalog:track_list' %}?sort=missing">{% translate 'See the closest matches' %}</a></li>
+  {% endif %}
   {% endfor %}
 </ul>
 {% if page.has_other_pages %}

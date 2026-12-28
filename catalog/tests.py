@@ -12,7 +12,7 @@ from openpyxl import Workbook
 
 from .gravisheet import parse_tracks
 from .loader import load
-from .models import GraviSet, OwnedSet, Track, youtube_id
+from .models import FavoriteTrack, GraviSet, OwnedSet, Track, youtube_id
 from .services import get_inventory, missing_by_track
 
 PLAIN_STATIC = {
@@ -163,6 +163,51 @@ class CatalogTests(TestCase):
     def test_list_opens_tracks_in_the_app(self):
         Track.objects.filter(source_row=6).update(launch_url="https://gravitrax.link/abc")
         self.assertContains(self.client.get("/"), 'href="https://gravitrax.link/abc"', count=1)
+
+    def favorite(self, row, value="1"):
+        url = reverse("catalog:set_favorite", args=[Track.objects.get(source_row=row).pk])
+        return self.client.post(url, {"favorite": value}, headers={"accept": "application/json"})
+
+    def favorite_rows(self):
+        return [t.source_row for t in self.client.get("/?favorites=1").context["page"]]
+
+    def test_favorites_are_saved_per_account(self):
+        self.favorite(7)
+        self.favorite(7)
+        self.favorite(9)
+        self.assertEqual(self.favorite_rows(), [7, 9])
+        self.assertContains(self.client.get("/"), 'aria-pressed="true"', count=2)
+        self.assertContains(self.client.get(Track.objects.get(source_row=7).get_absolute_url()), 'aria-pressed="true"', count=1)
+        self.favorite(7, "0")
+        self.assertEqual(self.favorite_rows(), [9])
+        self.client.force_login(self.other)
+        self.assertEqual(self.favorite_rows(), [])
+
+    def test_favorites_combine_with_the_other_filters(self):
+        self.own("base", 1)
+        self.favorite(6)
+        self.favorite(7)
+        page = self.client.get("/?favorites=1&buildable=1").context["page"]
+        self.assertEqual([t.source_row for t in page], [6])
+
+    def test_favorite_needs_login_token_and_a_valid_value(self):
+        self.assertEqual(self.favorite(6, "x").status_code, 400)
+        url = reverse("catalog:set_favorite", args=[Track.objects.get(source_row=6).pk])
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertIn("/account/login/", Client().post(url, {"favorite": "1"}).url)
+        strict = Client(enforce_csrf_checks=True)
+        strict.force_login(self.user)
+        self.assertEqual(strict.post(url, {"favorite": "1"}).status_code, 403)
+        self.assertFalse(FavoriteTrack.objects.exists())
+
+    def test_favorites_follow_tracks_that_move_in_the_sheet(self):
+        self.favorite(6)
+        self.favorite(8)
+        # A new track on row 6 pushes the first two down, and CODE8 is gone.
+        moved = [track(6, {}, app_code="NEW"), track(7, {}, app_code="CODE6"), track(8, {}, app_code="CODE7")]
+        load(DATA | {"tracks": moved})
+        self.assertEqual(self.favorite_rows(), [7])
+        self.assertEqual(list(Track.objects.values_list("source_row", "app_code")), [(6, "NEW"), (7, "CODE6"), (8, "CODE7")])
 
     def test_every_page_credits_gravisheet(self):
         for client, url in [(self.client, "/"), (self.client, "/sets/"), (Client(), "/account/login/")]:

@@ -23,6 +23,7 @@
         <a href="{% url 'catalog:set_list' %}" {% if tab == "sets" %}aria-current="page"{% endif %}>{% icon "sets" %}<span>{% translate 'Contents' %}</span></a>
         <a href="{% url 'account_email' %}" {% if not tab %}aria-current="page"{% endif %}>{% icon "account" %}<span>{% translate 'Account' %}</span></a>
       </nav>
+      <a class="heart favorites-link" href="{% url 'catalog:track_list' %}?favorites=1" {% if tab == "favorites" %}aria-current="page"{% endif %} title="{% translate 'My favorites' %}" aria-label="{% translate 'My favorites' %}">{% icon "heart" %}</a>
       {% endif %}
       {% get_available_languages as LANGUAGES %}
       <form class="language" method="post" action="{% url 'set_language' %}" data-autosubmit>

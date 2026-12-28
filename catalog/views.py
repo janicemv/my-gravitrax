@@ -2,7 +2,7 @@ from itertools import groupby
 
 from django.core.paginator import Paginator
 from django.db.models import Q, Sum
-from django.http import JsonResponse
+from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -10,8 +10,8 @@ from django.utils.translation import gettext_noop
 from django.views.decorators.http import require_GET, require_POST
 
 from . import services
-from .forms import QuantityForm, SetFilterForm, TrackFilterForm, filters_from
-from .models import GraviSet, Line, OwnedSet, Piece, Track
+from .forms import FavoriteForm, QuantityForm, SetFilterForm, TrackFilterForm, filters_from
+from .models import FavoriteTrack, GraviSet, Line, OwnedSet, Piece, Track
 
 TRACKS_PER_PAGE = 24
 
@@ -125,6 +125,8 @@ def track_list(request):
         tracks = tracks.filter(**{f"uses_{filters['line']}": True})
     if filters["buildable"]:
         tracks = tracks.filter(pk__in=buildable)
+    if filters["favorites"]:
+        tracks = tracks.filter(favorites__user=request.user)
     if filters["sort"] == "small":
         tracks = tracks.order_by("total_pieces", "source_row")
     elif filters["sort"] == "big":
@@ -133,10 +135,12 @@ def track_list(request):
         tracks = sorted(tracks, key=lambda t: (missing.get(t.pk, float("inf")), t.source_row))
 
     page = Paginator(tracks, TRACKS_PER_PAGE).get_page(request.GET.get("page"))
+    favorites = set(FavoriteTrack.objects.filter(user=request.user).values_list("track_id", flat=True))
     for track in page:
         track.missing = missing.get(track.pk)
+        track.is_favorite = track.pk in favorites
     return render(request, "catalog/track_list.html", {
-        "tab": "tracks",
+        "tab": "favorites" if filters["favorites"] else "tracks",
         "filters": filters,
         "form": TrackFilterForm,
         "page": page,
@@ -145,9 +149,27 @@ def track_list(request):
     })
 
 
+@require_POST
+def set_favorite(request, pk):
+    """Add a track to the user's favorites or take it out. Works as a plain form too."""
+    track = get_object_or_404(Track, pk=pk)
+    form = FavoriteForm(request.POST)
+    if not form.is_valid():
+        return HttpResponseBadRequest()
+    favorite = form.cleaned_data["favorite"]
+    if favorite:
+        FavoriteTrack.objects.get_or_create(user=request.user, track=track)
+    else:
+        FavoriteTrack.objects.filter(user=request.user, track=track).delete()
+    if "application/json" in request.headers.get("Accept", ""):
+        return JsonResponse({"favorite": favorite})
+    return redirect(track)
+
+
 @require_GET
 def track_detail(request, pk):
     track = get_object_or_404(Track, pk=pk)
+    track.is_favorite = track.favorites.filter(user=request.user).exists()
     inventory = services.get_inventory(request.user)
     rows = []
     if track.marbles_needed:

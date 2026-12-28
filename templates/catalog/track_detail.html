@@ -3,7 +3,7 @@
 {% block head_title %}{{ track.display_title }}{% endblock %}
 {% block content %}
 <a class="back" href="{% url 'catalog:track_list' %}">{% icon "back" %}{% translate 'All tracks' %}</a>
-<h1>{{ track.display_title }}</h1>
+<div class="title-row"><h1>{{ track.display_title }}</h1>{% include "catalog/_favorite.html" %}</div>
 <p class="lead">{% if track.contributor %}{% blocktranslate with name=track.contributor %}by {{ name }}{% endblocktranslate %} · {% endif %}{% include "catalog/_piece_count.html" with total=track.total_pieces %}{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
 {% include "catalog/_track_status.html" %}
 {% include "catalog/_cover.html" %}

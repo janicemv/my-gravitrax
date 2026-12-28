@@ -1,0 +1,4 @@
+{% load i18n icons %}<form class="favorite" method="post" action="{% url 'catalog:set_favorite' track.pk %}" data-favorite>
+  {% csrf_token %}
+  <button class="heart" type="submit" name="favorite" value="{% if track.is_favorite %}0{% else %}1{% endif %}" aria-pressed="{% if track.is_favorite %}true{% else %}false{% endif %}" title="{% translate 'Favorite' %}" aria-label="{% blocktranslate with title=track.display_title %}Favorite: {{ title }}{% endblocktranslate %}">{% icon "heart" %}</button>
+</form>

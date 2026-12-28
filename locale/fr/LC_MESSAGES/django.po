@@ -341,3 +341,22 @@ msgstr "Suivant"
 #, python-format
 msgid "Everything here comes from %(link)s, by %(author)s"
 msgstr "Tout ce qui est ici vient de %(link)s, par %(author)s"
+
+msgid "Favorite"
+msgstr "Favori"
+
+msgid "My favorites"
+msgstr "Mes favoris"
+
+msgid "All favorites"
+msgstr "Tous les favoris"
+
+msgid "No favorites yet. Tap the heart on a track to keep it here."
+msgstr "Pas encore de favoris. Touchez le cœur d’un circuit pour le garder ici."
+
+msgid "None of your favorites match these filters."
+msgstr "Aucun de vos favoris ne correspond à ces filtres."
+
+#, python-format
+msgid "Favorite: %(title)s"
+msgstr "Favori : %(title)s"
