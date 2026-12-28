@@ -141,8 +141,8 @@ else:
 CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
         "default-src": [SELF],
-        # YouTube: video thumbnails and the player on track pages.
-        "img-src": [SELF, "data:", "https://i.ytimg.com"],
+        # Track covers: photos kept at Google and YouTube video pictures.
+        "img-src": [SELF, "data:", "https://lh3.googleusercontent.com", "https://i.ytimg.com"],
         "frame-src": ["https://www.youtube-nocookie.com"],
         "object-src": [NONE],
         "base-uri": [NONE],

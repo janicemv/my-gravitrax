@@ -116,12 +116,16 @@ small { font-size: .85rem; }
 .code span { display: block; font-size: .85rem; color: var(--soft); }
 .code code { font: 700 1.7rem/1.2 Rubik, Arial, sans-serif; letter-spacing: .08em; overflow-wrap: anywhere; user-select: all; }
 .notes { max-width: 65ch; }
-.video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: .75rem; overflow: hidden; background: var(--ink); }
-.video img, .video iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.cover { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: .75rem; overflow: hidden; background: var(--leaf); }
+.cover:has(iframe) { aspect-ratio: 16 / 9; }
+.cover img, .cover iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 4rem; height: 4.3rem; background: var(--green); color: var(--ink); clip-path: var(--hex); }
 .play .icon { width: 2rem; height: 2rem; fill: currentColor; }
-.video:hover .play { background: var(--lime); }
-main > .video { max-width: 44rem; margin-top: 1rem; }
+.cover:hover .play { background: var(--lime); }
+.cover.blank { display: grid; place-items: center; color: var(--deep); }
+.cover.blank .icon { width: 3rem; height: 3rem; }
+main > .cover { max-width: 44rem; margin-top: 1rem; }
+main > .cover img { object-fit: contain; }
 .pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1.5rem 0; font-variant-numeric: tabular-nums; }
 .hint, .empty { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; margin: 1rem 0; }
 .empty { grid-column: 1 / -1; text-align: center; }

@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 
 MAX_SETS_OWNED = 99
+COVER_WIDTH = 800
 
 
 def youtube_id(url):
@@ -24,6 +25,17 @@ def youtube_id(url):
     else:
         return ""
     return video if re.fullmatch(r"[\w-]{11}", video, re.ASCII) else ""
+
+
+def photo_cover(url):
+    """Address of a cover-sized copy of a Google photo, or "" for any other address.
+
+    Google resizes a photo by the width written after "=" in its address.
+    """
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc != "lh3.googleusercontent.com":
+        return ""
+    return re.sub(r"=w\d+", f"=w{COVER_WIDTH}", url)
 
 
 class Line(models.TextChoices):
@@ -164,6 +176,15 @@ class Track(models.Model):
     @property
     def youtube_id(self):
         return youtube_id(self.video_url)
+
+    @property
+    def cover_url(self):
+        """The track's own photo or, without one, the picture of its YouTube video."""
+        return photo_cover(self.image_url) or self.video_cover_url
+
+    @property
+    def video_cover_url(self):
+        return f"https://i.ytimg.com/vi/{self.youtube_id}/hqdefault.jpg" if self.youtube_id else ""
 
 
 class TrackPiece(models.Model):

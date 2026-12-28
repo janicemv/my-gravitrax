@@ -6,7 +6,7 @@
 <h1>{{ track.display_title }}</h1>
 <p class="lead">{% if track.contributor %}{% blocktranslate with name=track.contributor %}by {{ name }}{% endblocktranslate %} · {% endif %}{% include "catalog/_piece_count.html" with total=track.total_pieces %}{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
 {% include "catalog/_track_status.html" %}
-{% include "catalog/_video.html" %}
+{% include "catalog/_cover.html" %}
 {% if track.app_code %}<div class="code"><span>{% translate 'App code' %}</span><code>{{ track.app_code }}</code></div>{% endif %}
 <div class="actions">{% include "catalog/_track_actions.html" %}{% if track.launch_url %}<a class="button quiet" href="{{ track.launch_url }}" target="_blank" rel="noopener noreferrer">{% icon "launch" %}{% translate 'Open in the app' %}</a>{% endif %}{% if track.image_url %}<a class="button quiet" href="{{ track.image_url }}" target="_blank" rel="noopener noreferrer">{% icon "photo" %}{% translate 'Photo' %}</a>{% endif %}</div>
 {% if track.notes %}<p class="notes">{{ track.notes|urlize }}{% if track.notes_url %} <a href="{{ track.notes_url }}" target="_blank" rel="noopener noreferrer">{% translate 'Open the note’s link' %}</a>{% endif %}</p>{% endif %}

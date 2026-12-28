@@ -147,6 +147,19 @@ class CatalogTests(TestCase):
         self.assertNotContains(other, "data-youtube")
         self.assertContains(other, 'href="https://www.facebook.com/1/videos/2/"')
 
+    def test_photo_is_the_cover_and_videos_still_play(self):
+        photo = "https://lh3.googleusercontent.com/pw/abc=w2400"
+        Track.objects.filter(source_row=6).update(image_url=photo, video_url="https://youtu.be/kdGwGR0M04Y")
+        Track.objects.filter(source_row=7).update(image_url=photo, video_url="")
+        Track.objects.filter(source_row=8).update(image_url="https://elsewhere.test/x.jpg", video_url="")
+        for row, playable in [(6, 1), (7, 0)]:
+            page = self.client.get(Track.objects.get(source_row=row).get_absolute_url())
+            self.assertContains(page, 'src="https://lh3.googleusercontent.com/pw/abc=w800"', count=1)
+            self.assertContains(page, "data-youtube=", count=playable)
+        self.assertEqual(Track.objects.get(source_row=8).cover_url, "")
+        self.assertContains(self.client.get("/"), 'class="cover blank"')
+        self.assertIn("https://lh3.googleusercontent.com", self.client.get("/").headers["Content-Security-Policy"])
+
     def test_health_check_is_public(self):
         self.assertContains(Client().get("/health/"), "ok")
 

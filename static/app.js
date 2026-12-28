@@ -35,6 +35,25 @@ document.addEventListener("click", async (event) => {
   }
 });
 
+// A photo that no longer opens gives way to the video's picture or to a plain cover.
+// Errors don't bubble, so they are caught on the way down.
+function replaceBroken(image) {
+  const { fallback } = image.dataset;
+  if (fallback && image.src !== fallback) {
+    image.src = fallback;
+    return;
+  }
+  const cover = image.closest(".cover");
+  image.remove();
+  if (cover.matches("main > :not([data-youtube])")) cover.remove();
+}
+document.addEventListener("error", (event) => {
+  if (event.target.matches?.(".cover img")) replaceBroken(event.target);
+}, true);
+for (const image of document.querySelectorAll(".cover img")) {
+  if (image.complete && !image.naturalWidth && image.currentSrc) replaceBroken(image);
+}
+
 // YouTube videos play in place. The player loads only after a tap, so a page
 // with many tracks stays light, and one video plays at a time.
 let playing = null;
@@ -44,7 +63,7 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   playing?.player.replaceWith(playing.link);
   const player = document.createElement("div");
-  player.className = "video";
+  player.className = "cover";
   const frame = document.createElement("iframe");
   frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&playsinline=1&rel=0`;
   frame.title = link.dataset.title;

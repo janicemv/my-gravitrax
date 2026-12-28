@@ -15,7 +15,7 @@
 <ul class="tracks">
   {% for track in page %}
   <li class="track">
-    {% include "catalog/_video.html" %}
+    {% include "catalog/_cover.html" with in_list=True %}
     <a class="track-main" href="{{ track.get_absolute_url }}">
       <strong>{{ track.display_title }}</strong>
       {% if track.contributor %}<span class="by">{% blocktranslate with name=track.contributor %}by {{ name }}{% endblocktranslate %}</span>{% endif %}

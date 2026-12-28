@@ -1,0 +1,6 @@
+{% load i18n icons %}{% if track.youtube_id %}<a class="cover" href="{{ track.video_url }}" target="_blank" rel="noopener noreferrer" data-youtube="{{ track.youtube_id }}" data-title="{{ track.display_title }}" aria-label="{% blocktranslate with title=track.display_title %}Watch video: {{ title }}{% endblocktranslate %}">
+  <img src="{{ track.cover_url }}" data-fallback="{{ track.video_cover_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+  <span class="play">{% icon "play" %}</span>
+</a>{% elif track.cover_url %}<a class="cover" {% if in_list %}href="{{ track.get_absolute_url }}" tabindex="-1" aria-hidden="true"{% else %}href="{{ track.image_url }}" target="_blank" rel="noopener noreferrer" aria-label="{% translate 'Photo' %}"{% endif %}>
+  <img src="{{ track.cover_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+</a>{% elif in_list %}<a class="cover blank" href="{{ track.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% icon "tracks" %}</a>{% endif %}
