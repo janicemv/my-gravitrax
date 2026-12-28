@@ -109,8 +109,6 @@ ACCOUNT_ADAPTER = "catalog.account_adapter.AccountAdapter"
 ACCOUNT_LOGIN_METHODS = {"email", "username"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "username","password1*", "password2*"]
 ACCOUNT_UNIQUE_EMAIL = True
-# On your own computer e-mails only show up in the terminal, so confirming is optional there.
-ACCOUNT_EMAIL_VERIFICATION = "optional" if DEBUG else "mandatory"
 ACCOUNT_REAUTHENTICATION_REQUIRED = True
 ACCOUNT_LOGOUT_ON_PASSWORD_CHANGE = True
 ACCOUNT_EMAIL_SUBJECT_PREFIX = "[GraviTrax] "
@@ -132,6 +130,12 @@ if RESEND_API_KEY := env("RESEND_API_KEY", default=""):
 else:
     vars().update(env.email("EMAIL_URL", default="consolemail://"))
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="gravitrax@localhost")
+# A new account has to confirm its address only when the link can really reach it.
+SENDS_EMAIL = EMAIL_BACKEND != "django.core.mail.backends.console.EmailBackend"
+if DEBUG:
+    ACCOUNT_EMAIL_VERIFICATION = "optional"
+else:
+    ACCOUNT_EMAIL_VERIFICATION = "mandatory" if SENDS_EMAIL else "none"
 
 # Browser protections
 CONTENT_SECURITY_POLICY = {

@@ -74,7 +74,9 @@ O domínio do Railway, o https e o IP dos visitantes são configurados sozinhos.
 
 Em **Settings**: gere o domínio em Networking e use `/health/` como Healthcheck Path.
 
-Sem `RESEND_API_KEY`, os e-mails só aparecem nos logs do serviço. Dá para confirmar a primeira conta pelo link que sai ali, mas outras pessoas não receberão nada. Links assim dão acesso à conta, então não os compartilhe.
+Sem `RESEND_API_KEY` (ou `EMAIL_URL`), o cadastro não pede confirmação de e-mail e a pessoa entra direto. Os links de recuperar senha só aparecem nos logs do serviço. Eles dão acesso à conta, então não os compartilhe.
+
+Quando você configurar o e-mail, a confirmação volta sozinha. Quem se cadastrou antes precisa confirmar o endereço no próximo login.
 
 Cada deploy recarrega sets, peças e tracks do `catalog.json`. As contas e quantidades são mantidas, mas mudanças feitas no catálogo pelo admin são desfeitas.
 
