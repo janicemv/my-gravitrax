@@ -144,6 +144,9 @@ class CatalogTests(TestCase):
         self.assertNotContains(other, "data-youtube")
         self.assertContains(other, 'href="https://www.facebook.com/1/videos/2/"')
 
+    def test_health_check_is_public(self):
+        self.assertContains(Client().get("/health/"), "ok")
+
     def test_security_headers(self):
         headers = self.client.get("/").headers
         self.assertIn("default-src 'self'", headers["Content-Security-Policy"])

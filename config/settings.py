@@ -12,6 +12,14 @@ SECRET_KEY = env("SECRET_KEY")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
+# Railway sets these by itself. Its health check calls the app under its own host name.
+ON_RAILWAY = "RAILWAY_PROJECT_ID" in env
+if ON_RAILWAY:
+    ALLOWED_HOSTS.append("healthcheck.railway.app")
+    if domain := env("RAILWAY_PUBLIC_DOMAIN", default=""):
+        ALLOWED_HOSTS.append(domain)
+        CSRF_TRUSTED_ORIGINS.append(f"https://{domain}")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -61,7 +69,15 @@ TEMPLATES = [
     },
 ]
 
-DATABASES = {"default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
+# SQLite is only for your own computer. A server without DATABASE_URL must not start:
+# hosts like Railway erase local files on every deploy, and the accounts with them.
+DATABASES = {
+    "default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
+    if DEBUG
+    else env.db("DATABASE_URL")
+}
+if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":
+    DATABASES["default"] |= {"CONN_MAX_AGE": 60, "CONN_HEALTH_CHECKS": True}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # allauth counts login attempts in the cache, so all server processes must share it.
@@ -99,13 +115,22 @@ ACCOUNT_REAUTHENTICATION_REQUIRED = True
 ACCOUNT_LOGOUT_ON_PASSWORD_CHANGE = True
 ACCOUNT_EMAIL_SUBJECT_PREFIX = "[GraviTrax] "
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "http" if DEBUG else "https"
+# Login attempts are limited per visitor address, so it must come from a trusted source.
+# Railway's edge always replaces X-Real-IP with the real one.
 ALLAUTH_TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
+if ON_RAILWAY:
+    ALLAUTH_TRUSTED_CLIENT_IP_HEADER = "X-Real-IP"
 MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
 MFA_TOTP_ISSUER = "GraviTrax"
 
-# E-mail, e.g. EMAIL_URL=smtp+tls://user:password@smtp.example.com:587
-EMAIL_CONFIG = env.email("EMAIL_URL", default="consolemail://")
-vars().update(EMAIL_CONFIG)
+# E-mail goes out through Resend's API, or through SMTP with
+# EMAIL_URL=smtp+tls://user:password@smtp.example.com:587. With neither, it is only
+# written to the log. Railway blocks SMTP below the Pro plan, so use Resend there.
+if RESEND_API_KEY := env("RESEND_API_KEY", default=""):
+    EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+    ANYMAIL = {"RESEND_API_KEY": RESEND_API_KEY}
+else:
+    vars().update(env.email("EMAIL_URL", default="consolemail://"))
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="gravitrax@localhost")
 
 # Browser protections
@@ -127,11 +152,12 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 if not DEBUG:
     SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
+    SECURE_REDIRECT_EXEMPT = [r"^health/$"]
     SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=60 * 60 * 24 * 30)
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     # Turn on only behind a proxy that always sets this header itself.
-    if env.bool("BEHIND_HTTPS_PROXY", default=False):
+    if env.bool("BEHIND_HTTPS_PROXY", default=ON_RAILWAY):
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Language and static files

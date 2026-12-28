@@ -56,14 +56,29 @@ Nomes de sets, peças e tracks e as notas ficam como na planilha.
 
 Uma track dá para montar quando, para cada peça, a quantidade pedida é menor ou igual à soma dos sets da conta. Bolinhas contam juntas, de qualquer cor. É a mesma fórmula da planilha.
 
-## Publicar
+## Publicar no Railway
 
-1. Copie `.env.example` para `.env` e preencha. `SECRET_KEY` é obrigatória, e o e-mail precisa funcionar para confirmar contas.
-2. `pip install -r requirements-prod.txt`
-3. `python manage.py migrate && python manage.py createcachetable && python manage.py load_catalog && python manage.py collectstatic --noinput`
-4. `gunicorn config.wsgi`
+O `Dockerfile` cuida de tudo: instala, prepara os arquivos estáticos, cria as tabelas, carrega o catálogo e liga o app. Não use `railway.json`, que o Railway deixa de ler em 1/1/2027.
 
-Com `DEBUG=False` o app exige https, cookies seguros e e-mail confirmado. Atrás de um proxy, ajuste `BEHIND_HTTPS_PROXY` e `TRUSTED_PROXY_COUNT`.
+No serviço do app, em **Variables**:
+
+| Variável | Valor |
+| --- | --- |
+| `SECRET_KEY` | gere com `python3 -c "import secrets; print(secrets.token_urlsafe(50))"` |
+| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (use o nome do seu serviço de banco) |
+| `RESEND_API_KEY` | chave criada em resend.com |
+| `DEFAULT_FROM_EMAIL` | um endereço do domínio verificado no Resend |
+| `ALLOW_SIGNUP` | `False` depois de criar sua conta, se só você for usar |
+
+O domínio do Railway, o https e o IP dos visitantes são configurados sozinhos. Para um domínio próprio adicional, use `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS`.
+
+Em **Settings**: gere o domínio em Networking e use `/health/` como Healthcheck Path.
+
+Sem `RESEND_API_KEY`, os e-mails só aparecem nos logs do serviço. Dá para confirmar a primeira conta pelo link que sai ali, mas outras pessoas não receberão nada. Links assim dão acesso à conta, então não os compartilhe.
+
+Cada deploy recarrega sets, peças e tracks do `catalog.json`. As contas e quantidades são mantidas, mas mudanças feitas no catálogo pelo admin são desfeitas.
+
+Em outro servidor, o mesmo `Dockerfile` funciona. Veja as variáveis em `.env.example`.
 
 ## Testes
 
