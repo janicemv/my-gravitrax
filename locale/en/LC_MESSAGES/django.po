@@ -1,0 +1,339 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: my-gravitrax\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Todas as linhas"
+msgstr "All lines"
+
+msgid "Ordem da planilha"
+msgstr "Spreadsheet order"
+
+msgid "Faltam menos peças"
+msgstr "Fewest pieces missing"
+
+msgid "Menores primeiro"
+msgstr "Smallest first"
+
+msgid "Maiores primeiro"
+msgstr "Largest first"
+
+msgid "Só Core"
+msgstr "Core only"
+
+msgid "Com PRO"
+msgstr "With PRO"
+
+msgid "Com POWER"
+msgstr "With POWER"
+
+msgid "Com Skytrax"
+msgstr "With Skytrax"
+
+msgid "Plataformas"
+msgstr "Platforms"
+
+msgid "Bolinhas"
+msgstr "Marbles"
+
+msgid "Altura"
+msgstr "Height"
+
+msgid "Trilhos"
+msgstr "Rails"
+
+msgid "Tiles e encaixes"
+msgstr "Tiles and inserts"
+
+msgid "Elementos Core"
+msgstr "Core elements"
+
+msgid "Elementos PRO"
+msgstr "PRO elements"
+
+msgid "Elementos POWER"
+msgstr "POWER elements"
+
+msgid "Elementos Skytrax"
+msgstr "Skytrax elements"
+
+msgid "Acessórios"
+msgstr "Accessories"
+
+msgid "Starter e Action Sets"
+msgstr "Starter and Action Sets"
+
+msgid "Extensões"
+msgstr "Extensions"
+
+msgid "The Game"
+msgstr "The Game"
+
+msgid "GO"
+msgstr "GO"
+
+msgid "Elementos"
+msgstr "Elements"
+
+#, python-format
+msgid "Sem título (%(code)s)"
+msgstr "Untitled (%(code)s)"
+
+msgid "Use um número de 0 a 99."
+msgstr "Use a number from 0 to 99."
+
+msgid "Bolinhas de qualquer cor"
+msgstr "Marbles of any color"
+
+msgid "Já tem uma conta?"
+msgstr "Already have an account?"
+
+msgid "Entre aqui"
+msgstr "Sign in here"
+
+msgid "Conta"
+msgstr "Account"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "Senha"
+msgstr "Password"
+
+msgid "Verificação em duas etapas"
+msgstr "Two-step verification"
+
+msgid "Sair"
+msgstr "Sign out"
+
+msgid "Ir para o conteúdo"
+msgstr "Skip to content"
+
+msgid "Meu GraviTrax"
+msgstr "My GraviTrax"
+
+msgid "Principal"
+msgstr "Main"
+
+msgid "Tracks"
+msgstr "Tracks"
+
+msgid "Meus sets"
+msgstr "My sets"
+
+msgid "Conteúdo"
+msgstr "Contents"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Código CODE copiado. Cole no app GraviTrax."
+msgstr "Code CODE copied. Paste it in the GraviTrax app."
+
+msgid "Não deu para copiar. O código é CODE"
+msgstr "Couldn’t copy. The code is CODE"
+
+msgid "Não deu para salvar. Confira a conexão e tente de novo."
+msgstr "Couldn’t save. Check your connection and try again."
+
+#, python-format
+msgid "%(n)s peça"
+msgid_plural "%(n)s peças"
+msgstr[0] "%(n)s piece"
+msgstr[1] "%(n)s pieces"
+
+#, python-format
+msgid "falta %(n)s"
+msgid_plural "faltam %(n)s"
+msgstr[0] "%(n)s missing"
+msgstr[1] "%(n)s missing"
+
+#, python-format
+msgid "você tem %(owned)s"
+msgstr "you have %(owned)s"
+
+msgid "Buscar set"
+msgstr "Search sets"
+
+msgid "Linha"
+msgstr "Line"
+
+msgid "Só os que tenho"
+msgstr "Only the ones I own"
+
+msgid "Filtrar"
+msgstr "Filter"
+
+#, python-format
+msgid "Tirar um %(name)s"
+msgstr "Remove one %(name)s"
+
+#, python-format
+msgid "Quantos você tem de %(name)s"
+msgstr "How many %(name)s you own"
+
+#, python-format
+msgid "Somar um %(name)s"
+msgstr "Add one %(name)s"
+
+msgid "Salvar"
+msgstr "Save"
+
+msgid "Resumo da coleção"
+msgstr "Collection summary"
+
+msgid "Peças"
+msgstr "Pieces"
+
+msgid "Custo"
+msgstr "Cost"
+
+msgid "Tracks que dá para montar"
+msgstr "Tracks you can build"
+
+msgid "Copiar código"
+msgstr "Copy code"
+
+msgid "Vídeo"
+msgstr "Video"
+
+msgid "Lista de peças não informada"
+msgstr "No piece list available"
+
+msgid "Dá para montar"
+msgstr "You can build it"
+
+#, python-format
+msgid "Falta %(n)s peça"
+msgid_plural "Faltam %(n)s peças"
+msgstr[0] "%(n)s piece missing"
+msgstr[1] "%(n)s pieces missing"
+
+#, python-format
+msgid "Ver vídeo: %(title)s"
+msgstr "Watch video: %(title)s"
+
+msgid "Ver"
+msgstr "View"
+
+msgid "Por set"
+msgstr "By set"
+
+msgid "Por peça"
+msgstr "By piece"
+
+msgid "fora de linha"
+msgstr "discontinued"
+
+msgid "Você ainda não marcou nenhum set."
+msgstr "You haven’t added any sets yet."
+
+msgid "Nenhum set com esses filtros."
+msgstr "No sets match these filters."
+
+msgid "Ver todos os sets"
+msgstr "See all sets"
+
+msgid "Minhas peças"
+msgstr "My pieces"
+
+msgid "As peças aparecem aqui quando você marca os sets que tem."
+msgstr "Your pieces show up here once you add the sets you own."
+
+msgid "Marcar meus sets"
+msgstr "Add my sets"
+
+msgid "Todos os sets"
+msgstr "All sets"
+
+msgid "Quantos você tem"
+msgstr "How many you own"
+
+msgid "Ver unboxing"
+msgstr "Watch unboxing"
+
+msgid "Conteúdo dos sets"
+msgstr "Set contents"
+
+msgid "Toque em um set para ver as peças que vêm nele."
+msgstr "Tap a set to see the pieces inside."
+
+#, python-format
+msgid "Tenho %(n)s"
+msgstr "I own %(n)s"
+
+msgid "Fora de linha"
+msgstr "Discontinued"
+
+msgid "Todas as tracks"
+msgstr "All tracks"
+
+#, python-format
+msgid "por %(name)s"
+msgstr "by %(name)s"
+
+msgid "Código no app"
+msgstr "App code"
+
+msgid "Abrir no app"
+msgstr "Open in the app"
+
+msgid "Foto"
+msgstr "Photo"
+
+msgid "Abrir link da nota"
+msgstr "Open the note’s link"
+
+msgid "O que falta"
+msgstr "What’s missing"
+
+msgid "Tracks para montar"
+msgstr "Tracks to build"
+
+msgid "Só o que dá para montar com os meus sets"
+msgstr "Only what I can build with my sets"
+
+msgid "Buscar track"
+msgstr "Search tracks"
+
+msgid "Nome, autor ou código"
+msgstr "Name, author or code"
+
+msgid "Ordenar"
+msgstr "Sort"
+
+msgid "Marque os sets que você tem para saber quais tracks dá para montar."
+msgstr "Add the sets you own to see which tracks you can build."
+
+#, python-format
+msgid "%(n)s track"
+msgid_plural "%(n)s tracks"
+msgstr[0] "%(n)s track"
+msgstr[1] "%(n)s tracks"
+
+msgid "Nenhuma track com esses filtros cabe nos seus sets."
+msgstr "No tracks with these filters can be built with your sets."
+
+msgid "Nenhuma track com esses filtros."
+msgstr "No tracks match these filters."
+
+msgid "Ver as que chegam mais perto"
+msgstr "See the closest matches"
+
+msgid "Páginas"
+msgstr "Pages"
+
+msgid "Anterior"
+msgstr "Previous"
+
+#, python-format
+msgid "%(number)s de %(total)s"
+msgstr "%(number)s of %(total)s"
+
+msgid "Próxima"
+msgstr "Next"

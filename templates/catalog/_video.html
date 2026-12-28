@@ -1,4 +1,4 @@
-{% load icons %}{% if track.youtube_id %}<a class="video" href="{{ track.video_url }}" target="_blank" rel="noopener noreferrer" data-youtube="{{ track.youtube_id }}" data-title="{{ track.display_title }}" aria-label="Ver vídeo: {{ track.display_title }}">
+{% load i18n icons %}{% if track.youtube_id %}<a class="video" href="{{ track.video_url }}" target="_blank" rel="noopener noreferrer" data-youtube="{{ track.youtube_id }}" data-title="{{ track.display_title }}" aria-label="{% blocktranslate with title=track.display_title %}Ver vídeo: {{ title }}{% endblocktranslate %}">
   <img src="https://i.ytimg.com/vi/{{ track.youtube_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
   <span class="play">{% icon "play" %}</span>
 </a>{% endif %}

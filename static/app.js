@@ -29,9 +29,9 @@ document.addEventListener("click", async (event) => {
   if (!button) return;
   try {
     await copy(button.dataset.copy);
-    say(`Código ${button.dataset.copy} copiado. Cole no app GraviTrax.`);
+    say(toast.dataset.copied.replace("CODE", button.dataset.copy));
   } catch {
-    say(`Não deu para copiar. O código é ${button.dataset.copy}`);
+    say(toast.dataset.copyFailed.replace("CODE", button.dataset.copy));
   }
 });
 
@@ -57,6 +57,11 @@ document.addEventListener("click", (event) => {
   frame.focus();
   playing = { link, player };
 });
+
+// The language changes as soon as one is picked.
+for (const form of document.querySelectorAll("[data-autosubmit]")) {
+  form.addEventListener("change", () => form.requestSubmit());
+}
 
 // Filters apply as soon as they change.
 for (const form of document.querySelectorAll("[data-filters]")) {
@@ -104,7 +109,7 @@ for (const form of document.querySelectorAll("[data-stepper]")) {
       failed = true;
       input.value = saved;
       show();
-      say("Não deu para salvar. Confira a conexão e tente de novo.");
+      say(toast.dataset.saveFailed);
     }
     busy = false;
     if (!failed) save();

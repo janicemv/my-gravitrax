@@ -1,7 +1,7 @@
-{% load icons %}<form class="stepper" method="post" action="{% url 'catalog:set_quantity' set.slug %}" data-stepper>
+{% load i18n icons %}<form class="stepper" method="post" action="{% url 'catalog:set_quantity' set.slug %}" data-stepper>
   {% csrf_token %}
-  <button type="button" data-step="-1" aria-label="Tirar um {{ set.name }}">{% icon "minus" %}</button>
-  <input name="quantity" type="number" inputmode="numeric" min="0" max="99" value="{{ set.owned }}" autocomplete="off" aria-label="Quantos você tem de {{ set.name }}">
-  <button type="button" data-step="1" aria-label="Somar um {{ set.name }}">{% icon "plus" %}</button>
-  <noscript><button type="submit">Salvar</button></noscript>
+  <button type="button" data-step="-1" aria-label="{% blocktranslate with name=set.name %}Tirar um {{ name }}{% endblocktranslate %}">{% icon "minus" %}</button>
+  <input name="quantity" type="number" inputmode="numeric" min="0" max="99" value="{{ set.owned }}" autocomplete="off" aria-label="{% blocktranslate with name=set.name %}Quantos você tem de {{ name }}{% endblocktranslate %}">
+  <button type="button" data-step="1" aria-label="{% blocktranslate with name=set.name %}Somar um {{ name }}{% endblocktranslate %}">{% icon "plus" %}</button>
+  <noscript><button type="submit">{% translate 'Salvar' %}</button></noscript>
 </form>

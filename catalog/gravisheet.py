@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from django.utils.text import slugify
+from django.utils.translation import gettext_noop
 
 HEADER_ROW, NAME_ROW = 1, 2
 SET_FIRST_ROW, SET_FIRST_PIECE_COL = 5, 5
@@ -14,25 +15,26 @@ TRACK_FIRST_ROW, TRACK_LAST_ROW = 6, 599
 
 # The sheet marks a set's product line with the row's background color.
 LINE_BY_COLOR = {"FFFCE5CD": "pro", "FFCCC0A9": "power", "FFA9BBCC": "skytrax"}
+# Saved in Portuguese and translated when shown.
 CATEGORY_NAMES = {
-    "platforms": "Plataformas",
-    "marbles": "Bolinhas",
-    "height": "Altura",
-    "track": "Trilhos",
-    "tiles-and-inserts": "Tiles e encaixes",
-    "core-elements": "Elementos Core",
-    "pro-elements": "Elementos PRO",
-    "power-elements": "Elementos POWER",
-    "skytrax-elements": "Elementos Skytrax",
-    "accessories": "Acessórios",
+    "platforms": gettext_noop("Plataformas"),
+    "marbles": gettext_noop("Bolinhas"),
+    "height": gettext_noop("Altura"),
+    "track": gettext_noop("Trilhos"),
+    "tiles-and-inserts": gettext_noop("Tiles e encaixes"),
+    "core-elements": gettext_noop("Elementos Core"),
+    "pro-elements": gettext_noop("Elementos PRO"),
+    "power-elements": gettext_noop("Elementos POWER"),
+    "skytrax-elements": gettext_noop("Elementos Skytrax"),
+    "accessories": gettext_noop("Acessórios"),
 }
 SET_CATEGORY_NAMES = {
-    "GRAVITRAX STARTER SETS": "Starter e Action Sets",
-    "GRAVITRAX EXTENSIONS": "Extensões",
-    "GRAVITRAX THE GAME": "The Game",
-    "GRAVITRAX GO": "GO",
-    "GRAVITRAX ELEMENTS": "Elementos",
-    "GRAVITRAX ACCESSORIES": "Acessórios",
+    "GRAVITRAX STARTER SETS": gettext_noop("Starter e Action Sets"),
+    "GRAVITRAX EXTENSIONS": gettext_noop("Extensões"),
+    "GRAVITRAX THE GAME": gettext_noop("The Game"),
+    "GRAVITRAX GO": gettext_noop("GO"),
+    "GRAVITRAX ELEMENTS": gettext_noop("Elementos"),
+    "GRAVITRAX ACCESSORIES": gettext_noop("Acessórios"),
 }
 # Piece groups that make a track count as PRO or POWER beyond their own category
 # (same ranges as the sheet's PRO and POWER columns).

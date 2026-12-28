@@ -28,7 +28,7 @@ Coloque o IP do computador no `.env`, por exemplo `ALLOWED_HOSTS=localhost,127.0
 .venv/bin/python manage.py createsuperuser
 ```
 
-Depois abra http://localhost:8000/admin/. Preencha o e-mail, porque o login é por ele.
+Depois abra http://localhost:8000/admin/ e entre com o e-mail ou o nome de usuário.
 
 ## Atualizar os dados
 
@@ -39,6 +39,18 @@ Baixe a planilha como .xlsx e rode:
 ```
 
 As quantidades de cada conta são mantidas. Se a planilha vier sem os nomes e códigos das tracks, o comando mantém as tracks atuais e avisa. Isso acontece quando o Google Sheets não tem permissão para trazer os dados da planilha de origem: abra a aba "Tracks to Build", clique em "Permitir acesso" na célula com `#REF!` e baixe de novo.
+
+## Idiomas
+
+O app está em português, inglês, holandês e francês. Os textos são escritos em português no código e traduzidos em `locale/`. Depois de mudar um texto, atualize as traduções (precisa do `gettext`, no Mac `brew install gettext`):
+
+```sh
+.venv/bin/python manage.py makemessages -l en -l nl -l fr --no-location --ignore=.venv
+# edite locale/*/LC_MESSAGES/django.po
+.venv/bin/python manage.py compilemessages --ignore=.venv
+```
+
+Nomes de sets, peças e tracks e as notas ficam como na planilha.
 
 ## Regra do filtro
 

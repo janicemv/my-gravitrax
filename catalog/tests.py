@@ -1,3 +1,7 @@
+import gettext
+from pathlib import Path
+
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
@@ -148,6 +152,43 @@ class CatalogTests(TestCase):
     def test_set_without_contents_still_listed(self):
         GraviSet.objects.create(slug="vazio", name="Vazio", category_id=GraviSet.objects.first().category_id)
         self.assertContains(self.client.get("/sets/"), "Vazio")
+
+
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
+class LanguageTests(TestCase):
+    TITLES = {"pt-br": "Tracks para montar", "en": "Tracks to build", "nl": "Banen om te bouwen", "fr": "Circuits à construire"}
+
+    @classmethod
+    def setUpTestData(cls):
+        load(DATA)
+        cls.user = get_user_model().objects.create_user("ana", "ana@example.com", "x")
+
+    def test_choosing_a_language_changes_the_pages(self):
+        self.client.force_login(self.user)
+        for code, title in self.TITLES.items():
+            response = self.client.post("/idioma/", {"language": code, "next": "/"}, follow=True)
+            self.assertContains(response, title)
+            self.assertContains(response, f'<html lang="{code}">')
+
+    def test_language_can_change_before_login_and_stays_on_this_site(self):
+        response = self.client.post("/idioma/", {"language": "nl", "next": "https://evil.test/"})
+        self.assertEqual(response.url, "/")
+        self.assertContains(self.client.get("/conta/login/"), '<html lang="nl">')
+
+    def test_first_visit_follows_the_browser_and_falls_back_to_portuguese(self):
+        for browser, code in [("fr-BE,fr;q=0.9", "fr"), ("nl-BE", "nl"), ("de-DE", "pt-br"), ("pt-PT", "pt-br")]:
+            response = Client().get("/conta/login/", headers={"accept-language": browser})
+            self.assertContains(response, f'<html lang="{code}">')
+
+    def test_every_language_translates_the_same_texts(self):
+        texts = {}
+        for code in ["en", "nl", "fr"]:
+            path = Path(settings.BASE_DIR, "locale", code, "LC_MESSAGES", "django.mo")
+            with path.open("rb") as file:
+                texts[code] = {key for key, value in gettext.GNUTranslations(file)._catalog.items() if key and value}
+            texts[code] = {key[0] if isinstance(key, tuple) else key for key in texts[code]}
+        self.assertEqual(texts["en"], texts["nl"])
+        self.assertEqual(texts["en"], texts["fr"])
 
 
 class YoutubeIdTests(SimpleTestCase):

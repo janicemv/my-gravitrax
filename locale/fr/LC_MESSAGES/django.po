@@ -1,0 +1,339 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: my-gravitrax\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Todas as linhas"
+msgstr "Toutes les gammes"
+
+msgid "Ordem da planilha"
+msgstr "Ordre du tableau"
+
+msgid "Faltam menos peças"
+msgstr "Moins de pièces manquantes"
+
+msgid "Menores primeiro"
+msgstr "Plus petits d’abord"
+
+msgid "Maiores primeiro"
+msgstr "Plus grands d’abord"
+
+msgid "Só Core"
+msgstr "Core uniquement"
+
+msgid "Com PRO"
+msgstr "Avec PRO"
+
+msgid "Com POWER"
+msgstr "Avec POWER"
+
+msgid "Com Skytrax"
+msgstr "Avec Skytrax"
+
+msgid "Plataformas"
+msgstr "Plateformes"
+
+msgid "Bolinhas"
+msgstr "Billes"
+
+msgid "Altura"
+msgstr "Hauteur"
+
+msgid "Trilhos"
+msgstr "Rails"
+
+msgid "Tiles e encaixes"
+msgstr "Tuiles et inserts"
+
+msgid "Elementos Core"
+msgstr "Éléments Core"
+
+msgid "Elementos PRO"
+msgstr "Éléments PRO"
+
+msgid "Elementos POWER"
+msgstr "Éléments POWER"
+
+msgid "Elementos Skytrax"
+msgstr "Éléments Skytrax"
+
+msgid "Acessórios"
+msgstr "Accessoires"
+
+msgid "Starter e Action Sets"
+msgstr "Starter Sets et Action Sets"
+
+msgid "Extensões"
+msgstr "Extensions"
+
+msgid "The Game"
+msgstr "The Game"
+
+msgid "GO"
+msgstr "GO"
+
+msgid "Elementos"
+msgstr "Éléments"
+
+#, python-format
+msgid "Sem título (%(code)s)"
+msgstr "Sans titre (%(code)s)"
+
+msgid "Use um número de 0 a 99."
+msgstr "Utilisez un nombre de 0 à 99."
+
+msgid "Bolinhas de qualquer cor"
+msgstr "Billes de n’importe quelle couleur"
+
+msgid "Já tem uma conta?"
+msgstr "Vous avez déjà un compte ?"
+
+msgid "Entre aqui"
+msgstr "Connectez-vous ici"
+
+msgid "Conta"
+msgstr "Compte"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Senha"
+msgstr "Mot de passe"
+
+msgid "Verificação em duas etapas"
+msgstr "Validation en deux étapes"
+
+msgid "Sair"
+msgstr "Se déconnecter"
+
+msgid "Ir para o conteúdo"
+msgstr "Aller au contenu"
+
+msgid "Meu GraviTrax"
+msgstr "Mon GraviTrax"
+
+msgid "Principal"
+msgstr "Menu principal"
+
+msgid "Tracks"
+msgstr "Circuits"
+
+msgid "Meus sets"
+msgstr "Mes sets"
+
+msgid "Conteúdo"
+msgstr "Contenu"
+
+msgid "Idioma"
+msgstr "Langue"
+
+msgid "Código CODE copiado. Cole no app GraviTrax."
+msgstr "Code CODE copié. Collez-le dans l’appli GraviTrax."
+
+msgid "Não deu para copiar. O código é CODE"
+msgstr "Impossible de copier. Le code est CODE"
+
+msgid "Não deu para salvar. Confira a conexão e tente de novo."
+msgstr "Impossible d’enregistrer. Vérifiez votre connexion et réessayez."
+
+#, python-format
+msgid "%(n)s peça"
+msgid_plural "%(n)s peças"
+msgstr[0] "%(n)s pièce"
+msgstr[1] "%(n)s pièces"
+
+#, python-format
+msgid "falta %(n)s"
+msgid_plural "faltam %(n)s"
+msgstr[0] "il en manque %(n)s"
+msgstr[1] "il en manque %(n)s"
+
+#, python-format
+msgid "você tem %(owned)s"
+msgstr "vous en avez %(owned)s"
+
+msgid "Buscar set"
+msgstr "Chercher un set"
+
+msgid "Linha"
+msgstr "Gamme"
+
+msgid "Só os que tenho"
+msgstr "Seulement ceux que j’ai"
+
+msgid "Filtrar"
+msgstr "Filtrer"
+
+#, python-format
+msgid "Tirar um %(name)s"
+msgstr "Retirer un %(name)s"
+
+#, python-format
+msgid "Quantos você tem de %(name)s"
+msgstr "Combien vous avez de %(name)s"
+
+#, python-format
+msgid "Somar um %(name)s"
+msgstr "Ajouter un %(name)s"
+
+msgid "Salvar"
+msgstr "Enregistrer"
+
+msgid "Resumo da coleção"
+msgstr "Résumé de la collection"
+
+msgid "Peças"
+msgstr "Pièces"
+
+msgid "Custo"
+msgstr "Coût"
+
+msgid "Tracks que dá para montar"
+msgstr "Circuits réalisables"
+
+msgid "Copiar código"
+msgstr "Copier le code"
+
+msgid "Vídeo"
+msgstr "Vidéo"
+
+msgid "Lista de peças não informada"
+msgstr "Liste de pièces non disponible"
+
+msgid "Dá para montar"
+msgstr "Réalisable"
+
+#, python-format
+msgid "Falta %(n)s peça"
+msgid_plural "Faltam %(n)s peças"
+msgstr[0] "Il manque %(n)s pièce"
+msgstr[1] "Il manque %(n)s pièces"
+
+#, python-format
+msgid "Ver vídeo: %(title)s"
+msgstr "Voir la vidéo : %(title)s"
+
+msgid "Ver"
+msgstr "Afficher"
+
+msgid "Por set"
+msgstr "Par set"
+
+msgid "Por peça"
+msgstr "Par pièce"
+
+msgid "fora de linha"
+msgstr "plus fabriqué"
+
+msgid "Você ainda não marcou nenhum set."
+msgstr "Vous n’avez encore ajouté aucun set."
+
+msgid "Nenhum set com esses filtros."
+msgstr "Aucun set avec ces filtres."
+
+msgid "Ver todos os sets"
+msgstr "Voir tous les sets"
+
+msgid "Minhas peças"
+msgstr "Mes pièces"
+
+msgid "As peças aparecem aqui quando você marca os sets que tem."
+msgstr "Vos pièces apparaissent ici dès que vous ajoutez vos sets."
+
+msgid "Marcar meus sets"
+msgstr "Ajouter mes sets"
+
+msgid "Todos os sets"
+msgstr "Tous les sets"
+
+msgid "Quantos você tem"
+msgstr "Combien vous en avez"
+
+msgid "Ver unboxing"
+msgstr "Voir le déballage"
+
+msgid "Conteúdo dos sets"
+msgstr "Contenu des sets"
+
+msgid "Toque em um set para ver as peças que vêm nele."
+msgstr "Touchez un set pour voir les pièces qu’il contient."
+
+#, python-format
+msgid "Tenho %(n)s"
+msgstr "J’en ai %(n)s"
+
+msgid "Fora de linha"
+msgstr "Plus fabriqué"
+
+msgid "Todas as tracks"
+msgstr "Tous les circuits"
+
+#, python-format
+msgid "por %(name)s"
+msgstr "par %(name)s"
+
+msgid "Código no app"
+msgstr "Code dans l’appli"
+
+msgid "Abrir no app"
+msgstr "Ouvrir dans l’appli"
+
+msgid "Foto"
+msgstr "Photo"
+
+msgid "Abrir link da nota"
+msgstr "Ouvrir le lien de la note"
+
+msgid "O que falta"
+msgstr "Ce qui manque"
+
+msgid "Tracks para montar"
+msgstr "Circuits à construire"
+
+msgid "Só o que dá para montar com os meus sets"
+msgstr "Seulement ceux réalisables avec mes sets"
+
+msgid "Buscar track"
+msgstr "Chercher un circuit"
+
+msgid "Nome, autor ou código"
+msgstr "Nom, auteur ou code"
+
+msgid "Ordenar"
+msgstr "Trier"
+
+msgid "Marque os sets que você tem para saber quais tracks dá para montar."
+msgstr "Ajoutez vos sets pour savoir quels circuits vous pouvez construire."
+
+#, python-format
+msgid "%(n)s track"
+msgid_plural "%(n)s tracks"
+msgstr[0] "%(n)s circuit"
+msgstr[1] "%(n)s circuits"
+
+msgid "Nenhuma track com esses filtros cabe nos seus sets."
+msgstr "Aucun circuit avec ces filtres n’est réalisable avec vos sets."
+
+msgid "Nenhuma track com esses filtros."
+msgstr "Aucun circuit avec ces filtres."
+
+msgid "Ver as que chegam mais perto"
+msgstr "Voir ceux qui s’en approchent le plus"
+
+msgid "Páginas"
+msgstr "Pages"
+
+msgid "Anterior"
+msgstr "Précédent"
+
+#, python-format
+msgid "%(number)s de %(total)s"
+msgstr "%(number)s sur %(total)s"
+
+msgid "Próxima"
+msgstr "Suivant"

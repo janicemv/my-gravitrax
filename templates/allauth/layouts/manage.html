@@ -1,10 +1,10 @@
 {% extends "allauth/layouts/base.html" %}
-{% block subnav %}
-<nav class="chips" aria-label="Conta">
+{% load i18n %}{% block subnav %}
+<nav class="chips" aria-label="{% translate 'Conta' %}">
   {% url 'account_email' as email_url %}{% url 'account_change_password' as password_url %}{% url 'mfa_index' as mfa_url %}
-  <a class="chip" href="{{ email_url }}" {% if request.path == email_url %}aria-current="page"{% endif %}>E-mail</a>
-  <a class="chip" href="{{ password_url }}" {% if request.path == password_url %}aria-current="page"{% endif %}>Senha</a>
-  <a class="chip" href="{{ mfa_url }}" {% if request.path == mfa_url %}aria-current="page"{% endif %}>Verificação em duas etapas</a>
-  <a class="chip" href="{% url 'account_logout' %}">Sair</a>
+  <a class="chip" href="{{ email_url }}" {% if request.path == email_url %}aria-current="page"{% endif %}>{% translate 'E-mail' %}</a>
+  <a class="chip" href="{{ password_url }}" {% if request.path == password_url %}aria-current="page"{% endif %}>{% translate 'Senha' %}</a>
+  <a class="chip" href="{{ mfa_url }}" {% if request.path == mfa_url %}aria-current="page"{% endif %}>{% translate 'Verificação em duas etapas' %}</a>
+  <a class="chip" href="{% url 'account_logout' %}">{% translate 'Sair' %}</a>
 </nav>
 {% endblock %}

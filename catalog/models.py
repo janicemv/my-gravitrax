@@ -5,6 +5,7 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 MAX_SETS_OWNED = 99
 
@@ -158,7 +159,7 @@ class Track(models.Model):
 
     @property
     def display_title(self):
-        return self.title or f"Sem título ({self.app_code or self.source_row})"
+        return self.title or _("Sem título (%(code)s)") % {"code": self.app_code or self.source_row}
 
     @property
     def youtube_id(self):
