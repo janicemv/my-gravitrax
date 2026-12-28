@@ -41,6 +41,7 @@ small { font-size: .85rem; }
 .button:hover { background: var(--ink); }
 .button.quiet { background: var(--mint); color: var(--deep); box-shadow: inset 0 0 0 1px var(--leaf); }
 .button.quiet:hover { background: var(--leaf); }
+.button.icon-only { width: 2.75rem; padding: 0; justify-content: center; }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1rem; }
 .filters > .search, .filters > .switch { grid-column: 1 / -1; }
 .search, .select select, .switch { min-height: 3rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; }

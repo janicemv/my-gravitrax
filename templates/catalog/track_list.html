@@ -22,7 +22,7 @@
     </a>
     <p class="track-meta">{% if track.total_pieces %}{% include "catalog/_piece_count.html" with total=track.total_pieces %}{% endif %}{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
     {% include "catalog/_track_status.html" with missing=track.missing %}
-    <div class="track-actions">{% include "catalog/_track_actions.html" %}<a class="button quiet" href="{{ track.get_absolute_url }}">{% translate 'Pieces' %}</a></div>
+    <div class="track-actions">{% include "catalog/_track_actions.html" with in_list=True %}<a class="button quiet" href="{{ track.get_absolute_url }}">{% translate 'Pieces' %}</a></div>
   </li>
   {% empty %}
   <li class="empty"><p>{% if filters.buildable %}{% translate 'No tracks with these filters can be built with your sets.' %}{% else %}{% translate 'No tracks match these filters.' %}{% endif %}</p><a class="button" href="{% url 'catalog:track_list' %}?sort=missing">{% translate 'See the closest matches' %}</a></li>

@@ -160,6 +160,10 @@ class CatalogTests(TestCase):
         self.assertContains(self.client.get("/"), 'class="cover blank"')
         self.assertIn("https://lh3.googleusercontent.com", self.client.get("/").headers["Content-Security-Policy"])
 
+    def test_list_opens_tracks_in_the_app(self):
+        Track.objects.filter(source_row=6).update(launch_url="https://gravitrax.link/abc")
+        self.assertContains(self.client.get("/"), 'href="https://gravitrax.link/abc"', count=1)
+
     def test_health_check_is_public(self):
         self.assertContains(Client().get("/health/"), "ok")
 
