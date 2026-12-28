@@ -4,6 +4,6 @@ django-csp==4.0
 django-environ==0.14.0
 argon2-cffi==25.1.0
 whitenoise==6.12.0
-# Usados só pelo comando import_gravisheet
+# Only used by the import_gravisheet command
 openpyxl==3.1.5
 pillow==13.0.0

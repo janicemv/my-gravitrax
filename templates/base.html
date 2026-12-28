@@ -12,37 +12,37 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body>
-  <a class="skip" href="#conteudo">{% translate 'Ir para o conteúdo' %}</a>
+  <a class="skip" href="#content">{% translate 'Skip to content' %}</a>
   <header class="topbar">
     <div class="wrap topbar-row">
-      <a class="brand" href="{% url 'catalog:track_list' %}"><img src="{% static 'icon.svg' %}" alt="" width="36" height="36"><span>{% translate 'Meu GraviTrax' %}</span></a>
+      <a class="brand" href="{% url 'catalog:track_list' %}"><img src="{% static 'icon.svg' %}" alt="" width="36" height="36"><span>{% translate 'My GraviTrax' %}</span></a>
       {% if user.is_authenticated %}
-      <nav class="tabs" aria-label="{% translate 'Principal' %}">
+      <nav class="tabs" aria-label="{% translate 'Main' %}">
         <a href="{% url 'catalog:track_list' %}" {% if tab == "tracks" %}aria-current="page"{% endif %}>{% icon "tracks" %}<span>{% translate 'Tracks' %}</span></a>
-        <a href="{% url 'catalog:collection' %}" {% if tab == "collection" %}aria-current="page"{% endif %}>{% icon "collection" %}<span>{% translate 'Meus sets' %}</span></a>
-        <a href="{% url 'catalog:set_list' %}" {% if tab == "sets" %}aria-current="page"{% endif %}>{% icon "sets" %}<span>{% translate 'Conteúdo' %}</span></a>
-        <a href="{% url 'account_email' %}" {% if not tab %}aria-current="page"{% endif %}>{% icon "account" %}<span>{% translate 'Conta' %}</span></a>
+        <a href="{% url 'catalog:collection' %}" {% if tab == "collection" %}aria-current="page"{% endif %}>{% icon "collection" %}<span>{% translate 'My sets' %}</span></a>
+        <a href="{% url 'catalog:set_list' %}" {% if tab == "sets" %}aria-current="page"{% endif %}>{% icon "sets" %}<span>{% translate 'Contents' %}</span></a>
+        <a href="{% url 'account_email' %}" {% if not tab %}aria-current="page"{% endif %}>{% icon "account" %}<span>{% translate 'Account' %}</span></a>
       </nav>
       {% endif %}
       {% get_available_languages as LANGUAGES %}
       <form class="language" method="post" action="{% url 'set_language' %}" data-autosubmit>
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <select name="language" aria-label="{% translate 'Idioma' %}" autocomplete="off">
+        <select name="language" aria-label="{% translate 'Language' %}" autocomplete="off">
           {% for code, name in LANGUAGES %}<option value="{{ code }}" lang="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ name }}</option>{% endfor %}
         </select>
         <noscript><button class="button" type="submit">OK</button></noscript>
       </form>
     </div>
   </header>
-  <main id="conteudo" class="wrap {% block main_class %}{% endblock %}">
+  <main id="content" class="wrap {% block main_class %}{% endblock %}">
     {% if messages %}<ul class="messages">{% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
     {% block subnav %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"
-    data-copied="{% translate 'Código CODE copiado. Cole no app GraviTrax.' %}"
-    data-copy-failed="{% translate 'Não deu para copiar. O código é CODE' %}"
-    data-save-failed="{% translate 'Não deu para salvar. Confira a conexão e tente de novo.' %}"></div>
+    data-copied="{% translate 'Code CODE copied. Paste it in the GraviTrax app.' %}"
+    data-copy-failed="{% translate 'Couldn’t copy. The code is CODE' %}"
+    data-save-failed="{% translate 'Couldn’t save. Check your connection and try again.' %}"></div>
 </body>
 </html>

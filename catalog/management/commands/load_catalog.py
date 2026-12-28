@@ -10,10 +10,10 @@ DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
 
 
 class Command(BaseCommand):
-    help = "Carrega sets, peças e tracks no banco. Pode rodar de novo sem perder as coleções."
+    help = "Load sets, pieces and tracks into the database. Safe to run again: collections are kept."
 
     def add_arguments(self, parser):
-        parser.add_argument("--owner", metavar="EMAIL", help="também copia para esta conta os sets marcados na planilha")
+        parser.add_argument("--owner", metavar="EMAIL", help="also copy the sets marked in the spreadsheet to this account")
 
     def handle(self, *args, owner=None, **options):
         data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -21,8 +21,8 @@ class Command(BaseCommand):
         if owner:
             user = get_user_model().objects.filter(email__iexact=owner).first()
             if user is None:
-                raise CommandError(f"Nenhuma conta com o e-mail {owner}. Crie a conta no app primeiro.")
+                raise CommandError(f"No account with the email {owner}. Create it in the app first.")
         counts = load(data)
-        self.stdout.write(self.style.SUCCESS("{sets} sets, {pieces} peças e {tracks} tracks carregados.".format(**counts)))
+        self.stdout.write(self.style.SUCCESS("Loaded {sets} sets, {pieces} pieces and {tracks} tracks.".format(**counts)))
         if user:
-            self.stdout.write(self.style.SUCCESS(f"{load_owned(user, data['owned'])} sets copiados para {owner}."))
+            self.stdout.write(self.style.SUCCESS(f"{load_owned(user, data['owned'])} sets copied to {owner}."))

@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load i18n icons %}
-{% block head_title %}{% translate 'Tracks para montar' %}{% endblock %}
+{% block head_title %}{% translate 'Tracks to build' %}{% endblock %}
 {% block content %}
-<h1>{% translate 'Tracks para montar' %}</h1>
+<h1>{% translate 'Tracks to build' %}</h1>
 <form class="filters" method="get" data-filters>
-  <label class="switch hero"><input type="checkbox" name="buildable" value="1" {% if filters.buildable %}checked{% endif %}><span>{% translate 'Só o que dá para montar com os meus sets' %}</span><b>{{ buildable_total }}</b></label>
-  <label class="search">{% icon "search" %}<span class="sr">{% translate 'Buscar track' %}</span><input type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Nome, autor ou código' %}" maxlength="80"></label>
-  <label class="select"><span class="sr">{% translate 'Linha' %}</span><select name="line">{% for value, label in form.LINES %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-  <label class="select"><span class="sr">{% translate 'Ordenar' %}</span><select name="sort">{% for value, label in form.SORTS %}<option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-  <noscript><button class="button" type="submit">{% translate 'Filtrar' %}</button></noscript>
+  <label class="switch hero"><input type="checkbox" name="buildable" value="1" {% if filters.buildable %}checked{% endif %}><span>{% translate 'Only what I can build with my sets' %}</span><b>{{ buildable_total }}</b></label>
+  <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search tracks' %}</span><input type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Name, author or code' %}" maxlength="80"></label>
+  <label class="select"><span class="sr">{% translate 'Line' %}</span><select name="line">{% for value, label in form.LINES %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label class="select"><span class="sr">{% translate 'Sort' %}</span><select name="sort">{% for value, label in form.SORTS %}<option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <noscript><button class="button" type="submit">{% translate 'Filter' %}</button></noscript>
 </form>
-{% if not has_sets %}<div class="hint"><p>{% translate 'Marque os sets que você tem para saber quais tracks dá para montar.' %}</p><a class="button" href="{% url 'catalog:collection' %}">{% translate 'Marcar meus sets' %}</a></div>{% endif %}
+{% if not has_sets %}<div class="hint"><p>{% translate 'Add the sets you own to see which tracks you can build.' %}</p><a class="button" href="{% url 'catalog:collection' %}">{% translate 'Add my sets' %}</a></div>{% endif %}
 <p class="count">{% blocktranslate count n=page.paginator.count %}{{ n }} track{% plural %}{{ n }} tracks{% endblocktranslate %}</p>
 <ul class="tracks">
   {% for track in page %}
@@ -18,21 +18,21 @@
     {% include "catalog/_video.html" %}
     <a class="track-main" href="{{ track.get_absolute_url }}">
       <strong>{{ track.display_title }}</strong>
-      {% if track.contributor %}<span class="by">{% blocktranslate with name=track.contributor %}por {{ name }}{% endblocktranslate %}</span>{% endif %}
+      {% if track.contributor %}<span class="by">{% blocktranslate with name=track.contributor %}by {{ name }}{% endblocktranslate %}</span>{% endif %}
     </a>
     <p class="track-meta">{% if track.total_pieces %}{% include "catalog/_piece_count.html" with total=track.total_pieces %}{% endif %}{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
     {% include "catalog/_track_status.html" with missing=track.missing %}
-    <div class="track-actions">{% include "catalog/_track_actions.html" %}<a class="button quiet" href="{{ track.get_absolute_url }}">{% translate 'Peças' %}</a></div>
+    <div class="track-actions">{% include "catalog/_track_actions.html" %}<a class="button quiet" href="{{ track.get_absolute_url }}">{% translate 'Pieces' %}</a></div>
   </li>
   {% empty %}
-  <li class="empty"><p>{% if filters.buildable %}{% translate 'Nenhuma track com esses filtros cabe nos seus sets.' %}{% else %}{% translate 'Nenhuma track com esses filtros.' %}{% endif %}</p><a class="button" href="{% url 'catalog:track_list' %}?sort=missing">{% translate 'Ver as que chegam mais perto' %}</a></li>
+  <li class="empty"><p>{% if filters.buildable %}{% translate 'No tracks with these filters can be built with your sets.' %}{% else %}{% translate 'No tracks match these filters.' %}{% endif %}</p><a class="button" href="{% url 'catalog:track_list' %}?sort=missing">{% translate 'See the closest matches' %}</a></li>
   {% endfor %}
 </ul>
 {% if page.has_other_pages %}
-<nav class="pager" aria-label="{% translate 'Páginas' %}">
-  {% if page.has_previous %}<a class="button quiet" href="{% querystring page=page.previous_page_number %}">{% translate 'Anterior' %}</a>{% endif %}
-  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}{{ number }} de {{ total }}{% endblocktranslate %}</span>
-  {% if page.has_next %}<a class="button quiet" href="{% querystring page=page.next_page_number %}">{% translate 'Próxima' %}</a>{% endif %}
+<nav class="pager" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="button quiet" href="{% querystring page=page.previous_page_number %}">{% translate 'Previous' %}</a>{% endif %}
+  <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}{{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="button quiet" href="{% querystring page=page.next_page_number %}">{% translate 'Next' %}</a>{% endif %}
 </nav>
 {% endif %}
 {% endblock %}

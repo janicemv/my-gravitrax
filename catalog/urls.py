@@ -8,7 +8,7 @@ urlpatterns = [
     path("tracks/<int:pk>/", views.track_detail, name="track_detail"),
     path("sets/", views.set_list, name="set_list"),
     path("sets/<slug:slug>/", views.set_detail, name="set_detail"),
-    path("sets/<slug:slug>/quantidade/", views.set_quantity, name="set_quantity"),
-    path("colecao/", views.collection, name="collection"),
-    path("colecao/pecas/", views.collection_pieces, name="collection_pieces"),
+    path("sets/<slug:slug>/quantity/", views.set_quantity, name="set_quantity"),
+    path("collection/", views.collection, name="collection"),
+    path("collection/pieces/", views.collection_pieces, name="collection_pieces"),
 ]

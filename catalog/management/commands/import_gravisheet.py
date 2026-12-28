@@ -12,7 +12,7 @@ IMAGE_FOLDER = Path(__file__).resolve().parents[2] / "static" / "catalog" / "pie
 
 
 class Command(BaseCommand):
-    help = "Lê uma planilha GraviSheet (.xlsx), atualiza catalog.json e as imagens, e carrega no banco."
+    help = "Read a GraviSheet spreadsheet (.xlsx), update catalog.json and the images, and load them into the database."
 
     def add_arguments(self, parser):
         parser.add_argument("xlsx", type=Path)
@@ -24,6 +24,6 @@ class Command(BaseCommand):
         if not any(t["app_code"] for t in data["tracks"]):
             # A download without access to the source sheet has piece counts but no names or codes.
             data["tracks"] = json.loads(DATA_FILE.read_text(encoding="utf-8"))["tracks"]
-            self.stderr.write(self.style.WARNING("Planilha sem nomes e códigos das tracks: mantive as tracks atuais."))
+            self.stderr.write(self.style.WARNING("The spreadsheet has no track names or codes: kept the current tracks."))
         DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         call_command("load_catalog", stdout=self.stdout)

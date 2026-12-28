@@ -10,23 +10,23 @@ class QuantityForm(forms.Form):
 
 class SetFilterForm(forms.Form):
     q = forms.CharField(required=False, max_length=80)
-    line = forms.ChoiceField(required=False, choices=[("", _("Todas as linhas")), *Line.choices])
+    line = forms.ChoiceField(required=False, choices=[("", _("All lines")), *Line.choices])
     owned = forms.BooleanField(required=False)
 
 
 class TrackFilterForm(forms.Form):
     SORTS = [
-        ("", _("Ordem da planilha")),
-        ("missing", _("Faltam menos peças")),
-        ("small", _("Menores primeiro")),
-        ("big", _("Maiores primeiro")),
+        ("", _("Spreadsheet order")),
+        ("missing", _("Fewest pieces missing")),
+        ("small", _("Smallest first")),
+        ("big", _("Largest first")),
     ]
     LINES = [
-        ("", _("Todas as linhas")),
-        ("core", _("Só Core")),
-        ("pro", _("Com PRO")),
-        ("power", _("Com POWER")),
-        ("skytrax", _("Com Skytrax")),
+        ("", _("All lines")),
+        ("core", _("Core only")),
+        ("pro", _("With PRO")),
+        ("power", _("With POWER")),
+        ("skytrax", _("With Skytrax")),
     ]
 
     q = forms.CharField(required=False, max_length=80)

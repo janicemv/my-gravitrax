@@ -14,7 +14,7 @@
         </a>
     {% endsetvar %}
     {% element p %}
-        {% translate 'Já tem uma conta?' %} <a href="{{ login_url }}">{% translate 'Entre aqui' %}</a>
+        {% translate 'Already have an account?' %} <a href="{{ login_url }}">{% translate 'Sign in here' %}</a>
     {% endelement %}
     {% if not SOCIALACCOUNT_ONLY %}
         {% url 'account_signup' as action_url %}

@@ -13,13 +13,13 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="track",
             name="image_url",
-            field=models.URLField(blank=True, max_length=500, verbose_name="foto"),
+            field=models.URLField(blank=True, max_length=500, verbose_name="photo"),
         ),
         migrations.AddField(
             model_name="track",
             name="notes_url",
             field=models.URLField(
-                blank=True, max_length=500, verbose_name="link das notas"
+                blank=True, max_length=500, verbose_name="notes link"
             ),
         ),
     ]

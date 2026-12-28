@@ -3,7 +3,10 @@ from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.test import Client, SimpleTestCase, TestCase, override_settings
+from django.core.management import call_command
+from django.db import connection
+from django.db.migrations.executor import MigrationExecutor
+from django.test import Client, SimpleTestCase, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
 from openpyxl import Workbook
 
@@ -24,7 +27,7 @@ def piece(slug, category="tiles", **extra):
 
 def track(row, contents, marbles=0, **extra):
     return {
-        "source_row": row, "title": f"Pista {row}", "contributor": "Ana", "app_code": f"CODE{row}",
+        "source_row": row, "title": f"Track {row}", "contributor": "Ana", "app_code": f"CODE{row}",
         "video_url": "https://youtu.be/abc", "launch_url": "", "image_url": "", "notes": "", "notes_url": "", "marbles": marbles,
         "uses_pro": False, "uses_power": False, "uses_skytrax": False, "contents": contents,
     } | extra
@@ -38,7 +41,7 @@ def gravi_set(slug, contents):
 
 
 DATA = {
-    "piece_categories": [{"slug": "tiles", "name": "Tiles"}, {"slug": "marbles", "name": "Bolinhas"}],
+    "piece_categories": [{"slug": "tiles", "name": "Tiles"}, {"slug": "marbles", "name": "Marbles"}],
     "pieces": [piece("curve"), piece("lift"), piece("red", "marbles", is_marble=True), piece("blue", "marbles", is_marble=True)],
     "set_categories": [{"slug": "starter", "name": "Starter"}],
     "sets": [gravi_set("base", {"curve": 4, "red": 1, "blue": 1}), gravi_set("extra", {"lift": 1})],
@@ -71,15 +74,15 @@ class CatalogTests(TestCase):
         return [t.source_row for t in page]
 
     def test_pages_need_login(self):
-        for url in ["/", "/sets/", "/sets/base/", "/colecao/", "/colecao/pecas/", f"/tracks/{Track.objects.first().pk}/"]:
-            self.assertRedirects(Client().get(url), f"/conta/login/?next={url}", fetch_redirect_response=False)
-        response = Client().post("/sets/base/quantidade/", {"quantity": 1})
+        for url in ["/", "/sets/", "/sets/base/", "/collection/", "/collection/pieces/", f"/tracks/{Track.objects.first().pk}/"]:
+            self.assertRedirects(Client().get(url), f"/account/login/?next={url}", fetch_redirect_response=False)
+        response = Client().post("/sets/base/quantity/", {"quantity": 1})
         self.assertEqual(response.status_code, 302)
         self.assertFalse(OwnedSet.objects.exists())
 
     def test_every_page_opens(self):
         self.own("base", 1)
-        urls = ["/", "/?sort=missing", "/?line=pro&page=abc", "/?line=bogus", "/sets/", "/sets/base/", "/colecao/?owned=1", "/colecao/pecas/"]
+        urls = ["/", "/?sort=missing", "/?line=pro&page=abc", "/?line=bogus", "/sets/", "/sets/base/", "/collection/?owned=1", "/collection/pieces/"]
         for url in urls + [t.get_absolute_url() for t in Track.objects.all()]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
@@ -103,7 +106,7 @@ class CatalogTests(TestCase):
     def test_collections_are_private(self):
         self.own("base", 3)
         self.client.force_login(self.other)
-        self.assertEqual(self.client.get("/colecao/").context["summary"]["sets"], 0)
+        self.assertEqual(self.client.get("/collection/").context["summary"]["sets"], 0)
 
     def test_quantity_limits(self):
         for bad in ["-1", "100", "abc", ""]:
@@ -115,7 +118,7 @@ class CatalogTests(TestCase):
     def test_quantity_needs_csrf_token(self):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.user)
-        self.assertEqual(client.post("/sets/base/quantidade/", {"quantity": 1}).status_code, 403)
+        self.assertEqual(client.post("/sets/base/quantity/", {"quantity": 1}).status_code, 403)
 
     def test_reload_keeps_collections(self):
         self.own("base", 2)
@@ -138,7 +141,7 @@ class CatalogTests(TestCase):
         for url in ["/", Track.objects.get(source_row=6).get_absolute_url()]:
             page = self.client.get(url)
             self.assertContains(page, 'data-youtube="kdGwGR0M04Y"', count=1)
-            # The cover and the "Vídeo" button, which opens YouTube in another tab.
+            # The cover and the "Video" button, which opens YouTube in another tab.
             self.assertContains(page, 'href="https://youtu.be/kdGwGR0M04Y?si=x" target="_blank"', count=2)
         other = self.client.get(Track.objects.get(source_row=7).get_absolute_url())
         self.assertNotContains(other, "data-youtube")
@@ -153,8 +156,8 @@ class CatalogTests(TestCase):
         self.assertEqual(headers["X-Frame-Options"], "DENY")
 
     def test_set_without_contents_still_listed(self):
-        GraviSet.objects.create(slug="vazio", name="Vazio", category_id=GraviSet.objects.first().category_id)
-        self.assertContains(self.client.get("/sets/"), "Vazio")
+        GraviSet.objects.create(slug="empty", name="Empty box", category_id=GraviSet.objects.first().category_id)
+        self.assertContains(self.client.get("/sets/"), "Empty box")
 
 
 @override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
@@ -169,29 +172,54 @@ class LanguageTests(TestCase):
     def test_choosing_a_language_changes_the_pages(self):
         self.client.force_login(self.user)
         for code, title in self.TITLES.items():
-            response = self.client.post("/idioma/", {"language": code, "next": "/"}, follow=True)
+            response = self.client.post("/language/", {"language": code, "next": "/"}, follow=True)
             self.assertContains(response, title)
             self.assertContains(response, f'<html lang="{code}">')
 
     def test_language_can_change_before_login_and_stays_on_this_site(self):
-        response = self.client.post("/idioma/", {"language": "nl", "next": "https://evil.test/"})
+        response = self.client.post("/language/", {"language": "nl", "next": "https://evil.test/"})
         self.assertEqual(response.url, "/")
-        self.assertContains(self.client.get("/conta/login/"), '<html lang="nl">')
+        self.assertContains(self.client.get("/account/login/"), '<html lang="nl">')
 
-    def test_first_visit_follows_the_browser_and_falls_back_to_portuguese(self):
-        for browser, code in [("fr-BE,fr;q=0.9", "fr"), ("nl-BE", "nl"), ("de-DE", "pt-br"), ("pt-PT", "pt-br")]:
-            response = Client().get("/conta/login/", headers={"accept-language": browser})
+    def test_first_visit_follows_the_browser_and_falls_back_to_english(self):
+        for browser, code in [("fr-BE,fr;q=0.9", "fr"), ("nl-BE", "nl"), ("de-DE", "en"), ("pt-PT", "pt-br")]:
+            response = Client().get("/account/login/", headers={"accept-language": browser})
             self.assertContains(response, f'<html lang="{code}">')
 
     def test_every_language_translates_the_same_texts(self):
         texts = {}
-        for code in ["en", "nl", "fr"]:
+        for code in ["pt_BR", "nl", "fr"]:
             path = Path(settings.BASE_DIR, "locale", code, "LC_MESSAGES", "django.mo")
             with path.open("rb") as file:
                 texts[code] = {key for key, value in gettext.GNUTranslations(file)._catalog.items() if key and value}
             texts[code] = {key[0] if isinstance(key, tuple) else key for key in texts[code]}
-        self.assertEqual(texts["en"], texts["nl"])
-        self.assertEqual(texts["en"], texts["fr"])
+        self.assertEqual(texts["pt_BR"], texts["nl"])
+        self.assertEqual(texts["pt_BR"], texts["fr"])
+
+
+class SetAddressMigrationTests(TransactionTestCase):
+    """Quantities saved before the addresses became English must survive the update."""
+
+    def migrate(self, name):
+        executor = MigrationExecutor(connection)
+        executor.migrate([("catalog", name)])
+        return executor.loader.project_state([("catalog", name)]).apps
+
+    def test_quantities_follow_the_renamed_sets(self):
+        self.addCleanup(call_command, "migrate", verbosity=0)
+        apps = self.migrate("0002_track_photo_and_note_links")
+        category = apps.get_model("catalog", "SetCategory").objects.create(slug="extensoes", name="Extensões")
+        old = apps.get_model("catalog", "GraviSet").objects.create(slug="extensoes-trax", name="Trax", category=category)
+        user = get_user_model().objects.create_user("ana", "ana@example.com", "x")
+        apps.get_model("catalog", "OwnedSet").objects.create(user_id=user.pk, gravi_set=old, quantity=3)
+        self.migrate("0003_english_set_addresses")
+        load(DATA | {
+            "set_categories": [{"slug": "extensions", "name": "Extensions"}],
+            "sets": [gravi_set("extensions-trax", {"curve": 1}) | {"category": "extensions"}],
+        })
+        owned = OwnedSet.objects.get(user=user)
+        self.assertEqual((owned.gravi_set.slug, owned.quantity), ("extensions-trax", 3))
+        self.assertEqual(GraviSet.objects.count(), 1)
 
 
 class YoutubeIdTests(SimpleTestCase):
@@ -209,7 +237,7 @@ class TrackSheetTests(TestCase):
     def test_reads_names_links_and_pieces(self):
         sheet = Workbook().active
         pieces = [piece(f"p{i}", "platforms") for i in range(6)] + [piece("red", "marbles", is_marble=True), piece("stacker", "height")]
-        for col, value in {3: "Liam", 4: "Trigger  Happy", 5: "📽️", 6: "ABC123", 8: "Nota", 13: 2, 19: 4, 20: 7}.items():
+        for col, value in {3: "Liam", 4: "Trigger  Happy", 5: "📽️", 6: "ABC123", 8: "Note", 13: 2, 19: 4, 20: 7}.items():
             sheet.cell(6, col, value)
         sheet.cell(6, 5).hyperlink = "https://youtu.be/xyz"
         sheet.cell(7, 2, "#REF!")

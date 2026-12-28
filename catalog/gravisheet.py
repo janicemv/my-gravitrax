@@ -15,26 +15,26 @@ TRACK_FIRST_ROW, TRACK_LAST_ROW = 6, 599
 
 # The sheet marks a set's product line with the row's background color.
 LINE_BY_COLOR = {"FFFCE5CD": "pro", "FFCCC0A9": "power", "FFA9BBCC": "skytrax"}
-# Saved in Portuguese and translated when shown.
+# Saved in English and translated when shown.
 CATEGORY_NAMES = {
-    "platforms": gettext_noop("Plataformas"),
-    "marbles": gettext_noop("Bolinhas"),
-    "height": gettext_noop("Altura"),
-    "track": gettext_noop("Trilhos"),
-    "tiles-and-inserts": gettext_noop("Tiles e encaixes"),
-    "core-elements": gettext_noop("Elementos Core"),
-    "pro-elements": gettext_noop("Elementos PRO"),
-    "power-elements": gettext_noop("Elementos POWER"),
-    "skytrax-elements": gettext_noop("Elementos Skytrax"),
-    "accessories": gettext_noop("Acessórios"),
+    "platforms": gettext_noop("Platforms"),
+    "marbles": gettext_noop("Marbles"),
+    "height": gettext_noop("Height"),
+    "track": gettext_noop("Rails"),
+    "tiles-and-inserts": gettext_noop("Tiles and inserts"),
+    "core-elements": gettext_noop("Core elements"),
+    "pro-elements": gettext_noop("PRO elements"),
+    "power-elements": gettext_noop("POWER elements"),
+    "skytrax-elements": gettext_noop("Skytrax elements"),
+    "accessories": gettext_noop("Accessories"),
 }
 SET_CATEGORY_NAMES = {
-    "GRAVITRAX STARTER SETS": gettext_noop("Starter e Action Sets"),
-    "GRAVITRAX EXTENSIONS": gettext_noop("Extensões"),
+    "GRAVITRAX STARTER SETS": gettext_noop("Starter and Action Sets"),
+    "GRAVITRAX EXTENSIONS": gettext_noop("Extensions"),
     "GRAVITRAX THE GAME": gettext_noop("The Game"),
     "GRAVITRAX GO": gettext_noop("GO"),
-    "GRAVITRAX ELEMENTS": gettext_noop("Elementos"),
-    "GRAVITRAX ACCESSORIES": gettext_noop("Acessórios"),
+    "GRAVITRAX ELEMENTS": gettext_noop("Elements"),
+    "GRAVITRAX ACCESSORIES": gettext_noop("Accessories"),
 }
 # Piece groups that make a track count as PRO or POWER beyond their own category
 # (same ranges as the sheet's PRO and POWER columns).
@@ -55,7 +55,7 @@ def quantity(value, where, warnings) -> int:
         return 0
     if isinstance(value, (int, float)) and value >= 0:
         return int(value)
-    warnings.append(f"{where}: valor ignorado {value!r}")
+    warnings.append(f"{where}: ignored value {value!r}")
     return 0
 
 
@@ -116,7 +116,7 @@ def parse_sets(formulas, values, pieces, warnings):
             continue
         contents = {}
         for piece in pieces:
-            count = quantity(values.cell(row, piece["column"]).value, f"Set Contents, linha {row}", warnings)
+            count = quantity(values.cell(row, piece["column"]).value, f"Set Contents, row {row}", warnings)
             if count:
                 contents[piece["slug"]] = count
         cost, currency = parse_cost(formulas, values, row)
@@ -148,7 +148,7 @@ def parse_tracks(formulas, values, pieces, warnings, first_col=2):
             value = clean(values.cell(row, first_col + offset).value)
             return "" if value.startswith("#") else value
 
-        where = f"{values.title}, linha {row}"
+        where = f"{values.title}, row {row}"
         contents = {}
         for col, piece in columns.items():
             count = quantity(values.cell(row, col).value, where, warnings)
@@ -183,7 +183,7 @@ def parse_owned(values, sets, warnings):
     by_name = {}
     for row in range(6, values.max_row + 1):
         name = clean(str(values.cell(row, 1).value or "").replace("🚫", ""))
-        count = quantity(values.cell(row, 2).value, f"Sets You Own, linha {row}", warnings) if name else 0
+        count = quantity(values.cell(row, 2).value, f"Sets You Own, row {row}", warnings) if name else 0
         if count:
             by_name[name] = count
     return {s["slug"]: by_name[s["name"]] for s in sets if s["name"] in by_name}

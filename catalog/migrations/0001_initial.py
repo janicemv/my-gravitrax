@@ -28,15 +28,15 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("slug", models.SlugField(unique=True)),
-                ("name", models.CharField(max_length=80, verbose_name="nome")),
+                ("name", models.CharField(max_length=80, verbose_name="name")),
                 (
                     "position",
-                    models.PositiveSmallIntegerField(default=0, verbose_name="posição"),
+                    models.PositiveSmallIntegerField(default=0, verbose_name="position"),
                 ),
             ],
             options={
-                "verbose_name": "categoria de peça",
-                "verbose_name_plural": "categorias de peças",
+                "verbose_name": "piece category",
+                "verbose_name_plural": "piece categories",
                 "ordering": ["position"],
             },
         ),
@@ -53,15 +53,15 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("slug", models.SlugField(unique=True)),
-                ("name", models.CharField(max_length=80, verbose_name="nome")),
+                ("name", models.CharField(max_length=80, verbose_name="name")),
                 (
                     "position",
-                    models.PositiveSmallIntegerField(default=0, verbose_name="posição"),
+                    models.PositiveSmallIntegerField(default=0, verbose_name="position"),
                 ),
             ],
             options={
-                "verbose_name": "categoria de set",
-                "verbose_name_plural": "categorias de sets",
+                "verbose_name": "set category",
+                "verbose_name_plural": "set categories",
                 "ordering": ["position"],
             },
         ),
@@ -80,57 +80,57 @@ class Migration(migrations.Migration):
                 (
                     "source_row",
                     models.PositiveIntegerField(
-                        unique=True, verbose_name="linha na planilha"
+                        unique=True, verbose_name="spreadsheet row"
                     ),
                 ),
                 (
                     "title",
-                    models.CharField(blank=True, max_length=200, verbose_name="título"),
+                    models.CharField(blank=True, max_length=200, verbose_name="title"),
                 ),
                 (
                     "contributor",
-                    models.CharField(blank=True, max_length=200, verbose_name="autor"),
+                    models.CharField(blank=True, max_length=200, verbose_name="contributor"),
                 ),
                 (
                     "app_code",
                     models.CharField(
-                        blank=True, max_length=40, verbose_name="código do app"
+                        blank=True, max_length=40, verbose_name="app code"
                     ),
                 ),
                 (
                     "video_url",
-                    models.URLField(blank=True, max_length=500, verbose_name="vídeo"),
+                    models.URLField(blank=True, max_length=500, verbose_name="video"),
                 ),
                 (
                     "launch_url",
                     models.URLField(
-                        blank=True, max_length=500, verbose_name="abrir no app"
+                        blank=True, max_length=500, verbose_name="open in app"
                     ),
                 ),
-                ("notes", models.TextField(blank=True, verbose_name="notas")),
+                ("notes", models.TextField(blank=True, verbose_name="notes")),
                 (
                     "marbles_needed",
                     models.PositiveSmallIntegerField(
-                        default=0, verbose_name="bolinhas (qualquer cor)"
+                        default=0, verbose_name="marbles (any color)"
                     ),
                 ),
                 (
                     "total_pieces",
                     models.PositiveIntegerField(
-                        default=0, verbose_name="total de peças"
+                        default=0, verbose_name="total pieces"
                     ),
                 ),
                 (
                     "uses_pro",
-                    models.BooleanField(default=False, verbose_name="usa PRO"),
+                    models.BooleanField(default=False, verbose_name="uses PRO"),
                 ),
                 (
                     "uses_power",
-                    models.BooleanField(default=False, verbose_name="usa POWER"),
+                    models.BooleanField(default=False, verbose_name="uses POWER"),
                 ),
                 (
                     "uses_skytrax",
-                    models.BooleanField(default=False, verbose_name="usa Skytrax"),
+                    models.BooleanField(default=False, verbose_name="uses Skytrax"),
                 ),
             ],
             options={
@@ -151,18 +151,18 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("slug", models.SlugField(max_length=120, unique=True)),
-                ("name", models.CharField(max_length=80, verbose_name="nome")),
+                ("name", models.CharField(max_length=80, verbose_name="name")),
                 (
                     "position",
-                    models.PositiveSmallIntegerField(default=0, verbose_name="posição"),
+                    models.PositiveSmallIntegerField(default=0, verbose_name="position"),
                 ),
                 (
                     "has_image",
-                    models.BooleanField(default=False, verbose_name="tem imagem"),
+                    models.BooleanField(default=False, verbose_name="has image"),
                 ),
                 (
                     "is_marble",
-                    models.BooleanField(default=False, verbose_name="é bolinha"),
+                    models.BooleanField(default=False, verbose_name="is a marble"),
                 ),
                 (
                     "category",
@@ -174,7 +174,7 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "verbose_name": "peça",
+                "verbose_name": "piece",
                 "ordering": ["position"],
             },
         ),
@@ -191,7 +191,7 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("slug", models.SlugField(max_length=120, unique=True)),
-                ("name", models.CharField(max_length=120, verbose_name="nome")),
+                ("name", models.CharField(max_length=120, verbose_name="name")),
                 (
                     "line",
                     models.CharField(
@@ -203,12 +203,12 @@ class Migration(migrations.Migration):
                         ],
                         default="core",
                         max_length=10,
-                        verbose_name="linha",
+                        verbose_name="line",
                     ),
                 ),
                 (
                     "discontinued",
-                    models.BooleanField(default=False, verbose_name="fora de linha"),
+                    models.BooleanField(default=False, verbose_name="discontinued"),
                 ),
                 (
                     "cost",
@@ -217,7 +217,7 @@ class Migration(migrations.Migration):
                         decimal_places=2,
                         max_digits=8,
                         null=True,
-                        verbose_name="preço",
+                        verbose_name="cost",
                     ),
                 ),
                 (
@@ -226,16 +226,16 @@ class Migration(migrations.Migration):
                         choices=[("USD", "$"), ("EUR", "€")],
                         default="USD",
                         max_length=3,
-                        verbose_name="moeda",
+                        verbose_name="currency",
                     ),
                 ),
                 (
                     "video_url",
-                    models.URLField(blank=True, verbose_name="vídeo de unboxing"),
+                    models.URLField(blank=True, verbose_name="unboxing video"),
                 ),
                 (
                     "position",
-                    models.PositiveSmallIntegerField(default=0, verbose_name="posição"),
+                    models.PositiveSmallIntegerField(default=0, verbose_name="position"),
                 ),
                 (
                     "cover",
@@ -245,7 +245,7 @@ class Migration(migrations.Migration):
                         on_delete=django.db.models.deletion.SET_NULL,
                         related_name="+",
                         to="catalog.piece",
-                        verbose_name="capa",
+                        verbose_name="cover",
                     ),
                 ),
                 (
@@ -276,7 +276,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "quantity",
-                    models.PositiveSmallIntegerField(verbose_name="quantidade"),
+                    models.PositiveSmallIntegerField(verbose_name="quantity"),
                 ),
                 (
                     "gravi_set",
@@ -296,8 +296,8 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "verbose_name": "conteúdo do set",
-                "verbose_name_plural": "conteúdo do set",
+                "verbose_name": "set contents",
+                "verbose_name_plural": "set contents",
                 "ordering": ["piece__position"],
             },
         ),
@@ -322,7 +322,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "quantity",
-                    models.PositiveSmallIntegerField(verbose_name="quantidade"),
+                    models.PositiveSmallIntegerField(verbose_name="quantity"),
                 ),
                 (
                     "piece",
@@ -342,8 +342,8 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "verbose_name": "peça necessária",
-                "verbose_name_plural": "peças necessárias",
+                "verbose_name": "required piece",
+                "verbose_name_plural": "required pieces",
                 "ordering": ["piece__position"],
             },
         ),
@@ -370,7 +370,7 @@ class Migration(migrations.Migration):
                     "quantity",
                     models.PositiveSmallIntegerField(
                         validators=[django.core.validators.MaxValueValidator(99)],
-                        verbose_name="quantidade",
+                        verbose_name="quantity",
                     ),
                 ),
                 (
@@ -391,8 +391,8 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "verbose_name": "set da coleção",
-                "verbose_name_plural": "sets da coleção",
+                "verbose_name": "owned set",
+                "verbose_name_plural": "owned sets",
                 "constraints": [
                     models.UniqueConstraint(
                         fields=("user", "gravi_set"), name="unique_owned_set"

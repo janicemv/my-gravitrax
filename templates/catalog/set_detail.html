@@ -2,12 +2,12 @@
 {% load i18n icons %}
 {% block head_title %}{{ set.name }}{% endblock %}
 {% block content %}
-<a class="back" href="{% url 'catalog:set_list' %}">{% icon "back" %}{% translate 'Todos os sets' %}</a>
+<a class="back" href="{% url 'catalog:set_list' %}">{% icon "back" %}{% translate 'All sets' %}</a>
 <h1>{{ set.name }}</h1>
-<p class="lead">{% include "catalog/_line.html" with line=set.line %} {% include "catalog/_piece_count.html" with total=piece_count %}{% if set.cost_label %} · {{ set.cost_label }}{% endif %}{% if set.discontinued %} · {% translate 'fora de linha' %}{% endif %}</p>
+<p class="lead">{% include "catalog/_line.html" with line=set.line %} {% include "catalog/_piece_count.html" with total=piece_count %}{% if set.cost_label %} · {{ set.cost_label }}{% endif %}{% if set.discontinued %} · {% translate 'discontinued' %}{% endif %}</p>
 <div class="actions">
-  <div class="own"><span>{% translate 'Quantos você tem' %}</span>{% include "catalog/_stepper.html" %}</div>
-  {% if set.video_url %}<a class="button quiet" href="{{ set.video_url }}" target="_blank" rel="noopener noreferrer">{% icon "video" %}{% translate 'Ver unboxing' %}</a>{% endif %}
+  <div class="own"><span>{% translate 'How many you own' %}</span>{% include "catalog/_stepper.html" %}</div>
+  {% if set.video_url %}<a class="button quiet" href="{{ set.video_url }}" target="_blank" rel="noopener noreferrer">{% icon "video" %}{% translate 'Watch unboxing' %}</a>{% endif %}
 </div>
 {% for category, rows in groups %}
 <section><h2>{% translate category.name %}</h2><ul class="pieces">

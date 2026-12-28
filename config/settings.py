@@ -165,10 +165,10 @@ if not DEBUG:
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Language and static files
-# The texts are written in Portuguese and translated in locale/. A visitor's first
+# The texts are written in English and translated in locale/. A visitor's first
 # language comes from the browser, and the choice in the header is kept in a cookie.
-LANGUAGE_CODE = "pt-br"
-LANGUAGES = [("pt-br", "Português"), ("en", "English"), ("nl", "Nederlands"), ("fr", "Français")]
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("pt-br", "Português"), ("nl", "Nederlands"), ("fr", "Français")]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 LANGUAGE_COOKIE_HTTPONLY = True

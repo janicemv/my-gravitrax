@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load static i18n %}
-{% block head_title %}{% translate 'Conteúdo dos sets' %}{% endblock %}
+{% block head_title %}{% translate 'Set contents' %}{% endblock %}
 {% block content %}
-<h1>{% translate 'Conteúdo dos sets' %}</h1>
-<p class="lead">{% translate 'Toque em um set para ver as peças que vêm nele.' %}</p>
+<h1>{% translate 'Set contents' %}</h1>
+<p class="lead">{% translate 'Tap a set to see the pieces inside.' %}</p>
 {% include "catalog/_set_filters.html" %}
 {% for category, sets in groups %}
 <section>
@@ -14,12 +14,12 @@
       <span class="thumb big">{% if set.cover.image_path %}<img src="{% static set.cover.image_path %}" alt="" loading="lazy" width="96" height="96">{% endif %}</span>
       <strong>{{ set.name }}</strong>
       <small>{% include "catalog/_piece_count.html" with total=set.piece_count %}{% if set.cost_label %} · {{ set.cost_label }}{% endif %}</small>
-      <span class="tags">{% include "catalog/_line.html" with line=set.line %}{% if set.owned %}<span class="tag have">{% blocktranslate with n=set.owned %}Tenho {{ n }}{% endblocktranslate %}</span>{% endif %}{% if set.discontinued %}<span class="tag">{% translate 'Fora de linha' %}</span>{% endif %}</span>
+      <span class="tags">{% include "catalog/_line.html" with line=set.line %}{% if set.owned %}<span class="tag have">{% blocktranslate with n=set.owned %}I own {{ n }}{% endblocktranslate %}</span>{% endif %}{% if set.discontinued %}<span class="tag">{% translate 'Discontinued' %}</span>{% endif %}</span>
     </a></li>
     {% endfor %}
   </ul>
 </section>
 {% empty %}
-<div class="empty"><p>{% translate 'Nenhum set com esses filtros.' %}</p><a class="button" href="{% url 'catalog:set_list' %}">{% translate 'Ver todos os sets' %}</a></div>
+<div class="empty"><p>{% translate 'No sets match these filters.' %}</p><a class="button" href="{% url 'catalog:set_list' %}">{% translate 'See all sets' %}</a></div>
 {% endfor %}
 {% endblock %}

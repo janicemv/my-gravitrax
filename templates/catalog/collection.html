@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load static i18n icons %}
-{% block head_title %}{% translate 'Meus sets' %}{% endblock %}
+{% block head_title %}{% translate 'My sets' %}{% endblock %}
 {% block content %}
-<h1>{% translate 'Meus sets' %}</h1>
+<h1>{% translate 'My sets' %}</h1>
 {% include "catalog/_summary.html" %}
-<nav class="chips" aria-label="{% translate 'Ver' %}"><a class="chip" href="{% url 'catalog:collection' %}" aria-current="page">{% translate 'Por set' %}</a><a class="chip" href="{% url 'catalog:collection_pieces' %}">{% translate 'Por peça' %}</a></nav>
+<nav class="chips" aria-label="{% translate 'View' %}"><a class="chip" href="{% url 'catalog:collection' %}" aria-current="page">{% translate 'By set' %}</a><a class="chip" href="{% url 'catalog:collection_pieces' %}">{% translate 'By piece' %}</a></nav>
 {% include "catalog/_set_filters.html" %}
 {% for category, sets in groups %}
 <section>
@@ -15,7 +15,7 @@
       <a class="row-main" href="{{ set.get_absolute_url }}">
         <span class="thumb">{% if set.cover.image_path %}<img src="{% static set.cover.image_path %}" alt="" loading="lazy" width="52" height="52">{% endif %}</span>
         <span class="row-text"><strong>{{ set.name }}</strong>
-        <small>{% include "catalog/_line.html" with line=set.line %} {% include "catalog/_piece_count.html" with total=set.piece_count %}{% if set.cost_label %} · {{ set.cost_label }}{% endif %}{% if set.discontinued %} · {% translate 'fora de linha' %}{% endif %}</small></span>
+        <small>{% include "catalog/_line.html" with line=set.line %} {% include "catalog/_piece_count.html" with total=set.piece_count %}{% if set.cost_label %} · {{ set.cost_label }}{% endif %}{% if set.discontinued %} · {% translate 'discontinued' %}{% endif %}</small></span>
       </a>
       {% include "catalog/_stepper.html" %}
     </li>
@@ -23,6 +23,6 @@
   </ul>
 </section>
 {% empty %}
-<div class="empty"><p>{% if filters.owned and not filters.q and not filters.line %}{% translate 'Você ainda não marcou nenhum set.' %}{% else %}{% translate 'Nenhum set com esses filtros.' %}{% endif %}</p><a class="button" href="{% url 'catalog:collection' %}">{% translate 'Ver todos os sets' %}</a></div>
+<div class="empty"><p>{% if filters.owned and not filters.q and not filters.line %}{% translate 'You haven’t added any sets yet.' %}{% else %}{% translate 'No sets match these filters.' %}{% endif %}</p><a class="button" href="{% url 'catalog:collection' %}">{% translate 'See all sets' %}</a></div>
 {% endfor %}
 {% endblock %}

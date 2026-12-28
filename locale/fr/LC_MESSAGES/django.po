@@ -8,67 +8,67 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Todas as linhas"
+msgid "All lines"
 msgstr "Toutes les gammes"
 
-msgid "Ordem da planilha"
+msgid "Spreadsheet order"
 msgstr "Ordre du tableau"
 
-msgid "Faltam menos peças"
+msgid "Fewest pieces missing"
 msgstr "Moins de pièces manquantes"
 
-msgid "Menores primeiro"
+msgid "Smallest first"
 msgstr "Plus petits d’abord"
 
-msgid "Maiores primeiro"
+msgid "Largest first"
 msgstr "Plus grands d’abord"
 
-msgid "Só Core"
+msgid "Core only"
 msgstr "Core uniquement"
 
-msgid "Com PRO"
+msgid "With PRO"
 msgstr "Avec PRO"
 
-msgid "Com POWER"
+msgid "With POWER"
 msgstr "Avec POWER"
 
-msgid "Com Skytrax"
+msgid "With Skytrax"
 msgstr "Avec Skytrax"
 
-msgid "Plataformas"
+msgid "Platforms"
 msgstr "Plateformes"
 
-msgid "Bolinhas"
+msgid "Marbles"
 msgstr "Billes"
 
-msgid "Altura"
+msgid "Height"
 msgstr "Hauteur"
 
-msgid "Trilhos"
+msgid "Rails"
 msgstr "Rails"
 
-msgid "Tiles e encaixes"
+msgid "Tiles and inserts"
 msgstr "Tuiles et inserts"
 
-msgid "Elementos Core"
+msgid "Core elements"
 msgstr "Éléments Core"
 
-msgid "Elementos PRO"
+msgid "PRO elements"
 msgstr "Éléments PRO"
 
-msgid "Elementos POWER"
+msgid "POWER elements"
 msgstr "Éléments POWER"
 
-msgid "Elementos Skytrax"
+msgid "Skytrax elements"
 msgstr "Éléments Skytrax"
 
-msgid "Acessórios"
+msgid "Accessories"
 msgstr "Accessoires"
 
-msgid "Starter e Action Sets"
+msgid "Starter and Action Sets"
 msgstr "Starter Sets et Action Sets"
 
-msgid "Extensões"
+msgid "Extensions"
 msgstr "Extensions"
 
 msgid "The Game"
@@ -77,237 +77,237 @@ msgstr "The Game"
 msgid "GO"
 msgstr "GO"
 
-msgid "Elementos"
+msgid "Elements"
 msgstr "Éléments"
 
 #, python-format
-msgid "Sem título (%(code)s)"
+msgid "Untitled (%(code)s)"
 msgstr "Sans titre (%(code)s)"
 
-msgid "Use um número de 0 a 99."
+msgid "Use a number from 0 to 99."
 msgstr "Utilisez un nombre de 0 à 99."
 
-msgid "Bolinhas de qualquer cor"
+msgid "Marbles of any color"
 msgstr "Billes de n’importe quelle couleur"
 
-msgid "Já tem uma conta?"
+msgid "Already have an account?"
 msgstr "Vous avez déjà un compte ?"
 
-msgid "Entre aqui"
+msgid "Sign in here"
 msgstr "Connectez-vous ici"
 
-msgid "Conta"
+msgid "Account"
 msgstr "Compte"
 
-msgid "E-mail"
+msgid "Email"
 msgstr "E-mail"
 
-msgid "Senha"
+msgid "Password"
 msgstr "Mot de passe"
 
-msgid "Verificação em duas etapas"
+msgid "Two-step verification"
 msgstr "Validation en deux étapes"
 
-msgid "Sair"
+msgid "Sign out"
 msgstr "Se déconnecter"
 
-msgid "Ir para o conteúdo"
+msgid "Skip to content"
 msgstr "Aller au contenu"
 
-msgid "Meu GraviTrax"
+msgid "My GraviTrax"
 msgstr "Mon GraviTrax"
 
-msgid "Principal"
+msgid "Main"
 msgstr "Menu principal"
 
 msgid "Tracks"
 msgstr "Circuits"
 
-msgid "Meus sets"
+msgid "My sets"
 msgstr "Mes sets"
 
-msgid "Conteúdo"
+msgid "Contents"
 msgstr "Contenu"
 
-msgid "Idioma"
+msgid "Language"
 msgstr "Langue"
 
-msgid "Código CODE copiado. Cole no app GraviTrax."
+msgid "Code CODE copied. Paste it in the GraviTrax app."
 msgstr "Code CODE copié. Collez-le dans l’appli GraviTrax."
 
-msgid "Não deu para copiar. O código é CODE"
+msgid "Couldn’t copy. The code is CODE"
 msgstr "Impossible de copier. Le code est CODE"
 
-msgid "Não deu para salvar. Confira a conexão e tente de novo."
+msgid "Couldn’t save. Check your connection and try again."
 msgstr "Impossible d’enregistrer. Vérifiez votre connexion et réessayez."
 
 #, python-format
-msgid "%(n)s peça"
-msgid_plural "%(n)s peças"
+msgid "%(n)s piece"
+msgid_plural "%(n)s pieces"
 msgstr[0] "%(n)s pièce"
 msgstr[1] "%(n)s pièces"
 
 #, python-format
-msgid "falta %(n)s"
-msgid_plural "faltam %(n)s"
+msgid "%(n)s missing"
+msgid_plural "%(n)s missing"
 msgstr[0] "il en manque %(n)s"
 msgstr[1] "il en manque %(n)s"
 
 #, python-format
-msgid "você tem %(owned)s"
+msgid "you have %(owned)s"
 msgstr "vous en avez %(owned)s"
 
-msgid "Buscar set"
+msgid "Search sets"
 msgstr "Chercher un set"
 
-msgid "Linha"
+msgid "Line"
 msgstr "Gamme"
 
-msgid "Só os que tenho"
+msgid "Only the ones I own"
 msgstr "Seulement ceux que j’ai"
 
-msgid "Filtrar"
+msgid "Filter"
 msgstr "Filtrer"
 
 #, python-format
-msgid "Tirar um %(name)s"
+msgid "Remove one %(name)s"
 msgstr "Retirer un %(name)s"
 
 #, python-format
-msgid "Quantos você tem de %(name)s"
+msgid "How many %(name)s you own"
 msgstr "Combien vous avez de %(name)s"
 
 #, python-format
-msgid "Somar um %(name)s"
+msgid "Add one %(name)s"
 msgstr "Ajouter un %(name)s"
 
-msgid "Salvar"
+msgid "Save"
 msgstr "Enregistrer"
 
-msgid "Resumo da coleção"
+msgid "Collection summary"
 msgstr "Résumé de la collection"
 
-msgid "Peças"
+msgid "Pieces"
 msgstr "Pièces"
 
-msgid "Custo"
+msgid "Cost"
 msgstr "Coût"
 
-msgid "Tracks que dá para montar"
+msgid "Tracks you can build"
 msgstr "Circuits réalisables"
 
-msgid "Copiar código"
+msgid "Copy code"
 msgstr "Copier le code"
 
-msgid "Vídeo"
+msgid "Video"
 msgstr "Vidéo"
 
-msgid "Lista de peças não informada"
+msgid "No piece list available"
 msgstr "Liste de pièces non disponible"
 
-msgid "Dá para montar"
+msgid "You can build it"
 msgstr "Réalisable"
 
 #, python-format
-msgid "Falta %(n)s peça"
-msgid_plural "Faltam %(n)s peças"
+msgid "%(n)s piece missing"
+msgid_plural "%(n)s pieces missing"
 msgstr[0] "Il manque %(n)s pièce"
 msgstr[1] "Il manque %(n)s pièces"
 
 #, python-format
-msgid "Ver vídeo: %(title)s"
+msgid "Watch video: %(title)s"
 msgstr "Voir la vidéo : %(title)s"
 
-msgid "Ver"
+msgid "View"
 msgstr "Afficher"
 
-msgid "Por set"
+msgid "By set"
 msgstr "Par set"
 
-msgid "Por peça"
+msgid "By piece"
 msgstr "Par pièce"
 
-msgid "fora de linha"
+msgid "discontinued"
 msgstr "plus fabriqué"
 
-msgid "Você ainda não marcou nenhum set."
+msgid "You haven’t added any sets yet."
 msgstr "Vous n’avez encore ajouté aucun set."
 
-msgid "Nenhum set com esses filtros."
+msgid "No sets match these filters."
 msgstr "Aucun set avec ces filtres."
 
-msgid "Ver todos os sets"
+msgid "See all sets"
 msgstr "Voir tous les sets"
 
-msgid "Minhas peças"
+msgid "My pieces"
 msgstr "Mes pièces"
 
-msgid "As peças aparecem aqui quando você marca os sets que tem."
+msgid "Your pieces show up here once you add the sets you own."
 msgstr "Vos pièces apparaissent ici dès que vous ajoutez vos sets."
 
-msgid "Marcar meus sets"
+msgid "Add my sets"
 msgstr "Ajouter mes sets"
 
-msgid "Todos os sets"
+msgid "All sets"
 msgstr "Tous les sets"
 
-msgid "Quantos você tem"
+msgid "How many you own"
 msgstr "Combien vous en avez"
 
-msgid "Ver unboxing"
+msgid "Watch unboxing"
 msgstr "Voir le déballage"
 
-msgid "Conteúdo dos sets"
+msgid "Set contents"
 msgstr "Contenu des sets"
 
-msgid "Toque em um set para ver as peças que vêm nele."
+msgid "Tap a set to see the pieces inside."
 msgstr "Touchez un set pour voir les pièces qu’il contient."
 
 #, python-format
-msgid "Tenho %(n)s"
+msgid "I own %(n)s"
 msgstr "J’en ai %(n)s"
 
-msgid "Fora de linha"
+msgid "Discontinued"
 msgstr "Plus fabriqué"
 
-msgid "Todas as tracks"
+msgid "All tracks"
 msgstr "Tous les circuits"
 
 #, python-format
-msgid "por %(name)s"
+msgid "by %(name)s"
 msgstr "par %(name)s"
 
-msgid "Código no app"
+msgid "App code"
 msgstr "Code dans l’appli"
 
-msgid "Abrir no app"
+msgid "Open in the app"
 msgstr "Ouvrir dans l’appli"
 
-msgid "Foto"
+msgid "Photo"
 msgstr "Photo"
 
-msgid "Abrir link da nota"
+msgid "Open the note’s link"
 msgstr "Ouvrir le lien de la note"
 
-msgid "O que falta"
+msgid "What’s missing"
 msgstr "Ce qui manque"
 
-msgid "Tracks para montar"
+msgid "Tracks to build"
 msgstr "Circuits à construire"
 
-msgid "Só o que dá para montar com os meus sets"
+msgid "Only what I can build with my sets"
 msgstr "Seulement ceux réalisables avec mes sets"
 
-msgid "Buscar track"
+msgid "Search tracks"
 msgstr "Chercher un circuit"
 
-msgid "Nome, autor ou código"
+msgid "Name, author or code"
 msgstr "Nom, auteur ou code"
 
-msgid "Ordenar"
+msgid "Sort"
 msgstr "Trier"
 
-msgid "Marque os sets que você tem para saber quais tracks dá para montar."
+msgid "Add the sets you own to see which tracks you can build."
 msgstr "Ajoutez vos sets pour savoir quels circuits vous pouvez construire."
 
 #, python-format
@@ -316,24 +316,24 @@ msgid_plural "%(n)s tracks"
 msgstr[0] "%(n)s circuit"
 msgstr[1] "%(n)s circuits"
 
-msgid "Nenhuma track com esses filtros cabe nos seus sets."
+msgid "No tracks with these filters can be built with your sets."
 msgstr "Aucun circuit avec ces filtres n’est réalisable avec vos sets."
 
-msgid "Nenhuma track com esses filtros."
+msgid "No tracks match these filters."
 msgstr "Aucun circuit avec ces filtres."
 
-msgid "Ver as que chegam mais perto"
+msgid "See the closest matches"
 msgstr "Voir ceux qui s’en approchent le plus"
 
-msgid "Páginas"
+msgid "Pages"
 msgstr "Pages"
 
-msgid "Anterior"
+msgid "Previous"
 msgstr "Précédent"
 
 #, python-format
-msgid "%(number)s de %(total)s"
+msgid "%(number)s of %(total)s"
 msgstr "%(number)s sur %(total)s"
 
-msgid "Próxima"
+msgid "Next"
 msgstr "Suivant"

@@ -15,8 +15,8 @@ def health(request):
 
 urlpatterns = [
     path("health/", health, name="health"),
-    path("admin/", admin.site.urls),
-    path("conta/", include("allauth.urls")),
-    path("idioma/", login_not_required(set_language), name="set_language"),
+    path("goddess/", admin.site.urls),
+    path("account/", include("allauth.urls")),
+    path("language/", login_not_required(set_language), name="set_language"),
     path("", include("catalog.urls")),
 ]

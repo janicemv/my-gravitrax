@@ -1,9 +1,9 @@
 {% load i18n icons %}<form class="filters" method="get" data-filters>
-  <label class="search">{% icon "search" %}<span class="sr">{% translate 'Buscar set' %}</span><input type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Buscar set' %}" maxlength="80"></label>
-  <label class="select"><span class="sr">{% translate 'Linha' %}</span><select name="line">
-    <option value="">{% translate 'Todas as linhas' %}</option>
+  <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search sets' %}</span><input type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Search sets' %}" maxlength="80"></label>
+  <label class="select"><span class="sr">{% translate 'Line' %}</span><select name="line">
+    <option value="">{% translate 'All lines' %}</option>
     {% for value, label in lines %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select></label>
-  <label class="switch"><input type="checkbox" name="owned" value="1" {% if filters.owned %}checked{% endif %}><span>{% translate 'Só os que tenho' %}</span></label>
-  <noscript><button class="button" type="submit">{% translate 'Filtrar' %}</button></noscript>
+  <label class="switch"><input type="checkbox" name="owned" value="1" {% if filters.owned %}checked{% endif %}><span>{% translate 'Only the ones I own' %}</span></label>
+  <noscript><button class="button" type="submit">{% translate 'Filter' %}</button></noscript>
 </form>

@@ -1,6 +1,6 @@
-{% load i18n %}<dl class="summary" aria-label="{% translate 'Resumo da coleção' %}">
+{% load i18n %}<dl class="summary" aria-label="{% translate 'Collection summary' %}">
   <div><dt>Sets</dt><dd data-summary="sets">{{ summary.sets }}</dd></div>
-  <div><dt>{% translate 'Peças' %}</dt><dd data-summary="pieces">{{ summary.pieces }}</dd></div>
-  <div><dt>{% translate 'Custo' %}</dt><dd data-summary="cost">{{ summary.cost }}</dd></div>
-  <a href="{% url 'catalog:track_list' %}?buildable=1"><dt>{% translate 'Tracks que dá para montar' %}</dt><dd data-summary="buildable">{{ summary.buildable }}</dd></a>
+  <div><dt>{% translate 'Pieces' %}</dt><dd data-summary="pieces">{{ summary.pieces }}</dd></div>
+  <div><dt>{% translate 'Cost' %}</dt><dd data-summary="cost">{{ summary.cost }}</dd></div>
+  <a href="{% url 'catalog:track_list' %}?buildable=1"><dt>{% translate 'Tracks you can build' %}</dt><dd data-summary="buildable">{{ summary.buildable }}</dd></a>
 </dl>

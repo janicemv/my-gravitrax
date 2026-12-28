@@ -97,7 +97,7 @@ def set_quantity(request, slug):
     wants_json = "application/json" in request.headers.get("Accept", "")
     if not form.is_valid():
         if wants_json:
-            return JsonResponse({"error": _("Use um número de 0 a 99.")}, status=400)
+            return JsonResponse({"error": _("Use a number from 0 to 99.")}, status=400)
         return redirect("catalog:collection")
     quantity = form.cleaned_data["quantity"]
     if quantity:
@@ -153,8 +153,8 @@ def track_detail(request, pk):
     if track.marbles_needed:
         marble = Piece.objects.filter(is_marble=True, has_image=True).first()
         rows.append({
-            "category": gettext_noop("Bolinhas"),
-            "name": _("Bolinhas de qualquer cor"),
+            "category": gettext_noop("Marbles"),
+            "name": _("Marbles of any color"),
             "image": marble.image_path if marble else "",
             "needed": track.marbles_needed,
             "owned": inventory.marbles,

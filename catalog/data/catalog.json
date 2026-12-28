@@ -2,43 +2,43 @@
  "piece_categories": [
   {
    "slug": "platforms",
-   "name": "Plataformas"
+   "name": "Platforms"
   },
   {
    "slug": "marbles",
-   "name": "Bolinhas"
+   "name": "Marbles"
   },
   {
    "slug": "height",
-   "name": "Altura"
+   "name": "Height"
   },
   {
    "slug": "track",
-   "name": "Trilhos"
+   "name": "Rails"
   },
   {
    "slug": "tiles-and-inserts",
-   "name": "Tiles e encaixes"
+   "name": "Tiles and inserts"
   },
   {
    "slug": "core-elements",
-   "name": "Elementos Core"
+   "name": "Core elements"
   },
   {
    "slug": "pro-elements",
-   "name": "Elementos PRO"
+   "name": "PRO elements"
   },
   {
    "slug": "power-elements",
-   "name": "Elementos POWER"
+   "name": "POWER elements"
   },
   {
    "slug": "skytrax-elements",
-   "name": "Elementos Skytrax"
+   "name": "Skytrax elements"
   },
   {
    "slug": "accessories",
-   "name": "Acessórios"
+   "name": "Accessories"
   }
  ],
  "pieces": [
@@ -1109,12 +1109,12 @@
  ],
  "set_categories": [
   {
-   "slug": "starter-e-action-sets",
-   "name": "Starter e Action Sets"
+   "slug": "starter-and-action-sets",
+   "name": "Starter and Action Sets"
   },
   {
-   "slug": "extensoes",
-   "name": "Extensões"
+   "slug": "extensions",
+   "name": "Extensions"
   },
   {
    "slug": "the-game",
@@ -1125,19 +1125,19 @@
    "name": "GO"
   },
   {
-   "slug": "elementos",
-   "name": "Elementos"
+   "slug": "elements",
+   "name": "Elements"
   },
   {
-   "slug": "acessorios",
-   "name": "Acessórios"
+   "slug": "accessories",
+   "name": "Accessories"
   }
  ],
  "sets": [
   {
-   "slug": "starter-e-action-sets-starter-set",
+   "slug": "starter-and-action-sets-starter-set",
    "name": "Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "50.0",
@@ -1173,9 +1173,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-advent-calendar-2022",
+   "slug": "starter-and-action-sets-advent-calendar-2022",
    "name": "Advent Calendar (2022)",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "37",
@@ -1212,9 +1212,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-advent-calendar-slopes-2025",
+   "slug": "starter-and-action-sets-advent-calendar-slopes-2025",
    "name": "Advent Calendar Slopes (2025)",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "37",
@@ -1250,9 +1250,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-balance-starter-set",
+   "slug": "starter-and-action-sets-balance-starter-set",
    "name": "Balance Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "130",
@@ -1303,9 +1303,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-death-star-action-set",
+   "slug": "starter-and-action-sets-death-star-action-set",
    "name": "Death Star Action Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "100.0",
@@ -1352,9 +1352,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-elevation-action-set",
+   "slug": "starter-and-action-sets-elevation-action-set",
    "name": "Elevation Action Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": null,
@@ -1393,9 +1393,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-energy-action-set",
+   "slug": "starter-and-action-sets-energy-action-set",
    "name": "Energy Action Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "50",
@@ -1441,9 +1441,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-flip-n-dip-action-set",
+   "slug": "starter-and-action-sets-flip-n-dip-action-set",
    "name": "Flip n Dip Action Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "33",
@@ -1484,9 +1484,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-focus-action-set",
+   "slug": "starter-and-action-sets-focus-action-set",
    "name": "Focus Action Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "40",
@@ -1522,9 +1522,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-fusion-action-set",
+   "slug": "starter-and-action-sets-fusion-action-set",
    "name": "Fusion Action Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": null,
@@ -1572,9 +1572,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-kinetic-blast-set",
+   "slug": "starter-and-action-sets-kinetic-blast-set",
    "name": "Kinetic Blast Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "60.0",
@@ -1622,9 +1622,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-lite-starter-set",
+   "slug": "starter-and-action-sets-lite-starter-set",
    "name": "Lite Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "130.0",
@@ -1662,9 +1662,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-obstacle-starter-set",
+   "slug": "starter-and-action-sets-obstacle-starter-set",
    "name": "Obstacle Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "130.0",
@@ -1710,9 +1710,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-race-starter-set",
+   "slug": "starter-and-action-sets-race-starter-set",
    "name": "Race Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "130.0",
@@ -1771,9 +1771,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-speed-starter-set",
+   "slug": "starter-and-action-sets-speed-starter-set",
    "name": "Speed Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": true,
    "cost": "130.0",
@@ -1829,9 +1829,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-twist-action-set-formerly-bounce",
+   "slug": "starter-and-action-sets-twist-action-set-formerly-bounce",
    "name": "Twist Action Set (formerly Bounce)",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "34",
@@ -1871,9 +1871,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-xxl-starter-set-base",
+   "slug": "starter-and-action-sets-xxl-starter-set-base",
    "name": "XXL Starter Set (Base)",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "core",
    "discontinued": false,
    "cost": "130.0",
@@ -1911,9 +1911,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-dropnroll",
+   "slug": "starter-and-action-sets-dropnroll",
    "name": "Drop'N'Roll",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "pro",
    "discontinued": true,
    "cost": "130",
@@ -1976,9 +1976,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-extreme-starter-set",
+   "slug": "starter-and-action-sets-extreme-starter-set",
    "name": "Extreme Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "pro",
    "discontinued": true,
    "cost": "130.0",
@@ -2032,9 +2032,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-giant-starter-set",
+   "slug": "starter-and-action-sets-giant-starter-set",
    "name": "Giant Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "pro",
    "discontinued": true,
    "cost": "165",
@@ -2101,9 +2101,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-vertical-starter-set",
+   "slug": "starter-and-action-sets-vertical-starter-set",
    "name": "Vertical Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "pro",
    "discontinued": false,
    "cost": "80.0",
@@ -2149,9 +2149,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-launch-starter-set",
+   "slug": "starter-and-action-sets-launch-starter-set",
    "name": "Launch Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "power",
    "discontinued": true,
    "cost": "100",
@@ -2187,9 +2187,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-switch-starter-set",
+   "slug": "starter-and-action-sets-switch-starter-set",
    "name": "Switch Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "power",
    "discontinued": true,
    "cost": "100",
@@ -2237,9 +2237,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-xxl-power-starter-set",
+   "slug": "starter-and-action-sets-xxl-power-starter-set",
    "name": "XXL (POWER) Starter Set",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "power",
    "discontinued": true,
    "cost": "275.0",
@@ -2291,9 +2291,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-skytrax-action-set-m",
+   "slug": "starter-and-action-sets-skytrax-action-set-m",
    "name": "Skytrax Action Set M",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "skytrax",
    "discontinued": false,
    "cost": "50.0",
@@ -2346,9 +2346,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-skytrax-action-set-xxl",
+   "slug": "starter-and-action-sets-skytrax-action-set-xxl",
    "name": "Skytrax Action Set XXL",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "skytrax",
    "discontinued": false,
    "cost": "120.0",
@@ -2417,9 +2417,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-spiderman-action-set-m",
+   "slug": "starter-and-action-sets-spiderman-action-set-m",
    "name": "Spiderman Action Set M",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "skytrax",
    "discontinued": false,
    "cost": "70.0",
@@ -2473,9 +2473,9 @@
    }
   },
   {
-   "slug": "starter-e-action-sets-spiderman-action-set-xxl",
+   "slug": "starter-and-action-sets-spiderman-action-set-xxl",
    "name": "Spiderman Action Set XXL",
-   "category": "starter-e-action-sets",
+   "category": "starter-and-action-sets",
    "line": "skytrax",
    "discontinued": false,
    "cost": "100",
@@ -2529,9 +2529,9 @@
    }
   },
   {
-   "slug": "extensoes-advent-calendar-2021",
+   "slug": "extensions-advent-calendar-2021",
    "name": "Advent Calendar (2021)",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "30.0",
@@ -2572,9 +2572,9 @@
    }
   },
   {
-   "slug": "extensoes-bridges-expansion",
+   "slug": "extensions-bridges-expansion",
    "name": "Bridges Expansion",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "25.0",
@@ -2591,9 +2591,9 @@
    }
   },
   {
-   "slug": "extensoes-building-expansion",
+   "slug": "extensions-building-expansion",
    "name": "Building Expansion",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "25.0",
@@ -2618,9 +2618,9 @@
    }
   },
   {
-   "slug": "extensoes-impulse-extension",
+   "slug": "extensions-impulse-extension",
    "name": "Impulse Extension",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": true,
    "cost": "25.0",
@@ -2636,9 +2636,9 @@
    }
   },
   {
-   "slug": "extensoes-interaction-extension-power",
+   "slug": "extensions-interaction-extension-power",
    "name": "Interaction Extension (POWER)",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "power",
    "discontinued": false,
    "cost": "160",
@@ -2657,9 +2657,9 @@
    }
   },
   {
-   "slug": "extensoes-lifter-expansion",
+   "slug": "extensions-lifter-expansion",
    "name": "Lifter Expansion",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "25.0",
@@ -2677,9 +2677,9 @@
    }
   },
   {
-   "slug": "extensoes-push-extension",
+   "slug": "extensions-push-extension",
    "name": "Push Extension",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": true,
    "cost": "27.0",
@@ -2695,9 +2695,9 @@
    }
   },
   {
-   "slug": "extensoes-skytrax-extension",
+   "slug": "extensions-skytrax-extension",
    "name": "Skytrax Extension",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "50.0",
@@ -2736,9 +2736,9 @@
    }
   },
   {
-   "slug": "extensoes-trax-expansion",
+   "slug": "extensions-trax-expansion",
    "name": "Trax Expansion",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "25.0",
@@ -2759,9 +2759,9 @@
    }
   },
   {
-   "slug": "extensoes-triplex-extension",
+   "slug": "extensions-triplex-extension",
    "name": "Triplex Extension",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": false,
    "cost": "24.0",
@@ -2777,9 +2777,9 @@
    }
   },
   {
-   "slug": "extensoes-tunnels-expansion",
+   "slug": "extensions-tunnels-expansion",
    "name": "Tunnels Expansion",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": true,
    "cost": "25.0",
@@ -2800,9 +2800,9 @@
    }
   },
   {
-   "slug": "extensoes-twirl-extension",
+   "slug": "extensions-twirl-extension",
    "name": "Twirl Extension",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "core",
    "discontinued": true,
    "cost": "27.0",
@@ -2835,9 +2835,9 @@
    }
   },
   {
-   "slug": "extensoes-vertical-extension-pro",
+   "slug": "extensions-vertical-extension-pro",
    "name": "Vertical Extension (PRO)",
-   "category": "extensoes",
+   "category": "extensions",
    "line": "pro",
    "discontinued": false,
    "cost": "25.0",
@@ -3120,9 +3120,9 @@
    }
   },
   {
-   "slug": "elementos-catapult",
+   "slug": "elements-catapult",
    "name": "Catapult",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3134,9 +3134,9 @@
    }
   },
   {
-   "slug": "elementos-color-swap",
+   "slug": "elements-color-swap",
    "name": "Color Swap",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3150,9 +3150,9 @@
    }
   },
   {
-   "slug": "elementos-dipper",
+   "slug": "elements-dipper",
    "name": "Dipper",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3164,9 +3164,9 @@
    }
   },
   {
-   "slug": "elementos-flextube",
+   "slug": "elements-flextube",
    "name": "Flextube",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3178,9 +3178,9 @@
    }
   },
   {
-   "slug": "elementos-flip",
+   "slug": "elements-flip",
    "name": "Flip",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3194,9 +3194,9 @@
    }
   },
   {
-   "slug": "elementos-hammer",
+   "slug": "elements-hammer",
    "name": "Hammer",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3210,9 +3210,9 @@
    }
   },
   {
-   "slug": "elementos-jumper-pre-2023",
+   "slug": "elements-jumper-pre-2023",
    "name": "Jumper (pre-2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3226,9 +3226,9 @@
    }
   },
   {
-   "slug": "elementos-jumper-2023",
+   "slug": "elements-jumper-2023",
    "name": "Jumper (2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3240,9 +3240,9 @@
    }
   },
   {
-   "slug": "elementos-looping-pre-2023",
+   "slug": "elements-looping-pre-2023",
    "name": "Looping (pre-2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3256,9 +3256,9 @@
    }
   },
   {
-   "slug": "elementos-looping-2023",
+   "slug": "elements-looping-2023",
    "name": "Looping (2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3270,9 +3270,9 @@
    }
   },
   {
-   "slug": "elementos-magnetic-cannon",
+   "slug": "elements-magnetic-cannon",
    "name": "Magnetic Cannon",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3286,9 +3286,9 @@
    }
   },
   {
-   "slug": "elementos-scoop-pre-2023",
+   "slug": "elements-scoop-pre-2023",
    "name": "Scoop (pre-2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3302,9 +3302,9 @@
    }
   },
   {
-   "slug": "elementos-scoop-2023",
+   "slug": "elements-scoop-2023",
    "name": "Scoop (2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3316,9 +3316,9 @@
    }
   },
   {
-   "slug": "elementos-spinner-balls-spinner",
+   "slug": "elements-spinner-balls-spinner",
    "name": "Spinner (Balls & Spinner)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3333,9 +3333,9 @@
    }
   },
   {
-   "slug": "elementos-spiral",
+   "slug": "elements-spiral",
    "name": "Spiral",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3348,9 +3348,9 @@
    }
   },
   {
-   "slug": "elementos-tip-tube",
+   "slug": "elements-tip-tube",
    "name": "Tip Tube",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3364,9 +3364,9 @@
    }
   },
   {
-   "slug": "elementos-trampoline",
+   "slug": "elements-trampoline",
    "name": "Trampoline",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3378,9 +3378,9 @@
    }
   },
   {
-   "slug": "elementos-transfer-pre-2023",
+   "slug": "elements-transfer-pre-2023",
    "name": "Transfer (pre-2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3394,9 +3394,9 @@
    }
   },
   {
-   "slug": "elementos-transfer-2023",
+   "slug": "elements-transfer-2023",
    "name": "Transfer (2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3407,9 +3407,9 @@
    }
   },
   {
-   "slug": "elementos-turbo-lift",
+   "slug": "elements-turbo-lift",
    "name": "Turbo Lift",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": null,
@@ -3421,9 +3421,9 @@
    }
   },
   {
-   "slug": "elementos-vertical-cannon",
+   "slug": "elements-vertical-cannon",
    "name": "Vertical Cannon",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3437,9 +3437,9 @@
    }
   },
   {
-   "slug": "elementos-volcano",
+   "slug": "elements-volcano",
    "name": "Volcano",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3453,9 +3453,9 @@
    }
   },
   {
-   "slug": "elementos-zipline-pre-2023",
+   "slug": "elements-zipline-pre-2023",
    "name": "Zipline (pre-2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": true,
    "cost": "12.0",
@@ -3469,9 +3469,9 @@
    }
   },
   {
-   "slug": "elementos-zipline-2023",
+   "slug": "elements-zipline-2023",
    "name": "Zipline (2023)",
-   "category": "elementos",
+   "category": "elements",
    "line": "core",
    "discontinued": false,
    "cost": "12.0",
@@ -3483,9 +3483,9 @@
    }
   },
   {
-   "slug": "elementos-carousel",
+   "slug": "elements-carousel",
    "name": "Carousel",
-   "category": "elementos",
+   "category": "elements",
    "line": "pro",
    "discontinued": false,
    "cost": "12.0",
@@ -3496,9 +3496,9 @@
    }
   },
   {
-   "slug": "elementos-helix",
+   "slug": "elements-helix",
    "name": "Helix",
-   "category": "elementos",
+   "category": "elements",
    "line": "pro",
    "discontinued": false,
    "cost": "12.0",
@@ -3509,9 +3509,9 @@
    }
   },
   {
-   "slug": "elementos-mixer",
+   "slug": "elements-mixer",
    "name": "Mixer",
-   "category": "elementos",
+   "category": "elements",
    "line": "pro",
    "discontinued": true,
    "cost": "12.0",
@@ -3523,9 +3523,9 @@
    }
   },
   {
-   "slug": "elementos-releaser",
+   "slug": "elements-releaser",
    "name": "Releaser",
-   "category": "elementos",
+   "category": "elements",
    "line": "pro",
    "discontinued": false,
    "cost": "13.0",
@@ -3536,9 +3536,9 @@
    }
   },
   {
-   "slug": "elementos-splitter",
+   "slug": "elements-splitter",
    "name": "Splitter",
-   "category": "elementos",
+   "category": "elements",
    "line": "pro",
    "discontinued": false,
    "cost": "12.0",
@@ -3549,9 +3549,9 @@
    }
   },
   {
-   "slug": "elementos-turntable",
+   "slug": "elements-turntable",
    "name": "Turntable",
-   "category": "elementos",
+   "category": "elements",
    "line": "pro",
    "discontinued": false,
    "cost": "12.0",
@@ -3562,9 +3562,9 @@
    }
   },
   {
-   "slug": "elementos-connect",
+   "slug": "elements-connect",
    "name": "Connect",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "29.0",
@@ -3575,9 +3575,9 @@
    }
   },
   {
-   "slug": "elementos-controller",
+   "slug": "elements-controller",
    "name": "Controller",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "25.0",
@@ -3588,9 +3588,9 @@
    }
   },
   {
-   "slug": "elementos-dynamo",
+   "slug": "elements-dynamo",
    "name": "Dynamo",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": null,
@@ -3602,9 +3602,9 @@
    }
   },
   {
-   "slug": "elementos-electric-cannon",
+   "slug": "elements-electric-cannon",
    "name": "Electric Cannon",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "35.0",
@@ -3616,9 +3616,9 @@
    }
   },
   {
-   "slug": "elementos-elevator",
+   "slug": "elements-elevator",
    "name": "Elevator",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "27.0",
@@ -3630,9 +3630,9 @@
    }
   },
   {
-   "slug": "elementos-lever",
+   "slug": "elements-lever",
    "name": "Lever",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "27.0",
@@ -3644,9 +3644,9 @@
    }
   },
   {
-   "slug": "elementos-light",
+   "slug": "elements-light",
    "name": "Light",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "29.0",
@@ -3659,9 +3659,9 @@
    }
   },
   {
-   "slug": "elementos-sound",
+   "slug": "elements-sound",
    "name": "Sound",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "29.0",
@@ -3672,9 +3672,9 @@
    }
   },
   {
-   "slug": "elementos-starter-finish",
+   "slug": "elements-starter-finish",
    "name": "Starter & Finish",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": true,
    "cost": "45.0",
@@ -3687,9 +3687,9 @@
    }
   },
   {
-   "slug": "elementos-switch-trigger",
+   "slug": "elements-switch-trigger",
    "name": "Switch & Trigger",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": true,
    "cost": "45.0",
@@ -3701,9 +3701,9 @@
    }
   },
   {
-   "slug": "elementos-trigger",
+   "slug": "elements-trigger",
    "name": "Trigger",
-   "category": "elementos",
+   "category": "elements",
    "line": "power",
    "discontinued": false,
    "cost": "25.0",
@@ -3714,9 +3714,9 @@
    }
   },
   {
-   "slug": "acessorios-ball-box",
+   "slug": "accessories-ball-box",
    "name": "Ball Box",
-   "category": "acessorios",
+   "category": "accessories",
    "line": "core",
    "discontinued": false,
    "cost": "14.0",
@@ -3731,9 +3731,9 @@
    }
   },
   {
-   "slug": "acessorios-magnetic-stick",
+   "slug": "accessories-magnetic-stick",
    "name": "Magnetic Stick",
-   "category": "acessorios",
+   "category": "accessories",
    "line": "core",
    "discontinued": false,
    "cost": "14.0",
@@ -3745,9 +3745,9 @@
    }
   },
   {
-   "slug": "acessorios-adapter-set-gravitrax-junior",
+   "slug": "accessories-adapter-set-gravitrax-junior",
    "name": "Adapter Set (GraviTrax Junior)",
-   "category": "acessorios",
+   "category": "accessories",
    "line": "core",
    "discontinued": false,
    "cost": "22.0",
@@ -23639,13 +23639,13 @@
   }
  ],
  "owned": {
-  "starter-e-action-sets-starter-set": 1,
-  "starter-e-action-sets-giant-starter-set": 1,
-  "starter-e-action-sets-xxl-power-starter-set": 1,
-  "extensoes-building-expansion": 1,
-  "extensoes-impulse-extension": 1,
-  "elementos-trampoline": 1,
-  "elementos-transfer-2023": 1,
-  "acessorios-magnetic-stick": 1
+  "starter-and-action-sets-starter-set": 1,
+  "starter-and-action-sets-giant-starter-set": 1,
+  "starter-and-action-sets-xxl-power-starter-set": 1,
+  "extensions-building-expansion": 1,
+  "extensions-impulse-extension": 1,
+  "elements-trampoline": 1,
+  "elements-transfer-2023": 1,
+  "accessories-magnetic-stick": 1
  }
 }

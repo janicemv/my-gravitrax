@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prepara tudo na primeira vez e abre o app em http://localhost:8000
+# Sets everything up the first time, then serves the app at http://localhost:8000
 set -e
 cd "$(dirname "$0")"
 
@@ -12,7 +12,7 @@ if [ ! -x .venv/bin/python ]; then
     fi
   done
   if [ -z "$python" ]; then
-    echo "Precisa do Python 3.10 ou mais novo. Baixe em https://www.python.org/downloads/ e rode de novo."
+    echo "Python 3.10 or newer is required. Get it at https://www.python.org/downloads/ and run this again."
     exit 1
   fi
   "$python" -m venv .venv

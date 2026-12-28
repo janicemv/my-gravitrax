@@ -8,67 +8,67 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Todas as linhas"
+msgid "All lines"
 msgstr "Alle lijnen"
 
-msgid "Ordem da planilha"
+msgid "Spreadsheet order"
 msgstr "Volgorde van de spreadsheet"
 
-msgid "Faltam menos peças"
+msgid "Fewest pieces missing"
 msgstr "Minste onderdelen tekort"
 
-msgid "Menores primeiro"
+msgid "Smallest first"
 msgstr "Kleinste eerst"
 
-msgid "Maiores primeiro"
+msgid "Largest first"
 msgstr "Grootste eerst"
 
-msgid "Só Core"
+msgid "Core only"
 msgstr "Alleen Core"
 
-msgid "Com PRO"
+msgid "With PRO"
 msgstr "Met PRO"
 
-msgid "Com POWER"
+msgid "With POWER"
 msgstr "Met POWER"
 
-msgid "Com Skytrax"
+msgid "With Skytrax"
 msgstr "Met Skytrax"
 
-msgid "Plataformas"
+msgid "Platforms"
 msgstr "Platforms"
 
-msgid "Bolinhas"
+msgid "Marbles"
 msgstr "Knikkers"
 
-msgid "Altura"
+msgid "Height"
 msgstr "Hoogte"
 
-msgid "Trilhos"
+msgid "Rails"
 msgstr "Rails"
 
-msgid "Tiles e encaixes"
+msgid "Tiles and inserts"
 msgstr "Tegels en inzetstukken"
 
-msgid "Elementos Core"
+msgid "Core elements"
 msgstr "Core-elementen"
 
-msgid "Elementos PRO"
+msgid "PRO elements"
 msgstr "PRO-elementen"
 
-msgid "Elementos POWER"
+msgid "POWER elements"
 msgstr "POWER-elementen"
 
-msgid "Elementos Skytrax"
+msgid "Skytrax elements"
 msgstr "Skytrax-elementen"
 
-msgid "Acessórios"
+msgid "Accessories"
 msgstr "Accessoires"
 
-msgid "Starter e Action Sets"
+msgid "Starter and Action Sets"
 msgstr "Starter- en Action-sets"
 
-msgid "Extensões"
+msgid "Extensions"
 msgstr "Uitbreidingen"
 
 msgid "The Game"
@@ -77,237 +77,238 @@ msgstr "The Game"
 msgid "GO"
 msgstr "GO"
 
-msgid "Elementos"
+msgid "Elements"
 msgstr "Elementen"
 
 #, python-format
-msgid "Sem título (%(code)s)"
+msgid "Untitled (%(code)s)"
 msgstr "Zonder titel (%(code)s)"
 
-msgid "Use um número de 0 a 99."
+msgid "Use a number from 0 to 99."
 msgstr "Gebruik een getal van 0 tot 99."
 
-msgid "Bolinhas de qualquer cor"
+msgid "Marbles of any color"
 msgstr "Knikkers in elke kleur"
 
-msgid "Já tem uma conta?"
+msgid "Already have an account?"
 msgstr "Heb je al een account?"
 
-msgid "Entre aqui"
+msgid "Sign in here"
 msgstr "Log hier in"
 
-msgid "Conta"
+msgid "Account"
 msgstr "Account"
 
-msgid "E-mail"
+msgid "Email"
 msgstr "E-mail"
 
-msgid "Senha"
+msgid "Password"
 msgstr "Wachtwoord"
 
-msgid "Verificação em duas etapas"
+msgid "Two-step verification"
 msgstr "Verificatie in twee stappen"
 
-msgid "Sair"
+msgid "Sign out"
 msgstr "Uitloggen"
 
-msgid "Ir para o conteúdo"
+msgid "Skip to content"
 msgstr "Naar de inhoud"
 
-msgid "Meu GraviTrax"
+msgid "My GraviTrax"
 msgstr "Mijn GraviTrax"
 
-msgid "Principal"
+msgid "Main"
 msgstr "Hoofdmenu"
 
 msgid "Tracks"
 msgstr "Banen"
 
-msgid "Meus sets"
+msgid "My sets"
 msgstr "Mijn sets"
 
-msgid "Conteúdo"
+msgid "Contents"
 msgstr "Inhoud"
 
-msgid "Idioma"
+msgid "Language"
 msgstr "Taal"
 
-msgid "Código CODE copiado. Cole no app GraviTrax."
+msgid "Code CODE copied. Paste it in the GraviTrax app."
 msgstr "Code CODE gekopieerd. Plak hem in de GraviTrax-app."
 
-msgid "Não deu para copiar. O código é CODE"
+msgid "Couldn’t copy. The code is CODE"
 msgstr "Kopiëren is niet gelukt. De code is CODE"
 
-msgid "Não deu para salvar. Confira a conexão e tente de novo."
-msgstr "Opslaan is niet gelukt. Controleer je verbinding en probeer het opnieuw."
+msgid "Couldn’t save. Check your connection and try again."
+msgstr ""
+"Opslaan is niet gelukt. Controleer je verbinding en probeer het opnieuw."
 
 #, python-format
-msgid "%(n)s peça"
-msgid_plural "%(n)s peças"
+msgid "%(n)s piece"
+msgid_plural "%(n)s pieces"
 msgstr[0] "%(n)s onderdeel"
 msgstr[1] "%(n)s onderdelen"
 
 #, python-format
-msgid "falta %(n)s"
-msgid_plural "faltam %(n)s"
+msgid "%(n)s missing"
+msgid_plural "%(n)s missing"
 msgstr[0] "%(n)s tekort"
 msgstr[1] "%(n)s tekort"
 
 #, python-format
-msgid "você tem %(owned)s"
+msgid "you have %(owned)s"
 msgstr "je hebt er %(owned)s"
 
-msgid "Buscar set"
+msgid "Search sets"
 msgstr "Set zoeken"
 
-msgid "Linha"
+msgid "Line"
 msgstr "Lijn"
 
-msgid "Só os que tenho"
+msgid "Only the ones I own"
 msgstr "Alleen wat ik heb"
 
-msgid "Filtrar"
+msgid "Filter"
 msgstr "Filteren"
 
 #, python-format
-msgid "Tirar um %(name)s"
+msgid "Remove one %(name)s"
 msgstr "Eén %(name)s minder"
 
 #, python-format
-msgid "Quantos você tem de %(name)s"
+msgid "How many %(name)s you own"
 msgstr "Hoeveel je er hebt van %(name)s"
 
 #, python-format
-msgid "Somar um %(name)s"
+msgid "Add one %(name)s"
 msgstr "Eén %(name)s meer"
 
-msgid "Salvar"
+msgid "Save"
 msgstr "Opslaan"
 
-msgid "Resumo da coleção"
+msgid "Collection summary"
 msgstr "Overzicht van je collectie"
 
-msgid "Peças"
+msgid "Pieces"
 msgstr "Onderdelen"
 
-msgid "Custo"
+msgid "Cost"
 msgstr "Kosten"
 
-msgid "Tracks que dá para montar"
+msgid "Tracks you can build"
 msgstr "Banen die je kunt bouwen"
 
-msgid "Copiar código"
+msgid "Copy code"
 msgstr "Code kopiëren"
 
-msgid "Vídeo"
+msgid "Video"
 msgstr "Video"
 
-msgid "Lista de peças não informada"
+msgid "No piece list available"
 msgstr "Geen onderdelenlijst beschikbaar"
 
-msgid "Dá para montar"
+msgid "You can build it"
 msgstr "Je kunt hem bouwen"
 
 #, python-format
-msgid "Falta %(n)s peça"
-msgid_plural "Faltam %(n)s peças"
+msgid "%(n)s piece missing"
+msgid_plural "%(n)s pieces missing"
 msgstr[0] "%(n)s onderdeel tekort"
 msgstr[1] "%(n)s onderdelen tekort"
 
 #, python-format
-msgid "Ver vídeo: %(title)s"
+msgid "Watch video: %(title)s"
 msgstr "Video bekijken: %(title)s"
 
-msgid "Ver"
+msgid "View"
 msgstr "Weergave"
 
-msgid "Por set"
+msgid "By set"
 msgstr "Per set"
 
-msgid "Por peça"
+msgid "By piece"
 msgstr "Per onderdeel"
 
-msgid "fora de linha"
+msgid "discontinued"
 msgstr "niet meer leverbaar"
 
-msgid "Você ainda não marcou nenhum set."
+msgid "You haven’t added any sets yet."
 msgstr "Je hebt nog geen sets toegevoegd."
 
-msgid "Nenhum set com esses filtros."
+msgid "No sets match these filters."
 msgstr "Geen sets gevonden met deze filters."
 
-msgid "Ver todos os sets"
+msgid "See all sets"
 msgstr "Alle sets bekijken"
 
-msgid "Minhas peças"
+msgid "My pieces"
 msgstr "Mijn onderdelen"
 
-msgid "As peças aparecem aqui quando você marca os sets que tem."
+msgid "Your pieces show up here once you add the sets you own."
 msgstr "Je onderdelen verschijnen hier zodra je je sets toevoegt."
 
-msgid "Marcar meus sets"
+msgid "Add my sets"
 msgstr "Mijn sets toevoegen"
 
-msgid "Todos os sets"
+msgid "All sets"
 msgstr "Alle sets"
 
-msgid "Quantos você tem"
+msgid "How many you own"
 msgstr "Hoeveel je er hebt"
 
-msgid "Ver unboxing"
+msgid "Watch unboxing"
 msgstr "Unboxing bekijken"
 
-msgid "Conteúdo dos sets"
+msgid "Set contents"
 msgstr "Inhoud van de sets"
 
-msgid "Toque em um set para ver as peças que vêm nele."
+msgid "Tap a set to see the pieces inside."
 msgstr "Tik op een set om te zien welke onderdelen erin zitten."
 
 #, python-format
-msgid "Tenho %(n)s"
+msgid "I own %(n)s"
 msgstr "Ik heb er %(n)s"
 
-msgid "Fora de linha"
+msgid "Discontinued"
 msgstr "Niet meer leverbaar"
 
-msgid "Todas as tracks"
+msgid "All tracks"
 msgstr "Alle banen"
 
 #, python-format
-msgid "por %(name)s"
+msgid "by %(name)s"
 msgstr "door %(name)s"
 
-msgid "Código no app"
+msgid "App code"
 msgstr "Code in de app"
 
-msgid "Abrir no app"
+msgid "Open in the app"
 msgstr "Openen in de app"
 
-msgid "Foto"
+msgid "Photo"
 msgstr "Foto"
 
-msgid "Abrir link da nota"
+msgid "Open the note’s link"
 msgstr "Link bij de notitie openen"
 
-msgid "O que falta"
+msgid "What’s missing"
 msgstr "Wat je tekortkomt"
 
-msgid "Tracks para montar"
+msgid "Tracks to build"
 msgstr "Banen om te bouwen"
 
-msgid "Só o que dá para montar com os meus sets"
+msgid "Only what I can build with my sets"
 msgstr "Alleen wat ik met mijn sets kan bouwen"
 
-msgid "Buscar track"
+msgid "Search tracks"
 msgstr "Baan zoeken"
 
-msgid "Nome, autor ou código"
+msgid "Name, author or code"
 msgstr "Naam, maker of code"
 
-msgid "Ordenar"
+msgid "Sort"
 msgstr "Sorteren"
 
-msgid "Marque os sets que você tem para saber quais tracks dá para montar."
+msgid "Add the sets you own to see which tracks you can build."
 msgstr "Voeg je sets toe om te zien welke banen je kunt bouwen."
 
 #, python-format
@@ -316,24 +317,24 @@ msgid_plural "%(n)s tracks"
 msgstr[0] "%(n)s baan"
 msgstr[1] "%(n)s banen"
 
-msgid "Nenhuma track com esses filtros cabe nos seus sets."
+msgid "No tracks with these filters can be built with your sets."
 msgstr "Met deze filters is er geen baan die je met je sets kunt bouwen."
 
-msgid "Nenhuma track com esses filtros."
+msgid "No tracks match these filters."
 msgstr "Geen banen gevonden met deze filters."
 
-msgid "Ver as que chegam mais perto"
+msgid "See the closest matches"
 msgstr "Bekijk welke het dichtst in de buurt komen"
 
-msgid "Páginas"
+msgid "Pages"
 msgstr "Pagina’s"
 
-msgid "Anterior"
+msgid "Previous"
 msgstr "Vorige"
 
 #, python-format
-msgid "%(number)s de %(total)s"
+msgid "%(number)s of %(total)s"
 msgstr "%(number)s van %(total)s"
 
-msgid "Próxima"
+msgid "Next"
 msgstr "Volgende"
