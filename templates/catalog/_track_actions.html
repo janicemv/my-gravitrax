@@ -1,0 +1,2 @@
+{% load icons %}{% if track.app_code %}<button class="button" type="button" data-copy="{{ track.app_code }}">{% icon "copy" %}<span>Copiar código</span></button>{% endif %}
+{% if track.video_url %}<a class="button quiet" href="{{ track.video_url }}" target="_blank" rel="noopener noreferrer">{% icon "video" %}Vídeo</a>{% endif %}

@@ -1,0 +1,9 @@
+{% load icons %}<form class="filters" method="get" data-filters>
+  <label class="search">{% icon "search" %}<span class="sr">Buscar set</span><input type="search" name="q" value="{{ filters.q }}" placeholder="Buscar set" maxlength="80"></label>
+  <label class="select"><span class="sr">Linha</span><select name="line">
+    <option value="">Todas as linhas</option>
+    {% for value, label in lines %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select></label>
+  <label class="switch"><input type="checkbox" name="owned" value="1" {% if filters.owned %}checked{% endif %}><span>Só os que tenho</span></label>
+  <noscript><button class="button" type="submit">Filtrar</button></noscript>
+</form>

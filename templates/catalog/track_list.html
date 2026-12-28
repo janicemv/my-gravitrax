@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block head_title %}Tracks para montar{% endblock %}
+{% block content %}
+<h1>Tracks para montar</h1>
+<form class="filters" method="get" data-filters>
+  <label class="switch hero"><input type="checkbox" name="buildable" value="1" {% if filters.buildable %}checked{% endif %}><span>Só o que dá para montar com os meus sets</span><b>{{ buildable_total }}</b></label>
+  <label class="search">{% icon "search" %}<span class="sr">Buscar track</span><input type="search" name="q" value="{{ filters.q }}" placeholder="Nome, autor ou código" maxlength="80"></label>
+  <label class="select"><span class="sr">Linha</span><select name="line">{% for value, label in form.LINES %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label class="select"><span class="sr">Ordenar</span><select name="sort">{% for value, label in form.SORTS %}<option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <noscript><button class="button" type="submit">Filtrar</button></noscript>
+</form>
+{% if not has_sets %}<div class="hint"><p>Marque os sets que você tem para saber quais tracks dá para montar.</p><a class="button" href="{% url 'catalog:collection' %}">Marcar meus sets</a></div>{% endif %}
+<p class="count">{{ page.paginator.count }} track{{ page.paginator.count|pluralize }}</p>
+<ul class="tracks">
+  {% for track in page %}
+  <li class="track">
+    {% include "catalog/_video.html" %}
+    <a class="track-main" href="{{ track.get_absolute_url }}">
+      <strong>{{ track.display_title }}</strong>
+      {% if track.contributor %}<span class="by">por {{ track.contributor }}</span>{% endif %}
+    </a>
+    <p class="track-meta">{% if track.total_pieces %}{{ track.total_pieces }} peças{% endif %}{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
+    {% include "catalog/_track_status.html" with missing=track.missing %}
+    <div class="track-actions">{% include "catalog/_track_actions.html" %}<a class="button quiet" href="{{ track.get_absolute_url }}">Peças</a></div>
+  </li>
+  {% empty %}
+  <li class="empty"><p>{% if filters.buildable %}Nenhuma track com esses filtros cabe nos seus sets.{% else %}Nenhuma track com esses filtros.{% endif %}</p><a class="button" href="{% url 'catalog:track_list' %}?sort=missing">Ver as que chegam mais perto</a></li>
+  {% endfor %}
+</ul>
+{% if page.has_other_pages %}
+<nav class="pager" aria-label="Páginas">
+  {% if page.has_previous %}<a class="button quiet" href="{% querystring page=page.previous_page_number %}">Anterior</a>{% endif %}
+  <span>{{ page.number }} de {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="button quiet" href="{% querystring page=page.next_page_number %}">Próxima</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

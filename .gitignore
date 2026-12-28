@@ -1,0 +1,47 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Ambiente Python
+.venv/
+venv/
+env/
+.python-version
+
+# Banco local e backups
+*.sqlite3
+*.sqlite3-*
+*.db
+dump*.json
+
+# Arquivos gerados
+staticfiles/
+media/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.log
+
+# Planilhas de origem (os dados do app ficam em catalog/data/catalog.json)
+*.xlsx
+*.xls
+~$*
+
+# macOS
+.DS_Store
+._*
+
+# Editores e ferramentas
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json

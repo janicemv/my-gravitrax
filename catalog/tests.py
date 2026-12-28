@@ -1,0 +1,175 @@
+from django.contrib.auth import get_user_model
+from django.test import Client, SimpleTestCase, TestCase, override_settings
+from django.urls import reverse
+from openpyxl import Workbook
+
+from .gravisheet import parse_tracks
+from .loader import load
+from .models import GraviSet, OwnedSet, Track, youtube_id
+from .services import get_inventory, missing_by_track
+
+PLAIN_STATIC = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+
+def piece(slug, category="tiles", **extra):
+    return {"slug": slug, "name": slug.title(), "category": category, "is_marble": False, "has_image": False} | extra
+
+
+def track(row, contents, marbles=0, **extra):
+    return {
+        "source_row": row, "title": f"Pista {row}", "contributor": "Ana", "app_code": f"CODE{row}",
+        "video_url": "https://youtu.be/abc", "launch_url": "", "image_url": "", "notes": "", "notes_url": "", "marbles": marbles,
+        "uses_pro": False, "uses_power": False, "uses_skytrax": False, "contents": contents,
+    } | extra
+
+
+def gravi_set(slug, contents):
+    return {
+        "slug": slug, "name": slug.title(), "category": "starter", "line": "core", "discontinued": False,
+        "cost": "50", "currency": "USD", "video_url": "", "contents": contents,
+    }
+
+
+DATA = {
+    "piece_categories": [{"slug": "tiles", "name": "Tiles"}, {"slug": "marbles", "name": "Bolinhas"}],
+    "pieces": [piece("curve"), piece("lift"), piece("red", "marbles", is_marble=True), piece("blue", "marbles", is_marble=True)],
+    "set_categories": [{"slug": "starter", "name": "Starter"}],
+    "sets": [gravi_set("base", {"curve": 4, "red": 1, "blue": 1}), gravi_set("extra", {"lift": 1})],
+    "tracks": [
+        track(6, {"curve": 4}, marbles=2),
+        track(7, {"curve": 5}),
+        track(8, {"curve": 1, "lift": 1}),
+        track(9, {}, marbles=3),
+        track(10, {}, video_url="javascript:alert(1)"),
+    ],
+}
+
+
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
+class CatalogTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load(DATA)
+        cls.user = get_user_model().objects.create_user("ana", "ana@example.com", "x")
+        cls.other = get_user_model().objects.create_user("bia", "bia@example.com", "x")
+
+    def setUp(self):
+        self.client.force_login(self.user)
+
+    def own(self, slug, quantity):
+        return self.client.post(reverse("catalog:set_quantity", args=[slug]), {"quantity": quantity}, headers={"accept": "application/json"})
+
+    def buildable_rows(self):
+        page = self.client.get("/", {"buildable": 1}).context["page"]
+        return [t.source_row for t in page]
+
+    def test_pages_need_login(self):
+        for url in ["/", "/sets/", "/sets/base/", "/colecao/", "/colecao/pecas/", f"/tracks/{Track.objects.first().pk}/"]:
+            self.assertRedirects(Client().get(url), f"/conta/login/?next={url}", fetch_redirect_response=False)
+        response = Client().post("/sets/base/quantidade/", {"quantity": 1})
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(OwnedSet.objects.exists())
+
+    def test_every_page_opens(self):
+        self.own("base", 1)
+        urls = ["/", "/?sort=missing", "/?line=pro&page=abc", "/?line=bogus", "/sets/", "/sets/base/", "/colecao/?owned=1", "/colecao/pecas/"]
+        for url in urls + [t.get_absolute_url() for t in Track.objects.all()]:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_filter_shows_only_tracks_that_fit_owned_sets(self):
+        self.assertEqual(self.buildable_rows(), [])
+        self.own("base", 1)
+        self.assertEqual(self.buildable_rows(), [6])
+        self.own("base", 2)
+        self.assertEqual(self.buildable_rows(), [6, 7, 9])
+        self.own("extra", 1)
+        self.assertEqual(self.buildable_rows(), [6, 7, 8, 9])
+
+    def test_marbles_of_any_color_are_counted_together(self):
+        self.own("base", 1)
+        self.assertEqual(get_inventory(self.user).marbles, 2)
+
+    def test_track_without_piece_list_is_never_buildable(self):
+        unknown = Track.objects.get(source_row=10)
+        self.assertNotIn(unknown.pk, missing_by_track(get_inventory(self.user)))
+
+    def test_collections_are_private(self):
+        self.own("base", 3)
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.get("/colecao/").context["summary"]["sets"], 0)
+
+    def test_quantity_limits(self):
+        for bad in ["-1", "100", "abc", ""]:
+            self.assertEqual(self.own("base", bad).status_code, 400, bad)
+        self.own("base", 1)
+        self.own("base", 0)
+        self.assertFalse(OwnedSet.objects.exists())
+
+    def test_quantity_needs_csrf_token(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        self.assertEqual(client.post("/sets/base/quantidade/", {"quantity": 1}).status_code, 403)
+
+    def test_reload_keeps_collections(self):
+        self.own("base", 2)
+        load(DATA)
+        self.assertEqual(OwnedSet.objects.get(user=self.user).quantity, 2)
+
+    def test_unsafe_links_are_dropped(self):
+        self.assertEqual(Track.objects.get(source_row=10).video_url, "")
+
+    def test_code_and_video_are_shown_and_escaped(self):
+        Track.objects.filter(source_row=6).update(title="<script>x</script>")
+        html = self.client.get("/").content.decode()
+        self.assertIn('data-copy="CODE6"', html)
+        self.assertIn('href="https://youtu.be/abc"', html)
+        self.assertNotIn("<script>x", html)
+
+    def test_youtube_plays_in_the_page_and_other_videos_stay_links(self):
+        Track.objects.filter(source_row=6).update(video_url="https://youtu.be/kdGwGR0M04Y?si=x")
+        Track.objects.filter(source_row=7).update(video_url="https://www.facebook.com/1/videos/2/")
+        for url in ["/", Track.objects.get(source_row=6).get_absolute_url()]:
+            page = self.client.get(url)
+            self.assertContains(page, 'data-youtube="kdGwGR0M04Y"', count=1)
+            # The cover and the "Vídeo" button, which opens YouTube in another tab.
+            self.assertContains(page, 'href="https://youtu.be/kdGwGR0M04Y?si=x" target="_blank"', count=2)
+        other = self.client.get(Track.objects.get(source_row=7).get_absolute_url())
+        self.assertNotContains(other, "data-youtube")
+        self.assertContains(other, 'href="https://www.facebook.com/1/videos/2/"')
+
+    def test_security_headers(self):
+        headers = self.client.get("/").headers
+        self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
+        self.assertEqual(headers["X-Frame-Options"], "DENY")
+
+    def test_set_without_contents_still_listed(self):
+        GraviSet.objects.create(slug="vazio", name="Vazio", category_id=GraviSet.objects.first().category_id)
+        self.assertContains(self.client.get("/sets/"), "Vazio")
+
+
+class YoutubeIdTests(SimpleTestCase):
+    def test_link_formats(self):
+        for url in [
+            "https://youtu.be/kdGwGR0M04Y?si=abc", "https://www.youtube.com/watch?v=kdGwGR0M04Y&list=x",
+            "https://youtube.com/shorts/kdGwGR0M04Y?feature=share", "https://m.youtube.com/live/kdGwGR0M04Y",
+        ]:
+            self.assertEqual(youtube_id(url), "kdGwGR0M04Y", url)
+        for url in ["", "https://youtu.be/", "https://youtube.com/shorts", "https://youtube.com.evil.test/watch?v=kdGwGR0M04Y", "https://youtu.be/kdGwGR0M%22x"]:
+            self.assertEqual(youtube_id(url), "", url)
+
+
+class TrackSheetTests(TestCase):
+    def test_reads_names_links_and_pieces(self):
+        sheet = Workbook().active
+        pieces = [piece(f"p{i}", "platforms") for i in range(6)] + [piece("red", "marbles", is_marble=True), piece("stacker", "height")]
+        for col, value in {3: "Liam", 4: "Trigger  Happy", 5: "📽️", 6: "ABC123", 8: "Nota", 13: 2, 19: 4, 20: 7}.items():
+            sheet.cell(6, col, value)
+        sheet.cell(6, 5).hyperlink = "https://youtu.be/xyz"
+        sheet.cell(7, 2, "#REF!")
+        [result] = parse_tracks(sheet, sheet, pieces, [])
+        self.assertEqual((result["title"], result["contributor"], result["app_code"]), ("Trigger Happy", "Liam", "ABC123"))
+        self.assertEqual((result["video_url"], result["marbles"]), ("https://youtu.be/xyz", 4))
+        self.assertEqual(result["contents"], {"p0": 2, "stacker": 7})

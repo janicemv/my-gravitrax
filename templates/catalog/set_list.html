@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block head_title %}Conteúdo dos sets{% endblock %}
+{% block content %}
+<h1>Conteúdo dos sets</h1>
+<p class="lead">Toque em um set para ver as peças que vêm nele.</p>
+{% include "catalog/_set_filters.html" %}
+{% for category, sets in groups %}
+<section>
+  <h2>{{ category }}</h2>
+  <ul class="cards">
+    {% for set in sets %}
+    <li><a class="card" href="{{ set.get_absolute_url }}">
+      <span class="thumb big">{% if set.cover.image_path %}<img src="{% static set.cover.image_path %}" alt="" loading="lazy" width="96" height="96">{% endif %}</span>
+      <strong>{{ set.name }}</strong>
+      <small>{{ set.piece_count|default:0 }} peças{% if set.cost_label %} · {{ set.cost_label }}{% endif %}</small>
+      <span class="tags">{% include "catalog/_line.html" with line=set.line %}{% if set.owned %}<span class="tag have">Tenho {{ set.owned }}</span>{% endif %}{% if set.discontinued %}<span class="tag">Fora de linha</span>{% endif %}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% empty %}
+<div class="empty"><p>Nenhum set com esses filtros.</p><a class="button" href="{% url 'catalog:set_list' %}">Ver todos os sets</a></div>
+{% endfor %}
+{% endblock %}

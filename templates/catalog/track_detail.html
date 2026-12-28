@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block head_title %}{{ track.display_title }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'catalog:track_list' %}">{% icon "back" %}Todas as tracks</a>
+<h1>{{ track.display_title }}</h1>
+<p class="lead">{% if track.contributor %}por {{ track.contributor }} · {% endif %}{{ track.total_pieces }} peças{% if track.uses_pro %} <span class="tag pro">PRO</span>{% endif %}{% if track.uses_power %} <span class="tag power">POWER</span>{% endif %}{% if track.uses_skytrax %} <span class="tag skytrax">Skytrax</span>{% endif %}</p>
+{% include "catalog/_track_status.html" %}
+{% include "catalog/_video.html" %}
+{% if track.app_code %}<div class="code"><span>Código no app</span><code>{{ track.app_code }}</code></div>{% endif %}
+<div class="actions">{% include "catalog/_track_actions.html" %}{% if track.launch_url %}<a class="button quiet" href="{{ track.launch_url }}" target="_blank" rel="noopener noreferrer">{% icon "launch" %}Abrir no app</a>{% endif %}{% if track.image_url %}<a class="button quiet" href="{{ track.image_url }}" target="_blank" rel="noopener noreferrer">{% icon "photo" %}Foto</a>{% endif %}</div>
+{% if track.notes %}<p class="notes">{{ track.notes|urlize }}{% if track.notes_url %} <a href="{{ track.notes_url }}" target="_blank" rel="noopener noreferrer">Abrir link da nota</a>{% endif %}</p>{% endif %}
+{% if short_rows %}
+<section class="missing"><h2>O que falta</h2><ul class="pieces">
+  {% for row in short_rows %}{% include "catalog/_piece_grid.html" with image=row.image name=row.name needed=row.needed owned=row.owned short=row.short state="is-short" %}{% endfor %}
+</ul></section>
+{% endif %}
+{% for category, rows in groups %}
+<section><h2>{{ category }}</h2><ul class="pieces">
+  {% for row in rows %}{% if row.short %}{% include "catalog/_piece_grid.html" with image=row.image name=row.name needed=row.needed owned=row.owned short=row.short state="is-short" %}{% else %}{% include "catalog/_piece_grid.html" with image=row.image name=row.name needed=row.needed owned=row.owned short=0 state="is-ok" %}{% endif %}{% endfor %}
+</ul></section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,138 @@
+"use strict";
+
+const toast = document.getElementById("toast");
+let toastTimer;
+function say(text) {
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+// Copy a track code. The clipboard API only exists on https and localhost,
+// so a phone opening the app over the home network uses the older command.
+async function copy(text) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.readOnly = true;
+  field.className = "sr";
+  document.body.append(field);
+  field.select();
+  const done = document.execCommand("copy");
+  field.remove();
+  if (!done) throw new Error("copy failed");
+}
+
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+  try {
+    await copy(button.dataset.copy);
+    say(`Código ${button.dataset.copy} copiado. Cole no app GraviTrax.`);
+  } catch {
+    say(`Não deu para copiar. O código é ${button.dataset.copy}`);
+  }
+});
+
+// YouTube videos play in place. The player loads only after a tap, so a page
+// with many tracks stays light, and one video plays at a time.
+let playing = null;
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-youtube]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  playing?.player.replaceWith(playing.link);
+  const player = document.createElement("div");
+  player.className = "video";
+  const frame = document.createElement("iframe");
+  frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&playsinline=1&rel=0`;
+  frame.title = link.dataset.title;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  // YouTube refuses to play when it can't see which site shows the video.
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  player.append(frame);
+  link.replaceWith(player);
+  frame.focus();
+  playing = { link, player };
+});
+
+// Filters apply as soon as they change.
+for (const form of document.querySelectorAll("[data-filters]")) {
+  form.addEventListener("change", () => form.requestSubmit());
+  form.addEventListener("submit", () => {
+    for (const field of form.elements) if (field.name && !field.value) field.disabled = true;
+  });
+}
+// Coming back with the browser's Back button must not leave them disabled.
+window.addEventListener("pageshow", () => {
+  for (const field of document.querySelectorAll("[data-filters] :disabled")) field.disabled = false;
+});
+
+// Set quantities save by themselves, one request at a time per set.
+for (const form of document.querySelectorAll("[data-stepper]")) {
+  const input = form.elements.quantity;
+  const row = form.closest(".row");
+  let saved = Number(input.value);
+  let busy = false;
+  let timer;
+
+  const show = () => {
+    form.querySelector('[data-step="-1"]').disabled = Number(input.value) <= 0;
+    form.querySelector('[data-step="1"]').disabled = Number(input.value) >= 99;
+    row?.classList.toggle("is-owned", Number(input.value) > 0);
+  };
+
+  const save = async () => {
+    if (busy || Number(input.value) === saved) return;
+    busy = true;
+    const wanted = Number(input.value);
+    let failed = false;
+    try {
+      const body = new FormData(form);
+      body.set("quantity", wanted);
+      const response = await fetch(form.action, { method: "POST", body, headers: { Accept: "application/json" } });
+      if (!response.ok || response.redirected) throw new Error(response.status);
+      const { summary } = await response.json();
+      saved = wanted;
+      for (const [name, value] of Object.entries(summary)) {
+        const target = document.querySelector(`[data-summary="${name}"]`);
+        if (target) target.textContent = value;
+      }
+    } catch {
+      failed = true;
+      input.value = saved;
+      show();
+      say("Não deu para salvar. Confira a conexão e tente de novo.");
+    }
+    busy = false;
+    if (!failed) save();
+  };
+
+  const change = (value) => {
+    input.value = Math.min(99, Math.max(0, Math.trunc(Number(value)) || 0));
+    show();
+    clearTimeout(timer);
+    timer = setTimeout(save, 350);
+  };
+
+  form.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-step]");
+    if (button) change(Number(input.value) + Number(button.dataset.step));
+  });
+  input.addEventListener("change", () => change(input.value));
+  input.addEventListener("focus", () => input.select());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    change(input.value);
+  });
+  // Leaving right after a tap must not lose it.
+  window.addEventListener("pagehide", () => {
+    if (Number(input.value) === saved) return;
+    const body = new FormData(form);
+    body.set("quantity", Number(input.value));
+    fetch(form.action, { method: "POST", body, keepalive: true });
+  });
+  show();
+}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block head_title %}Minhas peças{% endblock %}
+{% block content %}
+<h1>Minhas peças</h1>
+{% include "catalog/_summary.html" %}
+<nav class="chips" aria-label="Ver"><a class="chip" href="{% url 'catalog:collection' %}">Por set</a><a class="chip" href="{% url 'catalog:collection_pieces' %}" aria-current="page">Por peça</a></nav>
+{% for category, pieces in groups %}
+<section><h2>{{ category }}</h2><ul class="pieces">
+  {% for piece in pieces %}{% include "catalog/_piece_grid.html" with image=piece.image_path name=piece.name quantity=piece.quantity %}{% endfor %}
+</ul></section>
+{% empty %}
+<div class="empty"><p>As peças aparecem aqui quando você marca os sets que tem.</p><a class="button" href="{% url 'catalog:collection' %}">Marcar meus sets</a></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% load static %}<li class="piece {{ state }}">
+  <span class="thumb">{% if image %}<img src="{% static image %}" alt="" loading="lazy" width="64" height="64">{% endif %}</span>
+  <span class="piece-name">{{ name }}</span>
+  {% if needed %}<span class="piece-count"><b>{{ needed }}</b> <small>{% if short %}faltam {{ short }}{% else %}você tem {{ owned }}{% endif %}</small></span>{% else %}<span class="piece-count"><b>{{ quantity }}</b></span>{% endif %}
+</li>

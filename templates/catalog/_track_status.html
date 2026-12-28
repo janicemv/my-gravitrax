@@ -1,0 +1,1 @@
+{% load icons %}{% if missing is None %}<span class="status">Lista de peças não informada</span>{% elif missing == 0 %}<span class="status can">{% icon "check" %}Dá para montar</span>{% else %}<span class="status short">{{ missing|pluralize:"Falta,Faltam" }} {{ missing }} peça{{ missing|pluralize }}</span>{% endif %}

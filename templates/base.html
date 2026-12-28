@@ -1,0 +1,36 @@
+{% load static icons %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6aa84f">
+  <title>{% block title %}{% block head_title %}{% endblock %}{% endblock %} · GraviTrax</title>
+  <link rel="icon" href="{% static 'icon.svg' %}" type="image/svg+xml">
+  <link rel="preload" href="{% static 'fonts/rubik.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script src="{% static 'app.js' %}" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="{% url 'catalog:track_list' %}"><img src="{% static 'icon.svg' %}" alt="" width="36" height="36">Meu GraviTrax</a>
+      {% if user.is_authenticated %}
+      <nav class="tabs" aria-label="Principal">
+        <a href="{% url 'catalog:track_list' %}" {% if tab == "tracks" %}aria-current="page"{% endif %}>{% icon "tracks" %}<span>Tracks</span></a>
+        <a href="{% url 'catalog:collection' %}" {% if tab == "collection" %}aria-current="page"{% endif %}>{% icon "collection" %}<span>Meus sets</span></a>
+        <a href="{% url 'catalog:set_list' %}" {% if tab == "sets" %}aria-current="page"{% endif %}>{% icon "sets" %}<span>Conteúdo</span></a>
+        <a href="{% url 'account_email' %}" {% if not tab %}aria-current="page"{% endif %}>{% icon "account" %}<span>Conta</span></a>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main id="conteudo" class="wrap {% block main_class %}{% endblock %}">
+    {% if messages %}<ul class="messages">{% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+    {% block subnav %}{% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
