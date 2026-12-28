@@ -87,3 +87,7 @@ The same `Dockerfile` works on other servers. See `.env.example` for the variabl
 ```sh
 .venv/bin/python manage.py test
 ```
+
+## Credits
+
+The sets, pieces, tracks and formulas come from [GraviSheet](https://www.marbletrax.com/), by [Chris (Masked Marble)](https://www.patreon.com/cw/MaskedMarble). Each track also names the person who shared it.

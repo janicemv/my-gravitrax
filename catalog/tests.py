@@ -164,6 +164,12 @@ class CatalogTests(TestCase):
         Track.objects.filter(source_row=6).update(launch_url="https://gravitrax.link/abc")
         self.assertContains(self.client.get("/"), 'href="https://gravitrax.link/abc"', count=1)
 
+    def test_every_page_credits_gravisheet(self):
+        for client, url in [(self.client, "/"), (self.client, "/sets/"), (Client(), "/account/login/")]:
+            page = client.get(url)
+            self.assertContains(page, 'href="https://www.marbletrax.com/"', count=1)
+            self.assertContains(page, 'href="https://www.patreon.com/cw/MaskedMarble"', count=1)
+
     def test_health_check_is_public(self):
         self.assertContains(Client().get("/health/"), "ok")
 

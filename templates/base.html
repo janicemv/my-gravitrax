@@ -34,6 +34,9 @@
         <noscript><button class="button" type="submit">OK</button></noscript>
       </form>
     </div>
+    <p class="credits"><span class="wrap">{% blocktranslate trimmed with link='<a href="https://www.marbletrax.com/" target="_blank" rel="noopener">GraviSheet</a>'|safe author='<a href="https://www.patreon.com/cw/MaskedMarble" target="_blank" rel="noopener">Chris (Masked Marble)</a>'|safe %}
+      Everything here comes from {{ link }}, by {{ author }}
+    {% endblocktranslate %}</span></p>
   </header>
   <main id="content" class="wrap {% block main_class %}{% endblock %}">
     {% if messages %}<ul class="messages">{% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}

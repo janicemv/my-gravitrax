@@ -337,3 +337,7 @@ msgstr "%(number)s sur %(total)s"
 
 msgid "Next"
 msgstr "Suivant"
+
+#, python-format
+msgid "Everything here comes from %(link)s, by %(author)s"
+msgstr "Tout ce qui est ici vient de %(link)s, par %(author)s"

@@ -338,3 +338,7 @@ msgstr "%(number)s van %(total)s"
 
 msgid "Next"
 msgstr "Volgende"
+
+#, python-format
+msgid "Everything here comes from %(link)s, by %(author)s"
+msgstr "Alles hier komt uit %(link)s, door %(author)s"
