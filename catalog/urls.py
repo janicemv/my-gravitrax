@@ -5,6 +5,7 @@ from . import views
 app_name = "catalog"
 urlpatterns = [
     path("", views.track_list, name="track_list"),
+    path("about/", views.about, name="about"),
     path("tracks/<int:pk>/", views.track_detail, name="track_detail"),
     path("tracks/<int:pk>/favorite/", views.set_favorite, name="set_favorite"),
     path("tracks/<int:pk>/opened/", views.track_opened, name="track_opened"),

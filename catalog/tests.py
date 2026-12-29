@@ -103,11 +103,23 @@ class CatalogTests(TestCase):
         return [t.source_row for t in page]
 
     def test_pages_need_login(self):
-        for url in ["/", "/sets/", "/sets/base/", "/collection/", "/collection/pieces/", f"/tracks/{Track.objects.first().pk}/"]:
+        for url in ["/sets/", "/sets/base/", "/collection/", "/collection/pieces/", f"/tracks/{Track.objects.first().pk}/"]:
             self.assertRedirects(Client().get(url), f"/account/login/?next={url}", fetch_redirect_response=False)
         response = Client().post("/sets/base/quantity/", {"quantity": 1})
         self.assertEqual(response.status_code, 302)
         self.assertFalse(OwnedSet.objects.exists())
+
+    def test_visitors_start_at_the_about_page(self):
+        self.assertRedirects(Client().get("/"), "/about/")
+        self.assertRedirects(Client().get("/?q=loop"), "/account/login/?next=/%3Fq%3Dloop", fetch_redirect_response=False)
+        self.assertContains(self.client.get("/about/"), "See the tracks")
+
+    def test_about_says_when_sign_up_is_closed(self):
+        closed = "New accounts can’t be created here."
+        with override_settings(ALLOW_SIGNUP=False):
+            self.assertContains(Client().get("/about/"), closed)
+        with override_settings(ALLOW_SIGNUP=True):
+            self.assertNotContains(Client().get("/about/"), closed)
 
     def test_every_page_opens(self):
         self.own("base", 1)
@@ -290,7 +302,13 @@ class CatalogTests(TestCase):
         self.assertContains(self.client.get("/sets/"), "Empty box")
 
 
-@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC, GUEST_USERNAME="guest")
+@override_settings(
+    DEBUG=True,
+    SECURE_SSL_REDIRECT=False,
+    STORAGES=PLAIN_STATIC,
+    GUEST_USERNAME="guest",
+    GUEST_PASSWORD="public-password",  # noqa: S106 (made up for the tests)
+)
 class GuestAccountTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -310,6 +328,20 @@ class GuestAccountTests(TestCase):
         self.assertEqual(self.client.get("/account/logout/").status_code, 200)
         self.client.post("/account/logout/")
         self.assertEqual(self.client.get("/").status_code, 302)
+
+    def test_about_page_signs_the_guest_in(self):
+        client = Client(enforce_csrf_checks=True)
+        form = re.search(r'<form method="post" action="/account/login/">.*?</form>', client.get("/about/").text, re.DOTALL)[0]
+        fields = dict(re.findall(r'name="(\w+)" value="([^"]*)"', form))
+        self.assertRedirects(client.post("/account/login/", fields), "/")
+
+    def test_about_page_hides_a_guest_account_that_cannot_be_used(self):
+        with override_settings(GUEST_PASSWORD=""):
+            self.assertNotContains(Client().get("/about/"), "Enter as guest")
+        self.guest.delete()
+        page = Client().get("/about/")
+        self.assertNotContains(page, "Enter as guest")
+        self.assertNotContains(page, "public-password")
 
     def test_guest_cannot_change_how_the_account_signs_in(self):
         self.client.force_login(self.guest)

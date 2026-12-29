@@ -110,6 +110,8 @@ ALLOW_SIGNUP = env.bool("ALLOW_SIGNUP", default=True)
 # Shared account with a public password. Nobody can change how it signs in, except in the admin.
 # What is done with it is logged for the admin.
 GUEST_USERNAME = env("GUEST_USERNAME", default="gravi_guest")
+# Shown to everyone on the about page and in the README. It has to match the account's password.
+GUEST_PASSWORD = env("GUEST_PASSWORD", default="LetTheMarblesRoll")  # noqa: S105 (public on purpose)
 ACCOUNT_ADAPTER = "catalog.account_adapter.AccountAdapter"
 ACCOUNT_LOGIN_METHODS = {"email", "username"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "username", "password1*", "password2*"]

@@ -1,5 +1,8 @@
 from itertools import groupby
 
+from django.conf import settings
+from django.contrib.auth.decorators import login_not_required
+from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.db.models import F, Q, Sum
 from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
@@ -16,9 +19,20 @@ from activity.page_views import is_counted
 
 from . import services
 from .forms import FavoriteForm, QuantityForm, SetFilterForm, TrackFilterForm, filters_from
+from .guest import public_guest
 from .models import FavoriteTrack, GraviSet, Line, OwnedSet, Piece, Track
 
 TRACKS_PER_PAGE = 24
+# Shown on the about page, picked to give an idea of how varied the pieces are.
+ABOUT_PIECES = [
+    "core-elements-cannon",
+    "core-elements-loop",
+    "core-elements-spiral-curve",
+    "core-elements-volcano",
+    "pro-elements-carousel",
+    "core-elements-zipline",
+    "marbles-blue-marble",
+]
 
 
 def group_by_category(items, key):
@@ -147,8 +161,30 @@ def piece_choices(request):
     return choices, picked
 
 
+@login_not_required
+@require_GET
+def about(request):
+    """What the app is and how to get in. The first page for visitors."""
+    return render(
+        request,
+        "catalog/about.html",
+        {
+            "tab": "about",
+            "pieces": Piece.objects.filter(slug__in=ABOUT_PIECES, has_image=True).order_by("position"),
+            "track_count": Track.objects.count(),
+            "set_count": GraviSet.objects.count(),
+            "signup_open": settings.ALLOW_SIGNUP,
+            "guest": public_guest(),
+        },
+    )
+
+
+@login_not_required
 @require_GET
 def track_list(request):
+    if not request.user.is_authenticated:
+        # A shared link to a search still leads there after signing in.
+        return redirect_to_login(request.get_full_path()) if request.GET else redirect("catalog:about")
     filters = filters_from(TrackFilterForm(request.GET))
     pieces, picked = piece_choices(request)
     missing = services.missing_by_track(services.get_inventory(request.user))

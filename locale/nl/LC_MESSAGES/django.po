@@ -401,3 +401,84 @@ msgstr "Geen banen met al deze onderdelen passen bij je filters."
 
 msgid "Remove the pieces"
 msgstr "Onderdelen weghalen"
+
+msgid "About"
+msgstr "Over"
+
+msgid "Mark the GraviTrax sets you own and see which tracks you can build with them."
+msgstr "Geef aan welke GraviTrax-sets je hebt en zie welke banen je ermee kunt bouwen."
+
+msgid "Which tracks can you build with the GraviTrax you have?"
+msgstr "Welke banen kun je bouwen met de GraviTrax die je hebt?"
+
+msgid "GraviTrax is a marble run made of pieces that come in many different sets. Fans design tracks and share them, but it’s hard to tell whether the pieces you have at home are enough."
+msgstr "GraviTrax is een knikkerbaan met onderdelen uit veel verschillende sets. Fans ontwerpen banen en delen die, maar het is lastig te zien of je thuis genoeg onderdelen hebt."
+
+msgid "My GraviTrax does that check. Mark the sets you own and it shows the tracks you can build now, and which pieces are missing for the others."
+msgstr "Mijn GraviTrax zoekt dat voor je uit. Geef aan welke sets je hebt en je ziet welke banen je nu kunt bouwen en welke onderdelen je voor de andere mist."
+
+msgid "You’re signed in"
+msgstr "Je bent ingelogd"
+
+msgid "See the tracks"
+msgstr "Bekijk de banen"
+
+msgid "Come in and look around"
+msgstr "Kom binnen en kijk rond"
+
+msgid "New accounts can’t be created here."
+msgstr "Je kunt hier geen nieuw account aanmaken."
+
+msgid "To try the app, use the guest account."
+msgstr "Gebruik het gastaccount om de app te proberen."
+
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+msgid "Everyone shares this account, so its sets and favorites can change at any time. What is done with it is logged. Please don’t add personal information."
+msgstr "Iedereen deelt dit account, dus de sets en favorieten kunnen op elk moment veranderen. Wat ermee wordt gedaan, wordt bijgehouden. Voeg geen persoonlijke gegevens toe."
+
+msgid "Enter as guest"
+msgstr "Binnengaan als gast"
+
+msgid "I have an account"
+msgstr "Ik heb een account"
+
+msgid "Enter"
+msgstr "Binnengaan"
+
+msgid "What’s inside"
+msgstr "Wat je vindt in de app"
+
+msgid "Save how many of each set you own and see all your pieces added up."
+msgstr "Bewaar hoeveel je van elke set hebt en zie al je onderdelen bij elkaar opgeteld."
+
+#, python-format
+msgid "Browse %(count)s track, with its video when there is one and the code to open it in the GraviTrax app."
+msgid_plural "Browse %(count)s tracks, with videos when there are any and the code to open each one in the GraviTrax app."
+msgstr[0] "Bekijk %(count)s baan, met video als die er is en de code om hem in de GraviTrax-app te openen."
+msgstr[1] "Bekijk %(count)s banen, met video als die er is en de code om ze in de GraviTrax-app te openen."
+
+#, python-format
+msgid "Check which pieces come in %(count)s set."
+msgid_plural "Check which pieces come in each of %(count)s sets."
+msgstr[0] "Zoek op welke onderdelen in %(count)s set zitten."
+msgstr[1] "Zoek op welke onderdelen in elk van de %(count)s sets zitten."
+
+msgid "Who made this possible"
+msgstr "Wie dit mogelijk maakte"
+
+msgid "Chris, known as Masked Marble, created GraviSheet: the spreadsheet with the sets, pieces, tracks and formulas used here. The tracks were shared by fans, and each one names its contributor when the spreadsheet does. This app only gives that work another format."
+msgstr "Chris, bekend als Masked Marble, maakte GraviSheet: de spreadsheet met de sets, onderdelen, banen en formules die hier worden gebruikt. De banen zijn gedeeld door fans, en bij elke baan staat wie hem deelde als de spreadsheet dat vermeldt. Deze app geeft dat werk alleen een andere vorm."
+
+msgid "If it’s useful to you, visit Chris’s site and support the work on Patreon."
+msgstr "Heb je er iets aan? Bezoek dan de site van Chris en steun het werk op Patreon."
+
+msgid "Visit GraviSheet"
+msgstr "GraviSheet bezoeken"
+
+msgid "Support Chris on Patreon"
+msgstr "Chris steunen op Patreon"
+
+msgid "This is an unofficial fan project, not affiliated with or endorsed by Ravensburger, the maker of GraviTrax."
+msgstr "Dit is een onofficieel fanproject, niet verbonden aan of goedgekeurd door Ravensburger, de maker van GraviTrax."
