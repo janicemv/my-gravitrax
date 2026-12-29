@@ -3,6 +3,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
@@ -27,16 +28,34 @@ def piece(slug, category="tiles", **extra):
 
 def track(row, contents, marbles=0, **extra):
     return {
-        "source_row": row, "title": f"Track {row}", "contributor": "Ana", "app_code": f"CODE{row}",
-        "video_url": "https://youtu.be/abc", "launch_url": "", "image_url": "", "notes": "", "notes_url": "", "marbles": marbles,
-        "uses_pro": False, "uses_power": False, "uses_skytrax": False, "contents": contents,
+        "source_row": row,
+        "title": f"Track {row}",
+        "contributor": "Ana",
+        "app_code": f"CODE{row}",
+        "video_url": "https://youtu.be/abc",
+        "launch_url": "",
+        "image_url": "",
+        "notes": "",
+        "notes_url": "",
+        "marbles": marbles,
+        "uses_pro": False,
+        "uses_power": False,
+        "uses_skytrax": False,
+        "contents": contents,
     } | extra
 
 
 def gravi_set(slug, contents):
     return {
-        "slug": slug, "name": slug.title(), "category": "starter", "line": "core", "discontinued": False,
-        "cost": "50", "currency": "USD", "video_url": "", "contents": contents,
+        "slug": slug,
+        "name": slug.title(),
+        "category": "starter",
+        "line": "core",
+        "discontinued": False,
+        "cost": "50",
+        "currency": "USD",
+        "video_url": "",
+        "contents": contents,
     }
 
 
@@ -67,7 +86,9 @@ class CatalogTests(TestCase):
         self.client.force_login(self.user)
 
     def own(self, slug, quantity):
-        return self.client.post(reverse("catalog:set_quantity", args=[slug]), {"quantity": quantity}, headers={"accept": "application/json"})
+        return self.client.post(
+            reverse("catalog:set_quantity", args=[slug]), {"quantity": quantity}, headers={"accept": "application/json"}
+        )
 
     def buildable_rows(self):
         page = self.client.get("/", {"buildable": 1}).context["page"]
@@ -82,7 +103,16 @@ class CatalogTests(TestCase):
 
     def test_every_page_opens(self):
         self.own("base", 1)
-        urls = ["/", "/?sort=missing", "/?line=pro&page=abc", "/?line=bogus", "/sets/", "/sets/base/", "/collection/?owned=1", "/collection/pieces/"]
+        urls = [
+            "/",
+            "/?sort=missing",
+            "/?line=pro&page=abc",
+            "/?line=bogus",
+            "/sets/",
+            "/sets/base/",
+            "/collection/?owned=1",
+            "/collection/pieces/",
+        ]
         for url in urls + [t.get_absolute_url() for t in Track.objects.all()]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
@@ -281,23 +311,43 @@ class SetAddressMigrationTests(TransactionTestCase):
         user = get_user_model().objects.create_user("ana", "ana@example.com", "x")
         apps.get_model("catalog", "OwnedSet").objects.create(user_id=user.pk, gravi_set=old, quantity=3)
         self.migrate("0003_english_set_addresses")
-        load(DATA | {
-            "set_categories": [{"slug": "extensions", "name": "Extensions"}],
-            "sets": [gravi_set("extensions-trax", {"curve": 1}) | {"category": "extensions"}],
-        })
+        load(
+            DATA
+            | {
+                "set_categories": [{"slug": "extensions", "name": "Extensions"}],
+                "sets": [gravi_set("extensions-trax", {"curve": 1}) | {"category": "extensions"}],
+            }
+        )
         owned = OwnedSet.objects.get(user=user)
         self.assertEqual((owned.gravi_set.slug, owned.quantity), ("extensions-trax", 3))
         self.assertEqual(GraviSet.objects.count(), 1)
 
 
+class CacheTests(TestCase):
+    def test_busy_cache_keeps_entries_that_have_not_expired(self):
+        self.addCleanup(cache.clear)
+        for number in range(1000):
+            cache.set(f"entry-{number}", number, 300)
+        kept = sum(cache.get(f"entry-{number}") == number for number in range(1000))
+        self.assertEqual(kept, 1000)
+
+
 class YoutubeIdTests(SimpleTestCase):
     def test_link_formats(self):
         for url in [
-            "https://youtu.be/kdGwGR0M04Y?si=abc", "https://www.youtube.com/watch?v=kdGwGR0M04Y&list=x",
-            "https://youtube.com/shorts/kdGwGR0M04Y?feature=share", "https://m.youtube.com/live/kdGwGR0M04Y",
+            "https://youtu.be/kdGwGR0M04Y?si=abc",
+            "https://www.youtube.com/watch?v=kdGwGR0M04Y&list=x",
+            "https://youtube.com/shorts/kdGwGR0M04Y?feature=share",
+            "https://m.youtube.com/live/kdGwGR0M04Y",
         ]:
             self.assertEqual(youtube_id(url), "kdGwGR0M04Y", url)
-        for url in ["", "https://youtu.be/", "https://youtube.com/shorts", "https://youtube.com.evil.test/watch?v=kdGwGR0M04Y", "https://youtu.be/kdGwGR0M%22x"]:
+        for url in [
+            "",
+            "https://youtu.be/",
+            "https://youtube.com/shorts",
+            "https://youtube.com.evil.test/watch?v=kdGwGR0M04Y",
+            "https://youtu.be/kdGwGR0M%22x",
+        ]:
             self.assertEqual(youtube_id(url), "", url)
 
 

@@ -41,13 +41,17 @@ def filtered_sets(request):
 @require_GET
 def set_list(request):
     filters, sets = filtered_sets(request)
-    return render(request, "catalog/set_list.html", {
-        "tab": "sets",
-        "filters": filters,
-        "lines": Line.choices,
-        "count": len(sets),
-        "groups": group_by_category(sets, lambda s: s.category),
-    })
+    return render(
+        request,
+        "catalog/set_list.html",
+        {
+            "tab": "sets",
+            "filters": filters,
+            "lines": Line.choices,
+            "count": len(sets),
+            "groups": group_by_category(sets, lambda s: s.category),
+        },
+    )
 
 
 @require_GET
@@ -56,24 +60,32 @@ def set_detail(request, slug):
     contents = list(item.contents.select_related("piece__category").order_by("piece__position"))
     owned = OwnedSet.objects.filter(user=request.user, gravi_set=item).first()
     item.owned = owned.quantity if owned else 0
-    return render(request, "catalog/set_detail.html", {
-        "tab": "sets",
-        "set": item,
-        "piece_count": sum(row.quantity for row in contents),
-        "groups": group_by_category(contents, lambda row: row.piece.category),
-    })
+    return render(
+        request,
+        "catalog/set_detail.html",
+        {
+            "tab": "sets",
+            "set": item,
+            "piece_count": sum(row.quantity for row in contents),
+            "groups": group_by_category(contents, lambda row: row.piece.category),
+        },
+    )
 
 
 @require_GET
 def collection(request):
     filters, sets = filtered_sets(request)
-    return render(request, "catalog/collection.html", {
-        "tab": "collection",
-        "filters": filters,
-        "lines": Line.choices,
-        "summary": services.collection_summary(request.user),
-        "groups": group_by_category(sets, lambda s: s.category),
-    })
+    return render(
+        request,
+        "catalog/collection.html",
+        {
+            "tab": "collection",
+            "filters": filters,
+            "lines": Line.choices,
+            "summary": services.collection_summary(request.user),
+            "groups": group_by_category(sets, lambda s: s.category),
+        },
+    )
 
 
 @require_GET
@@ -82,11 +94,15 @@ def collection_pieces(request):
     pieces = list(Piece.objects.filter(pk__in=inventory.pieces).select_related("category"))
     for piece in pieces:
         piece.quantity = inventory.pieces[piece.pk]
-    return render(request, "catalog/collection_pieces.html", {
-        "tab": "collection",
-        "summary": services.collection_summary(request.user),
-        "groups": group_by_category(pieces, lambda p: p.category),
-    })
+    return render(
+        request,
+        "catalog/collection_pieces.html",
+        {
+            "tab": "collection",
+            "summary": services.collection_summary(request.user),
+            "groups": group_by_category(pieces, lambda p: p.category),
+        },
+    )
 
 
 @require_POST
@@ -139,14 +155,18 @@ def track_list(request):
     for track in page:
         track.missing = missing.get(track.pk)
         track.is_favorite = track.pk in favorites
-    return render(request, "catalog/track_list.html", {
-        "tab": "favorites" if filters["favorites"] else "tracks",
-        "filters": filters,
-        "form": TrackFilterForm,
-        "page": page,
-        "buildable_total": len(buildable),
-        "has_sets": OwnedSet.objects.filter(user=request.user, quantity__gt=0).exists(),
-    })
+    return render(
+        request,
+        "catalog/track_list.html",
+        {
+            "tab": "favorites" if filters["favorites"] else "tracks",
+            "filters": filters,
+            "form": TrackFilterForm,
+            "page": page,
+            "buildable_total": len(buildable),
+            "has_sets": OwnedSet.objects.filter(user=request.user, quantity__gt=0).exists(),
+        },
+    )
 
 
 @require_POST
@@ -174,27 +194,35 @@ def track_detail(request, pk):
     rows = []
     if track.marbles_needed:
         marble = Piece.objects.filter(is_marble=True, has_image=True).first()
-        rows.append({
-            "category": gettext_noop("Marbles"),
-            "name": _("Marbles of any color"),
-            "image": marble.image_path if marble else "",
-            "needed": track.marbles_needed,
-            "owned": inventory.marbles,
-        })
+        rows.append(
+            {
+                "category": gettext_noop("Marbles"),
+                "name": _("Marbles of any color"),
+                "image": marble.image_path if marble else "",
+                "needed": track.marbles_needed,
+                "owned": inventory.marbles,
+            }
+        )
     for item in track.requirements.select_related("piece__category").order_by("piece__position"):
-        rows.append({
-            "category": item.piece.category.name,
-            "name": item.piece.name,
-            "image": item.piece.image_path,
-            "needed": item.quantity,
-            "owned": inventory.pieces.get(item.piece_id, 0),
-        })
+        rows.append(
+            {
+                "category": item.piece.category.name,
+                "name": item.piece.name,
+                "image": item.piece.image_path,
+                "needed": item.quantity,
+                "owned": inventory.pieces.get(item.piece_id, 0),
+            }
+        )
     for row in rows:
         row["short"] = max(0, row["needed"] - row["owned"])
-    return render(request, "catalog/track_detail.html", {
-        "tab": "tracks",
-        "track": track,
-        "missing": sum(row["short"] for row in rows) if rows else None,
-        "short_rows": [row for row in rows if row["short"]],
-        "groups": group_by_category(rows, lambda row: row["category"]),
-    })
+    return render(
+        request,
+        "catalog/track_detail.html",
+        {
+            "tab": "tracks",
+            "track": track,
+            "missing": sum(row["short"] for row in rows) if rows else None,
+            "short_rows": [row for row in rows if row["short"]],
+            "groups": group_by_category(rows, lambda row: row["category"]),
+        },
+    )
