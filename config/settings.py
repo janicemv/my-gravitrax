@@ -49,6 +49,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "catalog.guest.GuestAccountMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -103,6 +104,8 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "catalog:track_list"
 ALLOW_SIGNUP = env.bool("ALLOW_SIGNUP", default=True)
+# Shared account with a public password. Nobody can change how it signs in, except in the admin.
+GUEST_USERNAME = env("GUEST_USERNAME", default="gravi_guest")
 ACCOUNT_ADAPTER = "catalog.account_adapter.AccountAdapter"
 ACCOUNT_LOGIN_METHODS = {"email", "username"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "username", "password1*", "password2*"]

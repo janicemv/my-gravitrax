@@ -13,7 +13,7 @@ Open the [live app](https://my-gravitrax-production.up.railway.app/) and sign in
 - **Username:** `gravi_guest`
 - **Password:** `LetTheMarblesRoll`
 
-Everyone uses the same guest account, so its sets and favorites can change at any time. Please don't change its password or add personal information.
+Everyone uses the same guest account, so its sets and favorites can change at any time. Please don't add personal information. The app locks this account's password, email and two-step verification, so it keeps working for everyone.
 
 ## What it does
 

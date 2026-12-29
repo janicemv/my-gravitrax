@@ -361,3 +361,9 @@ msgstr "Geen van je favorieten past bij deze filters."
 #, python-format
 msgid "Favorite: %(title)s"
 msgstr "Favoriet: %(title)s"
+
+msgid "Guest account"
+msgstr "Gastaccount"
+
+msgid "Many people share this account, so its password, email and two-step verification can’t be changed."
+msgstr "Veel mensen delen dit account. Daarom kunnen het wachtwoord, het e-mailadres en de tweestapsverificatie niet worden gewijzigd."

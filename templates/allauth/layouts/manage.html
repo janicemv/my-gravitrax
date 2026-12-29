@@ -2,9 +2,11 @@
 {% load i18n %}{% block subnav %}
 <nav class="chips" aria-label="{% translate 'Account' %}">
   {% url 'account_email' as email_url %}{% url 'account_change_password' as password_url %}{% url 'mfa_index' as mfa_url %}
+  {% if not request.is_guest %}
   <a class="chip" href="{{ email_url }}" {% if request.path == email_url %}aria-current="page"{% endif %}>{% translate 'Email' %}</a>
   <a class="chip" href="{{ password_url }}" {% if request.path == password_url %}aria-current="page"{% endif %}>{% translate 'Password' %}</a>
   <a class="chip" href="{{ mfa_url }}" {% if request.path == mfa_url %}aria-current="page"{% endif %}>{% translate 'Two-step verification' %}</a>
+  {% endif %}
   <a class="chip" href="{% url 'account_logout' %}">{% translate 'Sign out' %}</a>
 </nav>
 {% endblock %}
