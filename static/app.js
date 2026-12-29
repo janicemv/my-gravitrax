@@ -35,6 +35,21 @@ document.addEventListener("click", async (event) => {
   }
 });
 
+// Tell the server about something only the browser sees. Nobody waits for the answer.
+function report(address, values = {}) {
+  const body = new FormData();
+  body.set("csrfmiddlewaretoken", document.querySelector('[name="csrfmiddlewaretoken"]').value);
+  for (const [name, value] of Object.entries(values)) body.set(name, value);
+  fetch(address, { method: "POST", body, keepalive: true }).catch(() => {});
+}
+
+// Count tracks opened in the app. The link stays direct, because phones may
+// open the website instead of the app after a redirect.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-opened]");
+  if (link) report(link.dataset.opened);
+});
+
 // A photo that no longer opens gives way to the video's picture or to a plain cover.
 // Errors don't bubble, so they are caught on the way down.
 function replaceBroken(image) {
@@ -149,6 +164,11 @@ if (picker) {
   });
   picker.addEventListener("change", count);
   search.addEventListener("input", find);
+  // Sent when the person is done typing, not at every letter.
+  search.addEventListener("change", () => {
+    const text = search.value.trim();
+    if (text && !picker.querySelector("[data-no-pieces]").hidden) report(search.dataset.notFound, { q: text });
+  });
   // Enter closes the keyboard instead of applying the filter.
   search.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
