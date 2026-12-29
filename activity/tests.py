@@ -127,10 +127,11 @@ class PageViewTests(TestCase):
         self.client.get(f"/tracks/00{pk}/")
         self.assertEqual(self.views(), {f"/tracks/{pk}/": 2})
 
-    def test_counts_the_login_page_for_visitors(self):
+    def test_counts_the_about_and_login_pages_for_visitors(self):
         self.client.logout()
         self.client.get("/", follow=True)
-        self.assertEqual(self.views(), {reverse("account_login"): 1})
+        self.client.get("/sets/", follow=True)
+        self.assertEqual(self.views(), {"/about/": 1, reverse("account_login"): 1})
 
     def test_skips_what_is_not_a_visit(self):
         self.client.get("/health/")

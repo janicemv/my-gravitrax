@@ -13,7 +13,7 @@ Open the [live app](https://my-gravitrax-production.up.railway.app/) and sign in
 - **Username:** `gravi_guest`
 - **Password:** `LetTheMarblesRoll`
 
-Everyone uses the same guest account, so its sets and favorites can change at any time. Please don't add personal information. The app locks this account's password, email and two-step verification, so it keeps working for everyone.
+The first page explains the project and has a button that signs you in as the guest. Everyone uses the same guest account, so its sets and favorites can change at any time. Please don't add personal information. The app locks this account's password, email and two-step verification, so it keeps working for everyone.
 
 ## What it does
 
@@ -143,7 +143,8 @@ In the app's service, under **Variables**:
 | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (use the name of your database service) |
 | `RESEND_API_KEY` | a key created at resend.com |
 | `DEFAULT_FROM_EMAIL` | an address on the domain verified at Resend |
-| `ALLOW_SIGNUP` | `False` once you have your account, if nobody else will use it |
+| `ALLOW_SIGNUP` | `False` once you have your account, if nobody else will use it. The about page then says that new accounts can't be created |
+| `GUEST_USERNAME`, `GUEST_PASSWORD` | the shared account that the about page offers to visitors, once you have created it. Its password is shown to everyone. Leave the password empty to hide it |
 
 The Railway domain, https and visitor IP addresses are set up automatically. For an extra domain of your own, use `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
 

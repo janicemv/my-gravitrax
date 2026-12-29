@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static i18n icons %}
+{% block head_title %}{% translate 'About' %}{% endblock %}
+{% block extra_head %}<meta name="description" content="{% translate 'Mark the GraviTrax sets you own and see which tracks you can build with them.' %}">{% endblock %}
+{% block content %}
+<section class="intro">
+  <div class="intro-text">
+    <h1>{% translate 'Which tracks can you build with the GraviTrax you have?' %}</h1>
+    <p>{% translate 'GraviTrax is a marble run made of pieces that come in many different sets. Fans design tracks and share them, but it’s hard to tell whether the pieces you have at home are enough.' %}</p>
+    <p>{% translate 'My GraviTrax does that check. Mark the sets you own and it shows the tracks you can build now, and which pieces are missing for the others.' %}</p>
+  </div>
+  <ul class="comb" aria-hidden="true">
+    {% for piece in pieces %}<li class="thumb"><img src="{% static piece.image_path %}" alt="" width="96" height="96"></li>{% endfor %}
+  </ul>
+</section>
+
+<section class="enter" aria-labelledby="enter">
+  {% if user.is_authenticated %}
+  <h2 id="enter">{% translate 'You’re signed in' %}</h2>
+  <div class="actions"><a class="button" href="{% url 'catalog:track_list' %}">{% translate 'See the tracks' %}</a></div>
+  {% else %}
+  <h2 id="enter">{% translate 'Come in and look around' %}</h2>
+  {% if not signup_open %}<p>{% translate 'New accounts can’t be created here.' %}{% if guest %} {% translate 'To try the app, use the guest account.' %}{% endif %}</p>
+  {% elif guest %}<p>{% translate 'To try the app, use the guest account.' %}</p>{% endif %}
+  {% if guest %}
+  <dl class="guest">
+    <div><dt>{% translate 'Username' %}</dt><dd>{{ guest.username }}</dd></div>
+    <div><dt>{% translate 'Password' %}</dt><dd>{{ guest.password }}</dd></div>
+  </dl>
+  <p><small>{% translate 'Everyone shares this account, so its sets and favorites can change at any time. What is done with it is logged. Please don’t add personal information.' %}</small></p>
+  {% endif %}
+  <div class="actions">
+    {% if guest %}
+    <form method="post" action="{% url 'account_login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="login" value="{{ guest.username }}">
+      <input type="hidden" name="password" value="{{ guest.password }}">
+      <button class="button" type="submit">{% translate 'Enter as guest' %}</button>
+    </form>
+    {% endif %}
+    <a class="button{% if guest %} quiet{% endif %}" href="{% url 'account_login' %}">{% if guest %}{% translate 'I have an account' %}{% else %}{% translate 'Enter' %}{% endif %}</a>
+  </div>
+  {% endif %}
+</section>
+
+<h2>{% translate 'What’s inside' %}</h2>
+<ul class="inside">
+  <li>{% icon "collection" %}<div><h3>{% translate 'My sets' %}</h3><p>{% translate 'Save how many of each set you own and see all your pieces added up.' %}</p></div></li>
+  <li>{% icon "tracks" %}<div><h3>{% translate 'Tracks' %}</h3><p>{% blocktranslate trimmed count count=track_count %}Browse {{ count }} track, with its video when there is one and the code to open it in the GraviTrax app.{% plural %}Browse {{ count }} tracks, with videos when there are any and the code to open each one in the GraviTrax app.{% endblocktranslate %}</p></div></li>
+  <li>{% icon "sets" %}<div><h3>{% translate 'Contents' %}</h3><p>{% blocktranslate trimmed count count=set_count %}Check which pieces come in {{ count }} set.{% plural %}Check which pieces come in each of {{ count }} sets.{% endblocktranslate %}</p></div></li>
+</ul>
+
+<h2>{% translate 'Who made this possible' %}</h2>
+<div class="prose">
+  <p>{% translate 'Chris, known as Masked Marble, created GraviSheet: the spreadsheet with the sets, pieces, tracks and formulas used here. The tracks were shared by fans, and each one names its contributor when the spreadsheet does. This app only gives that work another format.' %}</p>
+  <p>{% translate 'If it’s useful to you, visit Chris’s site and support the work on Patreon.' %}</p>
+  <div class="actions">
+    <a class="button quiet" href="https://www.marbletrax.com/" target="_blank" rel="noopener">{% translate 'Visit GraviSheet' %}</a>
+    <a class="button quiet" href="https://www.patreon.com/cw/MaskedMarble" target="_blank" rel="noopener">{% translate 'Support Chris on Patreon' %}</a>
+  </div>
+  <p><small>{% translate 'This is an unofficial fan project, not affiliated with or endorsed by Ravensburger, the maker of GraviTrax.' %}</small></p>
+</div>
+{% endblock %}

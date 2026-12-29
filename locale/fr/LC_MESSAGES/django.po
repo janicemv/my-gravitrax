@@ -400,3 +400,84 @@ msgstr "Aucun circuit avec toutes ces pièces ne correspond aux filtres."
 
 msgid "Remove the pieces"
 msgstr "Retirer les pièces"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Mark the GraviTrax sets you own and see which tracks you can build with them."
+msgstr "Indiquez les sets GraviTrax que vous possédez et voyez quels circuits vous pouvez construire."
+
+msgid "Which tracks can you build with the GraviTrax you have?"
+msgstr "Quels circuits pouvez-vous construire avec vos GraviTrax ?"
+
+msgid "GraviTrax is a marble run made of pieces that come in many different sets. Fans design tracks and share them, but it’s hard to tell whether the pieces you have at home are enough."
+msgstr "GraviTrax est un circuit à billes dont les pièces viennent de nombreux sets différents. Des fans créent des circuits et les partagent, mais il est difficile de savoir si les pièces que vous avez chez vous suffisent."
+
+msgid "My GraviTrax does that check. Mark the sets you own and it shows the tracks you can build now, and which pieces are missing for the others."
+msgstr "Mon GraviTrax fait ce calcul. Indiquez les sets que vous possédez : vous verrez les circuits à construire dès maintenant et les pièces qui manquent pour les autres."
+
+msgid "You’re signed in"
+msgstr "Votre session est ouverte"
+
+msgid "See the tracks"
+msgstr "Voir les circuits"
+
+msgid "Come in and look around"
+msgstr "Entrez et jetez un œil"
+
+msgid "New accounts can’t be created here."
+msgstr "Il n’est pas possible de créer un compte ici."
+
+msgid "To try the app, use the guest account."
+msgstr "Pour essayer l’application, utilisez le compte invité."
+
+msgid "Username"
+msgstr "Nom d’utilisateur"
+
+msgid "Everyone shares this account, so its sets and favorites can change at any time. What is done with it is logged. Please don’t add personal information."
+msgstr "Tout le monde partage ce compte : ses sets et ses favoris peuvent changer à tout moment. Ce qui est fait avec ce compte est enregistré. N’y ajoutez pas d’informations personnelles."
+
+msgid "Enter as guest"
+msgstr "Entrer avec le compte invité"
+
+msgid "I have an account"
+msgstr "J’ai un compte"
+
+msgid "Enter"
+msgstr "Entrer"
+
+msgid "What’s inside"
+msgstr "Ce que vous y trouverez"
+
+msgid "Save how many of each set you own and see all your pieces added up."
+msgstr "Enregistrez combien d’exemplaires de chaque set vous possédez et voyez le total de vos pièces."
+
+#, python-format
+msgid "Browse %(count)s track, with its video when there is one and the code to open it in the GraviTrax app."
+msgid_plural "Browse %(count)s tracks, with videos when there are any and the code to open each one in the GraviTrax app."
+msgstr[0] "Parcourez %(count)s circuit, avec sa vidéo si elle existe et le code pour l’ouvrir dans l’application GraviTrax."
+msgstr[1] "Parcourez %(count)s circuits, avec une vidéo quand elle existe et le code pour les ouvrir dans l’application GraviTrax."
+
+#, python-format
+msgid "Check which pieces come in %(count)s set."
+msgid_plural "Check which pieces come in each of %(count)s sets."
+msgstr[0] "Consultez les pièces de %(count)s set."
+msgstr[1] "Consultez les pièces de chacun des %(count)s sets."
+
+msgid "Who made this possible"
+msgstr "À qui l’on doit tout cela"
+
+msgid "Chris, known as Masked Marble, created GraviSheet: the spreadsheet with the sets, pieces, tracks and formulas used here. The tracks were shared by fans, and each one names its contributor when the spreadsheet does. This app only gives that work another format."
+msgstr "Chris, alias Masked Marble, a créé GraviSheet : la feuille de calcul qui contient les sets, les pièces, les circuits et les formules utilisés ici. Les circuits ont été partagés par des fans, et chacun indique le nom de son contributeur lorsque la feuille le mentionne. Cette application ne fait que donner une autre forme à ce travail."
+
+msgid "If it’s useful to you, visit Chris’s site and support the work on Patreon."
+msgstr "Si cela vous est utile, visitez le site de Chris et soutenez son travail sur Patreon."
+
+msgid "Visit GraviSheet"
+msgstr "Visiter GraviSheet"
+
+msgid "Support Chris on Patreon"
+msgstr "Soutenir Chris sur Patreon"
+
+msgid "This is an unofficial fan project, not affiliated with or endorsed by Ravensburger, the maker of GraviTrax."
+msgstr "Ceci est un projet de fan non officiel, sans lien avec Ravensburger, le fabricant de GraviTrax, ni approbation de sa part."
