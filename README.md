@@ -6,6 +6,15 @@
 
 This is an unofficial fan project, not affiliated with or endorsed by Ravensburger, the maker of GraviTrax.
 
+## Try it
+
+Open the [live app](https://my-gravitrax-production.up.railway.app/) and sign in with the shared guest account:
+
+- **Username:** `gravi_guest`
+- **Password:** `LetTheMarblesRoll`
+
+Everyone uses the same guest account, so its sets and favorites can change at any time. Please don't add personal information. The app locks this account's password, email and two-step verification, so it keeps working for everyone.
+
 ## What it does
 
 My GraviTrax turns the GraviSheet 12.03 spreadsheet into a web app that works on phones and computers. Tell it which GraviTrax sets you own and it shows which tracks you can build.

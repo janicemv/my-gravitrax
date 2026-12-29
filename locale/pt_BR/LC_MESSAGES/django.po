@@ -360,3 +360,9 @@ msgstr "Nenhuma das suas favoritas combina com esses filtros."
 #, python-format
 msgid "Favorite: %(title)s"
 msgstr "Favoritar: %(title)s"
+
+msgid "Guest account"
+msgstr "Conta de teste"
+
+msgid "Many people share this account, so its password, email and two-step verification can’t be changed."
+msgstr "Muitas pessoas usam esta conta, por isso a senha, o e-mail e a verificação em duas etapas não podem ser alterados."

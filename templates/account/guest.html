@@ -1,0 +1,7 @@
+{% extends "allauth/layouts/manage.html" %}
+{% load i18n %}
+{% block head_title %}{% translate 'Guest account' %}{% endblock %}
+{% block content %}
+<h1>{% translate 'Guest account' %}</h1>
+<p>{% translate 'Many people share this account, so its password, email and two-step verification can’t be changed.' %}</p>
+{% endblock %}
