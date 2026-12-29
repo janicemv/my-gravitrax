@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "allauth.account",
     "allauth.mfa",
     "catalog",
+    "activity",
 ]
 
 MIDDLEWARE = [
@@ -50,8 +51,8 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "catalog.guest.GuestAccountMiddleware",
-    "catalog.guest_log.GuestLogMiddleware",
-    "catalog.page_views.PageViewMiddleware",
+    "activity.guest_log.GuestLogMiddleware",
+    "activity.page_views.PageViewMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"

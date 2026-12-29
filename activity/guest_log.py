@@ -3,7 +3,8 @@ from datetime import timedelta
 from django.utils import timezone
 from django.utils.crypto import get_random_string
 
-from .guest import is_guest
+from catalog.guest import is_guest
+
 from .models import GuestActivity
 
 KEEP_DAYS = 90
