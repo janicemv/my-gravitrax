@@ -86,6 +86,10 @@ Add your computer's IP address to `.env`, for example `ALLOWED_HOSTS=localhost,1
 
 Then open http://localhost:8000/admin/ and sign in with your email or username. The address is set in `config/urls.py`.
 
+### Guest account log
+
+What is done with the shared guest account (`gravi_guest`, or the username in `GUEST_USERNAME`) is logged: sign-ins, sign-outs, pages opened and changes made. See it in the admin under **Guest activity**. Each sign-in gets a random visit code, so visits can be told apart without storing IP addresses. Passwords, emails and search terms are not stored. Rows older than 90 days are deleted at the next guest sign-in. Other accounts are not logged.
+
 ## Update the data
 
 Make a copy of [GraviSheet](https://docs.google.com/spreadsheets/d/1T-hLIBz05q4QMlt7xQ63Y1SrnG_3HYWchF_nLXvYkJg/template/preview), download it as .xlsx and run:

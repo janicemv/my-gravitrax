@@ -225,3 +225,27 @@ class FavoriteTrack(models.Model):
 
     def __str__(self):
         return f"{self.user} ♥ {self.track}"
+
+
+class GuestActivity(models.Model):
+    """One thing done with the shared guest account. Written by GuestLogMiddleware."""
+
+    class Action(models.TextChoices):
+        SIGN_IN = "sign_in", "Signed in"
+        PAGE = "page", "Opened a page"
+        CHANGE = "change", "Changed something"
+        SIGN_OUT = "sign_out", "Signed out"
+
+    created_at = models.DateTimeField("when", auto_now_add=True, db_index=True)
+    visit = models.CharField("visit", max_length=8)
+    action = models.CharField("action", max_length=10, choices=Action)
+    path = models.CharField("page", max_length=200)
+    detail = models.CharField("detail", max_length=100, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+        verbose_name = "guest activity"
+        verbose_name_plural = "guest activity"
+
+    def __str__(self):
+        return f"{self.visit}: {self.get_action_display()} {self.path}"

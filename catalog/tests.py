@@ -1,5 +1,6 @@
 import gettext
 import re
+from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
@@ -11,11 +12,12 @@ from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 from django.test import Client, SimpleTestCase, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from openpyxl import Workbook
 
 from .gravisheet import parse_tracks
 from .loader import load
-from .models import FavoriteTrack, GraviSet, OwnedSet, Track, youtube_id
+from .models import FavoriteTrack, GraviSet, GuestActivity, OwnedSet, Track, youtube_id
 from .services import get_inventory, missing_by_track
 
 PLAIN_STATIC = {
@@ -427,3 +429,83 @@ class TrackSheetTests(TestCase):
         self.assertEqual((result["title"], result["contributor"], result["app_code"]), ("Trigger Happy", "Liam", "ABC123"))
         self.assertEqual((result["video_url"], result["marbles"]), ("https://youtu.be/xyz", 4))
         self.assertEqual(result["contents"], {"p0": 2, "stacker": 7})
+
+
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC, GUEST_USERNAME="guest")
+class GuestLogTests(TestCase):
+    PASSWORD = "roll-the-marbles-1"  # noqa: S105
+
+    @classmethod
+    def setUpTestData(cls):
+        load(DATA)
+        users = get_user_model().objects
+        cls.guest = users.create_user("guest", "guest@example.com", cls.PASSWORD)
+        cls.other = users.create_user("ana", "ana@example.com", cls.PASSWORD)
+        cls.admin = users.create_superuser("boss", "boss@example.com", cls.PASSWORD)
+
+    def setUp(self):
+        cache.clear()
+
+    def sign_in(self, username, client=None):
+        data = {"login": username, "password": self.PASSWORD}
+        response = (client or self.client).post(reverse("account_login"), data)
+        self.assertEqual(response.status_code, 302)
+
+    def rows(self):
+        return list(GuestActivity.objects.order_by("pk").values_list("action", "path", "detail"))
+
+    def test_logs_a_whole_visit(self):
+        self.sign_in("guest")
+        self.client.get("/sets/", {"q": "private search"})
+        self.client.post("/sets/base/quantity/", {"quantity": 2}, headers={"accept": "application/json"})
+        self.client.post(reverse("account_logout"))
+        self.assertEqual(
+            self.rows(),
+            [
+                ("sign_in", "/account/login/", ""),
+                ("page", "/sets/", ""),
+                ("change", "/sets/base/quantity/", "quantity: 2"),
+                ("sign_out", "/account/logout/", ""),
+            ],
+        )
+        self.assertEqual(GuestActivity.objects.values("visit").distinct().order_by().count(), 1)
+
+    def test_tells_visits_apart(self):
+        self.sign_in("guest")
+        self.sign_in("guest", Client())
+        self.assertEqual(GuestActivity.objects.values("visit").distinct().order_by().count(), 2)
+
+    def test_other_accounts_are_not_logged(self):
+        self.client.get(reverse("account_login"))
+        self.sign_in("ana")
+        self.client.get("/sets/")
+        self.client.post("/sets/base/quantity/", {"quantity": 2})
+        self.assertEqual(self.rows(), [])
+
+    def test_blocked_account_changes_are_not_logged(self):
+        self.sign_in("guest")
+        GuestActivity.objects.all().delete()
+        data = {"oldpassword": self.PASSWORD, "password1": "another-marble-22", "password2": "another-marble-22"}
+        response = self.client.post(reverse("account_change_password"), data)
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(self.rows(), [])
+
+    def test_failed_requests_are_not_logged(self):
+        self.sign_in("guest")
+        GuestActivity.objects.all().delete()
+        self.client.get("/sets/nothing-here/")
+        self.client.post("/sets/base/quantity/", {"quantity": 500}, headers={"accept": "application/json"})
+        self.assertEqual(self.rows(), [])
+
+    def test_sign_in_deletes_old_rows(self):
+        old = GuestActivity.objects.create(visit="old", action="page", path="/")
+        GuestActivity.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=91))
+        self.sign_in("guest")
+        self.assertEqual([row[0] for row in self.rows()], ["sign_in"])
+
+    def test_admin_shows_the_log_read_only(self):
+        self.sign_in("guest")
+        self.client.force_login(self.admin)
+        url = reverse("admin:catalog_guestactivity_changelist")
+        self.assertContains(self.client.get(url), "Signed in")
+        self.assertEqual(self.client.get(reverse("admin:catalog_guestactivity_add")).status_code, 403)
