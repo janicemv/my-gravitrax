@@ -1,22 +1,69 @@
 # My GraviTrax
 
-A Django app built from GraviSheet 12.03 (Masked Marble): what each set contains, the sets you own and the tracks you can build with them.
+**Everything here comes from [GraviSheet](https://www.marbletrax.com/), by Chris (Masked Marble).** The sets, pieces, tracks, photos and formulas are the work of Chris and of the people who shared their tracks; each track names its contributor when the spreadsheet does. If you find this useful, support Chris on [Patreon](https://www.patreon.com/cw/MaskedMarble).
 
-## Run it on your computer
+**[Open the GraviSheet spreadsheet](https://docs.google.com/spreadsheets/d/1T-hLIBz05q4QMlt7xQ63Y1SrnG_3HYWchF_nLXvYkJg/template/preview)** in Google Sheets to see the original or make your own copy (needs a Google account).
+
+This is an unofficial fan project, not affiliated with or endorsed by Ravensburger, the maker of GraviTrax.
+
+## What it does
+
+My GraviTrax turns the GraviSheet 12.03 spreadsheet into a web app that works on phones and computers. Tell it which GraviTrax sets you own and it shows which tracks you can build.
+
+- **Contents:** see the pieces that come in each of 95 sets.
+- **My sets:** save how many of each set you own, and see your total pieces and cost.
+- **Tracks:** browse 501 tracks, search them, and show only the ones you can build with your sets. Each track page lists the pieces you are missing.
+- **Track codes and videos:** copy a track's code or open it in the GraviTrax app, and watch its video when there is one.
+- **Favorites:** keep the tracks you like in one list.
+- **Accounts:** each person has their own sets and favorites, with optional two-step verification.
+- **Languages:** English, Portuguese, Dutch and French.
+
+### How the "can build" filter works
+
+A track can be built when, for every piece, the quantity it needs is at most the total in the account's sets. Marbles of any color count together. This is the same formula the spreadsheet uses.
+
+## Stack
+
+- Python 3.10 or newer and Django 5.2
+- django-allauth for accounts and two-step verification
+- Django templates with plain CSS and JavaScript, with no build step
+- SQLite on your computer, Postgres in production
+- Docker, Gunicorn and WhiteNoise for deployment
+
+## Install
+
+You need Git and Python 3.10 or newer.
+
+### macOS and Linux
 
 ```sh
+git clone https://github.com/janicemv/my-gravitrax.git
+cd my-gravitrax
 ./start.sh
 ```
 
-The script uses this folder's `.venv` if there is one (and creates it otherwise), installs what is missing, prepares the database and starts the app. There is no need to activate the `.venv` first. Stop it with Ctrl+C. Run it again after every code update.
+The script creates a `.venv` and a `.env` with a new secret key if they don't exist, installs the packages, prepares the database, loads the catalog and starts the app. Stop it with Ctrl+C. Run it again after every code update.
 
-Open http://localhost:8000 and create your account. To copy the sets already marked in the spreadsheet to it, run this in another terminal:
+### Windows
 
-```sh
-.venv/bin/python manage.py load_catalog --owner you@example.com
+In PowerShell:
+
+```powershell
+git clone https://github.com/janicemv/my-gravitrax.git
+cd my-gravitrax
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -c "import secrets; open('.env', 'w').write('DEBUG=True\nSECRET_KEY=' + secrets.token_urlsafe(50) + '\n')"
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py load_catalog
+.venv\Scripts\python manage.py runserver
 ```
 
-In this mode emails, such as password resets, show up in the terminal.
+Next time, only the last command is needed. The other commands in this README are written for macOS and Linux: on Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`.
+
+### First steps
+
+Open http://localhost:8000, create your account and mark your sets under **My sets**. In this mode emails, such as password resets, show up in the terminal.
 
 ### Open it on a phone on the same network
 
@@ -28,17 +75,19 @@ Add your computer's IP address to `.env`, for example `ALLOWED_HOSTS=localhost,1
 .venv/bin/python manage.py createsuperuser
 ```
 
-Then open http://localhost:8000/goddess/ and sign in with your email or username. The address is set in `config/urls.py`.
+Then open http://localhost:8000/admin/ and sign in with your email or username. The address is set in `config/urls.py`.
 
 ## Update the data
 
-Download the spreadsheet as .xlsx and run:
+Make a copy of [GraviSheet](https://docs.google.com/spreadsheets/d/1T-hLIBz05q4QMlt7xQ63Y1SrnG_3HYWchF_nLXvYkJg/template/preview), download it as .xlsx and run:
 
 ```sh
 .venv/bin/python manage.py import_gravisheet "path/to/spreadsheet.xlsx"
 ```
 
 Everyone's quantities are kept. If the spreadsheet comes without track names and codes, the command keeps the current tracks and says so. That happens when Google Sheets isn't allowed to bring in the data from the source spreadsheet: open the "Tracks to Build" tab, click "Allow access" on the cell with `#REF!` and download it again.
+
+To copy the sets marked in the spreadsheet's "Sets You Own" tab to your account, run `.venv/bin/python manage.py load_catalog --owner you@example.com`.
 
 ## Languages
 
@@ -51,10 +100,6 @@ The code and its texts are in English. The app is also shown in Portuguese, Dutc
 ```
 
 Names of sets, pieces and tracks, and the notes, stay as they are in the spreadsheet.
-
-## How the filter works
-
-A track can be built when, for every piece, the quantity it needs is at most the total in the account's sets. Marbles of any color count together. This is the same formula the spreadsheet uses.
 
 ## Deploy on Railway
 
@@ -87,7 +132,3 @@ The same `Dockerfile` works on other servers. See `.env.example` for the variabl
 ```sh
 .venv/bin/python manage.py test
 ```
-
-## Credits
-
-The sets, pieces, tracks and formulas come from [GraviSheet](https://www.marbletrax.com/), by [Chris (Masked Marble)](https://www.patreon.com/cw/MaskedMarble). Each track also names the person who shared it.
