@@ -260,7 +260,6 @@ class CatalogTests(TestCase):
         self.assertContains(self.client.get("/sets/"), "Empty box")
 
 
-@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
 @override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC, GUEST_USERNAME="guest")
 class GuestAccountTests(TestCase):
     @classmethod
@@ -323,6 +322,7 @@ class GuestAccountTests(TestCase):
         self.assertEqual(self.client.get("/account/email/").status_code, 200)
 
 
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
 class LanguageTests(TestCase):
     TITLES = {"pt-br": "Tracks para montar", "en": "Tracks to build", "nl": "Banen om te bouwen", "fr": "Circuits à construire"}
 
