@@ -51,6 +51,7 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     "catalog.guest.GuestAccountMiddleware",
     "catalog.guest_log.GuestLogMiddleware",
+    "catalog.page_views.PageViewMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"

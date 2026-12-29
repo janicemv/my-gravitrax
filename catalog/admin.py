@@ -1,7 +1,8 @@
 from allauth.account.decorators import secure_admin_login
 from django.contrib import admin
+from django.db.models import Sum
 
-from .models import GraviSet, GuestActivity, OwnedSet, Piece, SetPiece, Track, TrackPiece
+from .models import GraviSet, GuestActivity, OwnedSet, PageView, Piece, SetPiece, Track, TrackPiece
 
 # Send admin sign-in through allauth, so rate limits and two-factor apply there too.
 admin.autodiscover()
@@ -61,3 +62,25 @@ class GuestActivityAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return False
+
+
+@admin.register(PageView)
+class PageViewAdmin(admin.ModelAdmin):
+    list_display = ["day", "path", "views"]
+    list_filter = ["day"]
+    search_fields = ["path"]
+    date_hierarchy = "day"
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        """Show the total for the days and pages on screen above the list."""
+        response = super().changelist_view(request, extra_context)
+        if changelist := getattr(response, "context_data", None) and response.context_data.get("cl"):
+            total = changelist.queryset.aggregate(total=Sum("views"))["total"] or 0
+            response.context_data["subtitle"] = f"Total views: {total}"
+        return response
