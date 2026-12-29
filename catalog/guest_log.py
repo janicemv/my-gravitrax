@@ -10,6 +10,8 @@ KEEP_DAYS = 90
 VISIT_KEY = "guest_visit"
 # The only form values that are kept. Never add passwords or email addresses here.
 LOGGED_FIELDS = ["quantity", "favorite"]
+# Requests the page sends by itself to count something. The guest changed nothing.
+COUNTERS = ["track_opened", "piece_not_found"]
 
 
 def action_for(request, response, was_guest, now_guest):
@@ -20,7 +22,7 @@ def action_for(request, response, was_guest, now_guest):
         return GuestActivity.Action.SIGN_IN
     if request.method == "GET":
         return GuestActivity.Action.PAGE if response.status_code == 200 else None
-    if request.method != "POST":
+    if request.method != "POST" or request.resolver_match.url_name in COUNTERS:
         return None
     if was_guest and not now_guest and request.resolver_match.url_name == "account_logout":
         return GuestActivity.Action.SIGN_OUT

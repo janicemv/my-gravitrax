@@ -7,7 +7,7 @@
     <h2 id="pieces-title">{% translate 'Pieces in the track' %}</h2>
     <button class="button quiet icon-only" type="button" data-close-pieces aria-label="{% translate 'Close' %}">{% icon "close" %}</button>
     <p>{% translate 'Pick the pieces you want. Only tracks that use all of them are shown.' %}</p>
-    <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search pieces' %}</span><input type="search" data-search-pieces placeholder="{% translate 'Search pieces' %}" maxlength="80" autocomplete="off"></label>
+    <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search pieces' %}</span><input type="search" data-search-pieces data-not-found="{% url 'catalog:piece_not_found' %}" placeholder="{% translate 'Search pieces' %}" maxlength="80" autocomplete="off"></label>
   </div>
   <div class="picker-body">
     {% for category, pieces in piece_groups %}

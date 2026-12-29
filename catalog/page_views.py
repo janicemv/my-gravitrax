@@ -9,6 +9,17 @@ ACCOUNT_PAGES = ["account_login", "account_signup"]
 BOT_WORDS = ["bot", "crawl", "spider", "preview"]
 
 
+def is_counted(request):
+    """Whether this comes from someone using the app, and not from an admin, a bot or the browser itself."""
+    if request.user.is_staff:
+        return False
+    # Browsers can load a page ahead of time without anyone opening it.
+    if "prefetch" in request.headers.get("Sec-Purpose", ""):
+        return False
+    agent = request.headers.get("User-Agent", "").lower()
+    return not any(word in agent for word in BOT_WORDS)
+
+
 def page_for(request, response):
     """Address of the page to count, or None when this is not a visit to a page."""
     match = request.resolver_match
@@ -16,13 +27,7 @@ def page_for(request, response):
         return None
     if match.namespace != "catalog" and match.view_name not in ACCOUNT_PAGES:
         return None
-    if request.user.is_staff:
-        return None
-    # Browsers can load a page ahead of time without anyone opening it.
-    if "prefetch" in request.headers.get("Sec-Purpose", ""):
-        return None
-    agent = request.headers.get("User-Agent", "").lower()
-    if any(word in agent for word in BOT_WORDS):
+    if not is_counted(request):
         return None
     # Built again from its parts, so /tracks/01/ and /tracks/1/ count as one page.
     return reverse(match.view_name, args=match.args, kwargs=match.kwargs)

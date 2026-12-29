@@ -2,6 +2,7 @@ import gettext
 import re
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -17,7 +18,18 @@ from openpyxl import Workbook
 
 from .gravisheet import parse_tracks
 from .loader import load
-from .models import FavoriteTrack, GraviSet, GuestActivity, OwnedSet, PageView, Track, youtube_id
+from .models import (
+    EmptySearch,
+    FavoriteTrack,
+    GraviSet,
+    GuestActivity,
+    OwnedSet,
+    PageView,
+    SiteError,
+    Track,
+    TrackOpen,
+    youtube_id,
+)
 from .services import get_inventory, missing_by_track
 
 PLAIN_STATIC = {
@@ -591,3 +603,146 @@ class PageViewTests(TestCase):
         self.assertContains(self.client.get(address), "Total views: 7")
         self.assertContains(self.client.get(address, {"q": "collection"}), "Total views: 2")
         self.assertEqual(self.client.get(reverse("admin:catalog_pageview_add")).status_code, 403)
+
+
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
+class SiteLogTests(TestCase):
+    """Site errors, searches without results and popular tracks."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load(DATA)
+        users = get_user_model().objects
+        cls.ana = users.create_user("ana", "ana@example.com")
+        cls.guest = users.create_user("gravi_guest", "guest@example.com")
+        cls.admin = users.create_superuser("boss", "boss@example.com")
+
+    def setUp(self):
+        self.client.force_login(self.ana)
+        self.client.raise_request_exception = False
+
+    def break_page(self, path, error):
+        with patch("catalog.views.services.get_inventory", side_effect=error), self.assertLogs("django.request", "ERROR"):
+            self.assertEqual(self.client.get(path, {"q": "private"}).status_code, 500)
+
+    def test_same_error_is_one_row(self):
+        self.break_page("/", ValueError("first\nDETAIL: (email)=(ana@example.com)"))
+        self.break_page("/", ValueError("second"))
+        self.break_page("/collection/pieces/", ValueError("other place"))
+        row = SiteError.objects.get(page="/")
+        self.assertEqual((row.error, row.message, row.times), ("ValueError", "second", 2))
+        self.assertRegex(row.place, r"^catalog/views\.py:\d+$")
+        self.assertIn("get_inventory", row.traceback)
+        self.assertEqual(SiteError.objects.count(), 2)
+
+    def test_error_keeps_nothing_private(self):
+        self.break_page("/", ValueError("first\nDETAIL: (email)=(ana@example.com)"))
+        self.client.logout()
+        address = reverse("account_reset_password_from_key", args=["1", "secret"])
+        with (
+            patch("allauth.account.views.PasswordResetFromKeyView.dispatch", side_effect=ValueError("secret")),
+            self.assertLogs("django.request", "ERROR"),
+        ):
+            self.client.get(address)
+        self.assertEqual(SiteError.objects.count(), 2)
+        for row in SiteError.objects.values():
+            for private in ("private", "ana@", "secret"):
+                self.assertNotIn(private, str(row))
+
+    def test_missing_pages_are_not_errors(self):
+        self.client.get("/sets/missing/")
+        self.assertFalse(SiteError.objects.exists())
+
+    def test_a_failure_to_save_does_not_change_the_answer(self):
+        with patch("catalog.site_errors.save_error", side_effect=RuntimeError), self.assertLogs("catalog.site_errors", "ERROR"):
+            self.break_page("/", ValueError("x"))
+
+    def test_old_errors_are_deleted(self):
+        SiteError.objects.create(error="Old", place="x", last_seen=timezone.now() - timedelta(days=91))
+        self.break_page("/", ValueError("x"))
+        self.assertEqual([row.error for row in SiteError.objects.all()], ["ValueError"])
+
+    def searches(self):
+        return {(row.place, row.text): row.times for row in EmptySearch.objects.all()}
+
+    def test_searches_that_find_nothing_are_counted(self):
+        self.client.get("/", {"q": "Loop  Tower"})
+        self.client.get("/", {"q": "loop tower", "sort": "missing"})
+        self.client.get("/sets/", {"q": "zipline"})
+        self.client.get("/collection/", {"q": "zipline"})
+        self.assertEqual(self.searches(), {("tracks", "loop tower"): 2, ("sets", "zipline"): 2})
+
+    def test_searches_emptied_by_another_filter_are_not_counted(self):
+        response = self.client.get("/", {"q": "Track 7", "favorites": "1"})
+        self.assertEqual(response.context["page"].paginator.count, 0)
+        self.client.get("/collection/", {"q": "base", "owned": "1"})
+        self.client.force_login(self.admin)
+        self.client.get("/", {"q": "nothing"})
+        self.assertEqual(self.searches(), {})
+
+    def test_piece_searches_are_checked_again(self):
+        address = reverse("catalog:piece_not_found")
+        for text in ("Curva", "curve", "", "x" * 500):
+            self.assertEqual(self.client.post(address, {"q": text}).status_code, 204)
+        self.assertEqual(self.searches(), {("pieces", "curva"): 1, ("pieces", "x" * 80): 1})
+        self.assertEqual(self.client.get(address).status_code, 405)
+
+    def test_old_searches_are_deleted(self):
+        EmptySearch.objects.create(place="sets", text="old", last_searched=timezone.now() - timedelta(days=91))
+        self.client.get("/sets/", {"q": "new"})
+        self.assertEqual(self.searches(), {("sets", "new"): 1})
+
+    def open_in_app(self, track):
+        return self.client.post(reverse("catalog:track_opened", args=[track.pk]))
+
+    def test_opens_are_counted_per_day(self):
+        track = Track.objects.get(source_row=6)
+        self.assertEqual(self.open_in_app(track).status_code, 204)
+        self.open_in_app(track)
+        self.client.force_login(self.admin)
+        self.open_in_app(track)
+        row = TrackOpen.objects.get()
+        self.assertEqual((row.track, row.day, row.times), (track, timezone.localdate(), 2))
+
+    def test_counters_need_a_login_and_token(self):
+        for address in (reverse("catalog:track_opened", args=[Track.objects.first().pk]), reverse("catalog:piece_not_found")):
+            self.assertEqual(Client().post(address).status_code, 302)
+            strict = Client(enforce_csrf_checks=True)
+            strict.force_login(self.ana)
+            self.assertEqual(strict.post(address).status_code, 403)
+
+    def test_counters_are_not_logged_as_guest_changes(self):
+        self.client.force_login(self.guest)
+        self.open_in_app(Track.objects.first())
+        self.assertFalse(GuestActivity.objects.exists())
+
+    def popular(self, **params):
+        rows = self.client.get(reverse("admin:catalog_populartrack_changelist"), params).context["cl"].result_list
+        return [(row.source_row, row.view_total, row.favorite_total, row.open_total) for row in rows]
+
+    def test_admin_ranks_tracks(self):
+        first, second, third = Track.objects.filter(source_row__in=(6, 7, 8))
+        for _ in range(2):
+            self.client.get(second.get_absolute_url())
+        PageView.objects.update(day=timezone.localdate() - timedelta(days=10))
+        self.client.get(first.get_absolute_url())
+        self.open_in_app(first)
+        FavoriteTrack.objects.create(user=self.ana, track=third)
+        FavoriteTrack.objects.create(user=self.guest, track=third)
+        self.client.force_login(self.admin)
+        self.assertEqual(self.popular(), [(7, 2, 0, 0), (6, 1, 0, 1), (8, 0, 2, 0)])
+        self.assertEqual(self.popular(days="7"), [(6, 1, 0, 1), (8, 0, 2, 0)])
+        self.assertEqual(self.popular(o="-3"), [(8, 0, 2, 0), (7, 2, 0, 0), (6, 1, 0, 1)])
+        self.assertEqual(self.popular(days="30", o="-4")[0], (6, 1, 0, 1))
+        self.assertEqual(self.popular(q="Track 6"), [(6, 1, 0, 1)])
+
+    def test_admin_shows_the_logs_read_only(self):
+        self.break_page("/", ValueError("<b>broken</b>"))
+        self.client.get("/sets/", {"q": "zipline"})
+        self.client.force_login(self.admin)
+        error = reverse("admin:catalog_siteerror_change", args=[SiteError.objects.get().pk])
+        self.assertContains(self.client.get(error), "&lt;b&gt;broken&lt;/b&gt;")
+        self.assertContains(self.client.get(reverse("admin:catalog_siteerror_changelist")), "ValueError")
+        self.assertContains(self.client.get(reverse("admin:catalog_emptysearch_changelist")), "zipline")
+        for name in ("siteerror", "emptysearch", "populartrack"):
+            self.assertEqual(self.client.get(reverse(f"admin:catalog_{name}_add")).status_code, 403)

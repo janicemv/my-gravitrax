@@ -1,17 +1,20 @@
 from itertools import groupby
 
 from django.core.paginator import Paginator
-from django.db.models import Q, Sum
-from django.http import HttpResponseBadRequest, JsonResponse
+from django.db.models import F, Q, Sum
+from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
 from django.views.decorators.http import require_GET, require_POST
 
 from . import services
+from .empty_searches import log_empty_search
 from .forms import FavoriteForm, QuantityForm, SetFilterForm, TrackFilterForm, filters_from
-from .models import FavoriteTrack, GraviSet, Line, OwnedSet, Piece, Track
+from .models import EmptySearch, FavoriteTrack, GraviSet, Line, OwnedSet, Piece, Track, TrackOpen
+from .page_views import is_counted
 
 TRACKS_PER_PAGE = 24
 
@@ -27,6 +30,8 @@ def filtered_sets(request):
     sets = sets.order_by("category__position", "position")
     if filters["q"]:
         sets = sets.filter(name__icontains=filters["q"])
+        if not sets.exists():
+            log_empty_search(request, EmptySearch.Place.SETS, filters["q"])
     if filters["line"]:
         sets = sets.filter(line=filters["line"])
     owned = dict(OwnedSet.objects.filter(user=request.user, quantity__gt=0).values_list("gravi_set_id", "quantity"))
@@ -151,6 +156,9 @@ def track_list(request):
     if filters["q"]:
         q = filters["q"]
         tracks = tracks.filter(Q(title__icontains=q) | Q(contributor__icontains=q) | Q(app_code__iexact=q))
+        # Checked before the other filters, which can also leave the list empty.
+        if not tracks.exists():
+            log_empty_search(request, EmptySearch.Place.TRACKS, q)
     if filters["line"] == Line.CORE:
         tracks = tracks.filter(uses_pro=False, uses_power=False, uses_skytrax=False)
     elif filters["line"]:
@@ -204,6 +212,27 @@ def set_favorite(request, pk):
     if "application/json" in request.headers.get("Accept", ""):
         return JsonResponse({"favorite": favorite})
     return redirect(track)
+
+
+@require_POST
+def track_opened(request, pk):
+    """Count a tap on "Open in the app". The link itself goes straight to the app."""
+    track = get_object_or_404(Track, pk=pk)
+    if is_counted(request):
+        row, created = TrackOpen.objects.get_or_create(day=timezone.localdate(), track=track, defaults={"times": 1})
+        if not created:
+            TrackOpen.objects.filter(pk=row.pk).update(times=F("times") + 1)
+    return HttpResponse(status=204)
+
+
+@require_POST
+def piece_not_found(request):
+    """Count a piece search that found nothing. The browser does that search, so it reports it here."""
+    text = request.POST.get("q", "").strip()[:80]
+    choices, _picked = piece_choices(request)
+    if not any(text.lower() in piece.name.lower() for piece in choices):
+        log_empty_search(request, EmptySearch.Place.PIECES, text)
+    return HttpResponse(status=204)
 
 
 @require_GET
