@@ -89,23 +89,23 @@ Then open http://localhost:8000/admin/ and sign in with your email or username. 
 
 ### Guest account log
 
-What is done with the shared guest account (`gravi_guest`, or the username in `GUEST_USERNAME`) is logged: sign-ins, sign-outs, pages opened and changes made. See it in the admin under **Guest activity**. Each sign-in gets a random visit code, so visits can be told apart without storing IP addresses. Passwords, emails and search terms are not stored in this log. Rows older than 90 days are deleted at the next guest sign-in. Other accounts are not logged.
+What is done with the shared guest account (`gravi_guest`, or the username in `GUEST_USERNAME`) is logged: sign-ins, sign-outs, pages opened and changes made. See it in the admin, in **Site activity**, under **Guest activity**. Each sign-in gets a random visit code, so visits can be told apart without storing IP addresses. Passwords, emails and search terms are not stored in this log. Rows older than 90 days are deleted at the next guest sign-in. Other accounts are not logged.
 
 ### Page views
 
-The app counts how many times each page is opened per day. See it in the admin under **Page views**, with the total for the days and pages you filter. Only the day, the page and the number are stored: no cookies, IP addresses, accounts or outside services. Visits by admin accounts and by known bots are not counted, and neither are the admin and the account settings pages. One person opening a page twice counts as two views. Days follow the `TIME_ZONE` variable, which is UTC by default.
+The app counts how many times each page is opened per day. See it in the admin, in **Site activity**, under **Page views**, with the total for the days and pages you filter. Only the day, the page and the number are stored: no cookies, IP addresses, accounts or outside services. Visits by admin accounts and by known bots are not counted, and neither are the admin and the account settings pages. One person opening a page twice counts as two views. Days follow the `TIME_ZONE` variable, which is UTC by default.
 
 ### Popular tracks
 
-Views, favorites and opens of each track, in the admin under **Popular tracks**. Click a column to sort by it, and filter by the last 7 or 30 days. Views come from the page views above, and opens are taps on "Open in the app". Favorites are the current number, whatever the period.
+Views, favorites and opens of each track, in the admin, in **Site activity**, under **Popular tracks**. Click a column to sort by it, and filter by the last 7 or 30 days. Views come from the page views above, and opens are taps on "Open in the app". Favorites are the current number, whatever the period.
 
 ### Searches without results
 
-Texts searched in tracks, sets and pieces that match nothing in the catalog, with how many times and when they were last searched. See them in the admin under **Searches without results**. Who searched is not stored. Rows are deleted 90 days after the last search.
+Texts searched in tracks, sets and pieces that match nothing in the catalog, with how many times and when they were last searched. See them in the admin, in **Site activity**, under **Searches without results**. Who searched is not stored. Rows are deleted 90 days after the last search.
 
 ### Site errors
 
-Errors that break a page, in the admin under **Site errors**: what happened, on which page, in which line of code and how many times. The same error in the same line is one row. IP addresses, accounts, form values and search terms are not stored, and error messages are only kept for the catalog pages. Rows are deleted 90 days after the last time. If the database itself is down, the error is only in the server's log.
+Errors that break a page, in the admin, in **Site activity**, under **Site errors**: what happened, on which page, in which line of code and how many times. The same error in the same line is one row. IP addresses, accounts, form values and search terms are not stored, and error messages are only kept for the catalog pages. Rows are deleted 90 days after the last time. If the database itself is down, the error is only in the server's log.
 
 ## Update the data
 

@@ -10,11 +10,13 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
 from django.views.decorators.http import require_GET, require_POST
 
+from activity.empty_searches import log_empty_search
+from activity.models import EmptySearch, TrackOpen
+from activity.page_views import is_counted
+
 from . import services
-from .empty_searches import log_empty_search
 from .forms import FavoriteForm, QuantityForm, SetFilterForm, TrackFilterForm, filters_from
-from .models import EmptySearch, FavoriteTrack, GraviSet, Line, OwnedSet, Piece, Track, TrackOpen
-from .page_views import is_counted
+from .models import FavoriteTrack, GraviSet, Line, OwnedSet, Piece, Track
 
 TRACKS_PER_PAGE = 24
 
