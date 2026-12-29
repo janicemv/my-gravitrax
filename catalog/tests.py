@@ -1,9 +1,11 @@
 import gettext
+import re
 from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection
@@ -260,6 +262,68 @@ class CatalogTests(TestCase):
         self.assertContains(self.client.get("/sets/"), "Empty box")
 
 
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC, GUEST_USERNAME="guest")
+class GuestAccountTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load(DATA)
+        cls.guest = get_user_model().objects.create_user("guest", "guest@example.com", "public-password")
+        cls.user = get_user_model().objects.create_user("ana", "ana@example.com", "x")
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def test_guest_signs_in_uses_the_app_and_signs_out(self):
+        self.client.post("/account/login/", {"login": "guest", "password": "public-password"})
+        self.assertEqual(self.client.get("/").status_code, 200)
+        self.client.post("/sets/base/quantity/", {"quantity": 2})
+        self.assertEqual(OwnedSet.objects.get(user=self.guest).quantity, 2)
+        self.assertEqual(self.client.get("/account/logout/").status_code, 200)
+        self.client.post("/account/logout/")
+        self.assertEqual(self.client.get("/").status_code, 302)
+
+    def test_guest_cannot_change_how_the_account_signs_in(self):
+        self.client.force_login(self.guest)
+        for name in [
+            "account_email",
+            "account_change_password",
+            "account_set_password",
+            "account_reset_password",
+            "account_reauthenticate",
+            "mfa_index",
+            "mfa_activate_totp",
+            "mfa_generate_recovery_codes",
+        ]:
+            self.assertContains(self.client.get(reverse(name)), "Guest account", status_code=403)
+            self.assertEqual(self.client.post(reverse(name)).status_code, 403, name)
+        self.client.post("/account/email/", {"action_add": "", "email": "new@example.com"})
+        self.assertFalse(self.guest.emailaddress_set.filter(email="new@example.com").exists())
+        new = {"oldpassword": "public-password", "password1": "another-long-one", "password2": "another-long-one"}
+        self.client.post("/account/password/change/", new)
+        self.guest.refresh_from_db()
+        self.assertTrue(self.guest.check_password("public-password"))
+
+    def test_reset_link_cannot_change_the_guest_password(self):
+        self.client.post("/account/password/reset/", {"email": "guest@example.com"})
+        link = re.search(r"/account/password/reset/key/\S+", mail.outbox[0].body)[0]
+        form = self.client.get(link, follow=True)
+        response = self.client.post(form.request["PATH_INFO"], {"password1": "another-long-one", "password2": "another-long-one"})
+        self.assertEqual(response.status_code, 403)
+        self.guest.refresh_from_db()
+        self.assertTrue(self.guest.check_password("public-password"))
+
+    def test_other_accounts_keep_their_pages(self):
+        self.client.force_login(self.user)
+        for url in ["/account/email/", "/account/password/change/", "/account/2fa/"]:
+            self.assertContains(self.client.get(url), "Two-step verification", msg_prefix=url)
+
+    @override_settings(GUEST_USERNAME="")
+    def test_no_guest_when_the_setting_is_empty(self):
+        self.client.force_login(self.guest)
+        self.assertEqual(self.client.get("/account/email/").status_code, 200)
+
+
 @override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
 class LanguageTests(TestCase):
     TITLES = {"pt-br": "Tracks para montar", "en": "Tracks to build", "nl": "Banen om te bouwen", "fr": "Circuits à construire"}
@@ -418,15 +482,13 @@ class GuestLogTests(TestCase):
         self.client.post("/sets/base/quantity/", {"quantity": 2})
         self.assertEqual(self.rows(), [])
 
-    def test_password_change_is_logged_only_when_it_works_and_without_the_password(self):
+    def test_blocked_account_changes_are_not_logged(self):
         self.sign_in("guest")
         GuestActivity.objects.all().delete()
-        url = reverse("account_change_password")
-        data = {"oldpassword": "wrong", "password1": "another-marble-22", "password2": "another-marble-22"}
-        self.client.post(url, data)
+        data = {"oldpassword": self.PASSWORD, "password1": "another-marble-22", "password2": "another-marble-22"}
+        response = self.client.post(reverse("account_change_password"), data)
+        self.assertEqual(response.status_code, 403)
         self.assertEqual(self.rows(), [])
-        self.client.post(url, data | {"oldpassword": self.PASSWORD})
-        self.assertEqual(self.rows(), [("change", url, "")])
 
     def test_failed_requests_are_not_logged(self):
         self.sign_in("guest")

@@ -1,19 +1,15 @@
 from datetime import timedelta
 
-from django.conf import settings
 from django.utils import timezone
 from django.utils.crypto import get_random_string
 
+from .guest import is_guest
 from .models import GuestActivity
 
 KEEP_DAYS = 90
 VISIT_KEY = "guest_visit"
 # The only form values that are kept. Never add passwords or email addresses here.
 LOGGED_FIELDS = ["quantity", "favorite"]
-
-
-def is_guest(user):
-    return user.is_authenticated and user.get_username() == settings.GUEST_USERNAME
 
 
 def action_for(request, response, was_guest, now_guest):
@@ -28,9 +24,6 @@ def action_for(request, response, was_guest, now_guest):
         return None
     if was_guest and not now_guest and request.resolver_match.url_name == "account_logout":
         return GuestActivity.Action.SIGN_OUT
-    # A form shown again with its errors: nothing was saved.
-    if response.status_code == 200 and response.get("Content-Type", "").startswith("text/html"):
-        return None
     return GuestActivity.Action.CHANGE
 
 
