@@ -91,6 +91,10 @@ Then open http://localhost:8000/admin/ and sign in with your email or username. 
 
 What is done with the shared guest account (`gravi_guest`, or the username in `GUEST_USERNAME`) is logged: sign-ins, sign-outs, pages opened and changes made. See it in the admin under **Guest activity**. Each sign-in gets a random visit code, so visits can be told apart without storing IP addresses. Passwords, emails and search terms are not stored. Rows older than 90 days are deleted at the next guest sign-in. Other accounts are not logged.
 
+### Page views
+
+The app counts how many times each page is opened per day. See it in the admin under **Page views**, with the total for the days and pages you filter. Only the day, the page and the number are stored: no cookies, IP addresses, accounts or outside services. Visits by admin accounts and by known bots are not counted, and neither are the admin and the account settings pages. One person opening a page twice counts as two views. Days follow the `TIME_ZONE` variable, which is UTC by default.
+
 ## Update the data
 
 Make a copy of [GraviSheet](https://docs.google.com/spreadsheets/d/1T-hLIBz05q4QMlt7xQ63Y1SrnG_3HYWchF_nLXvYkJg/template/preview), download it as .xlsx and run:

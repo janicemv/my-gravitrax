@@ -17,7 +17,7 @@ from openpyxl import Workbook
 
 from .gravisheet import parse_tracks
 from .loader import load
-from .models import FavoriteTrack, GraviSet, GuestActivity, OwnedSet, Track, youtube_id
+from .models import FavoriteTrack, GraviSet, GuestActivity, OwnedSet, PageView, Track, youtube_id
 from .services import get_inventory, missing_by_track
 
 PLAIN_STATIC = {
@@ -533,3 +533,61 @@ class GuestLogTests(TestCase):
         url = reverse("admin:catalog_guestactivity_changelist")
         self.assertContains(self.client.get(url), "Signed in")
         self.assertEqual(self.client.get(reverse("admin:catalog_guestactivity_add")).status_code, 403)
+
+
+@override_settings(DEBUG=True, SECURE_SSL_REDIRECT=False, STORAGES=PLAIN_STATIC)
+class PageViewTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load(DATA)
+        users = get_user_model().objects
+        cls.ana = users.create_user("ana", "ana@example.com")
+        cls.admin = users.create_superuser("boss", "boss@example.com")
+
+    def setUp(self):
+        self.client.force_login(self.ana)
+
+    def views(self):
+        return dict(PageView.objects.values_list("path", "views"))
+
+    def test_counts_each_page_per_day(self):
+        self.client.get("/sets/", {"q": "private search"})
+        self.client.get("/sets/")
+        self.client.get("/sets/base/")
+        self.assertEqual(self.views(), {"/sets/": 2, "/sets/base/": 1})
+        PageView.objects.update(day=timezone.localdate() - timedelta(days=1))
+        self.client.get("/sets/")
+        self.assertEqual(PageView.objects.filter(path="/sets/").count(), 2)
+
+    def test_addresses_of_the_same_page_are_counted_together(self):
+        pk = Track.objects.first().pk
+        self.client.get(f"/tracks/{pk}/")
+        self.client.get(f"/tracks/00{pk}/")
+        self.assertEqual(self.views(), {f"/tracks/{pk}/": 2})
+
+    def test_counts_the_login_page_for_visitors(self):
+        self.client.logout()
+        self.client.get("/", follow=True)
+        self.assertEqual(self.views(), {reverse("account_login"): 1})
+
+    def test_skips_what_is_not_a_visit(self):
+        self.client.get("/health/")
+        self.client.get("/sets/missing/")
+        self.client.get(reverse("account_email"))
+        self.client.get(reverse("account_reset_password_from_key", args=["1", "secret"]), follow=True)
+        self.client.post("/sets/base/quantity/", {"quantity": 2})
+        self.client.get("/sets/", headers={"user-agent": "Googlebot/2.1"})
+        self.client.get("/sets/", headers={"sec-purpose": "prefetch"})
+        self.client.force_login(self.admin)
+        self.client.get("/sets/")
+        self.assertEqual(self.views(), {})
+
+    def test_admin_shows_the_total_of_what_is_filtered(self):
+        today = timezone.localdate()
+        PageView.objects.create(day=today, path="/sets/", views=5)
+        PageView.objects.create(day=today, path="/collection/", views=2)
+        self.client.force_login(self.admin)
+        address = reverse("admin:catalog_pageview_changelist")
+        self.assertContains(self.client.get(address), "Total views: 7")
+        self.assertContains(self.client.get(address, {"q": "collection"}), "Total views: 2")
+        self.assertEqual(self.client.get(reverse("admin:catalog_pageview_add")).status_code, 403)

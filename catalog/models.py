@@ -249,3 +249,20 @@ class GuestActivity(models.Model):
 
     def __str__(self):
         return f"{self.visit}: {self.get_action_display()} {self.path}"
+
+
+class PageView(models.Model):
+    """How many times a page was opened on one day. Written by PageViewMiddleware."""
+
+    day = models.DateField("day")
+    path = models.CharField("page", max_length=200)
+    views = models.PositiveIntegerField("views", default=0)
+
+    class Meta:
+        ordering = ["-day", "-views", "path"]
+        constraints = [models.UniqueConstraint(fields=["day", "path"], name="unique_page_view_day")]
+        verbose_name = "page views"
+        verbose_name_plural = "page views"
+
+    def __str__(self):
+        return f"{self.day} {self.path}: {self.views}"
