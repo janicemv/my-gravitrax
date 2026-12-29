@@ -4,15 +4,15 @@ set -e
 cd "$(dirname "$0")"
 
 if [ ! -x .venv/bin/python ]; then
-  for candidate in python3.14 python3.13 python3.12 python3.11 python3.10 python3; do
+  for candidate in python3.14 python3.13 python3.12 python3.11 python3; do
     if command -v "$candidate" >/dev/null 2>&1 &&
-      "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+      "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
       python=$candidate
       break
     fi
   done
   if [ -z "$python" ]; then
-    echo "Python 3.10 or newer is required. Get it at https://www.python.org/downloads/ and run this again."
+    echo "Python 3.11 or newer is required. Get it at https://www.python.org/downloads/ and run this again."
     exit 1
   fi
   "$python" -m venv .venv

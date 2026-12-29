@@ -71,11 +71,7 @@ TEMPLATES = [
 
 # SQLite is only for your own computer. A server without DATABASE_URL must not start:
 # hosts like Railway erase local files on every deploy, and the accounts with them.
-DATABASES = {
-    "default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
-    if DEBUG
-    else env.db("DATABASE_URL")
-}
+DATABASES = {"default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}") if DEBUG else env.db("DATABASE_URL")}
 if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":
     DATABASES["default"] |= {"CONN_MAX_AGE": 60, "CONN_HEALTH_CHECKS": True}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -86,6 +82,8 @@ CACHES = {
     if DEBUG
     else {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache"}
 }
+# A full cache drops entries before they expire. The default of 300 is too small.
+CACHES["default"]["OPTIONS"] = {"MAX_ENTRIES": 50_000}
 
 # Accounts
 AUTHENTICATION_BACKENDS = [
@@ -107,7 +105,7 @@ LOGIN_REDIRECT_URL = "catalog:track_list"
 ALLOW_SIGNUP = env.bool("ALLOW_SIGNUP", default=True)
 ACCOUNT_ADAPTER = "catalog.account_adapter.AccountAdapter"
 ACCOUNT_LOGIN_METHODS = {"email", "username"}
-ACCOUNT_SIGNUP_FIELDS = ["email*", "username","password1*", "password2*"]
+ACCOUNT_SIGNUP_FIELDS = ["email*", "username", "password1*", "password2*"]
 ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_REAUTHENTICATION_REQUIRED = True
 ACCOUNT_LOGOUT_ON_PASSWORD_CHANGE = True

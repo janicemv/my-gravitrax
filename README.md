@@ -24,7 +24,7 @@ A track can be built when, for every piece, the quantity it needs is at most the
 
 ## Stack
 
-- Python 3.10 or newer and Django 5.2
+- Python 3.11 or newer and Django 5.2
 - django-allauth for accounts and two-step verification
 - Django templates with plain CSS and JavaScript, with no build step
 - SQLite on your computer, Postgres in production
@@ -32,7 +32,7 @@ A track can be built when, for every piece, the quantity it needs is at most the
 
 ## Install
 
-You need Git and Python 3.10 or newer.
+You need Git and Python 3.11 or newer.
 
 ### macOS and Linux
 
@@ -132,3 +132,13 @@ The same `Dockerfile` works on other servers. See `.env.example` for the variabl
 ```sh
 .venv/bin/python manage.py test
 ```
+
+Code style is checked with [Ruff](https://docs.astral.sh/ruff/):
+
+```sh
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/ruff check --fix .
+.venv/bin/ruff format .
+```
+
+GitHub runs the tests and these checks on every pull request and on every push to `main`.

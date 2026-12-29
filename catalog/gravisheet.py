@@ -39,8 +39,13 @@ SET_CATEGORY_NAMES = {
 # Piece groups that make a track count as PRO or POWER beyond their own category
 # (same ranges as the sheet's PRO and POWER columns).
 PRO_HEIGHT = {
-    "Stacker Tower Closed", "Stacker Tower Open", "Short Wall", "Medium Wall", "Long Wall",
-    "Balcony", "Double Balcony",
+    "Stacker Tower Closed",
+    "Stacker Tower Open",
+    "Short Wall",
+    "Medium Wall",
+    "Long Wall",
+    "Balcony",
+    "Double Balcony",
 }
 POWER_HEIGHT = {"Light Stacker Small", "Light Stacker"}
 HYPERLINK = re.compile(r'HYPERLINK\(\s*"+([^"]+)"+', re.IGNORECASE)
@@ -79,14 +84,16 @@ def parse_pieces(values):
             text = re.split(r"\s{3,}", str(values.cell(HEADER_ROW, col).value).strip())[0]
             category = slugify(text)
         name = clean(values.cell(NAME_ROW, col).value)
-        pieces.append({
-            "slug": slugify(f"{category} {name}"),
-            "name": name,
-            "category": category,
-            "is_marble": category == "marbles",
-            "has_image": False,
-            "column": col,
-        })
+        pieces.append(
+            {
+                "slug": slugify(f"{category} {name}"),
+                "name": name,
+                "category": category,
+                "is_marble": category == "marbles",
+                "has_image": False,
+                "column": col,
+            }
+        )
     return pieces
 
 
@@ -121,17 +128,19 @@ def parse_sets(formulas, values, pieces, warnings):
                 contents[piece["slug"]] = count
         cost, currency = parse_cost(formulas, values, row)
         label = clean(name.replace("🚫", ""))
-        sets.append({
-            "slug": slugify(f"{category} {label}"),
-            "name": label,
-            "category": category,
-            "line": LINE_BY_COLOR.get(formulas.cell(row, 1).fill.fgColor.rgb, "core"),
-            "discontinued": "🚫" in name,
-            "cost": cost,
-            "currency": currency,
-            "video_url": link(formulas.cell(row, 1), None),
-            "contents": contents,
-        })
+        sets.append(
+            {
+                "slug": slugify(f"{category} {label}"),
+                "name": label,
+                "category": category,
+                "line": LINE_BY_COLOR.get(formulas.cell(row, 1).fill.fgColor.rgb, "core"),
+                "discontinued": "🚫" in name,
+                "cost": cost,
+                "currency": currency,
+                "video_url": link(formulas.cell(row, 1), None),
+                "contents": contents,
+            }
+        )
     return categories, sets
 
 
@@ -141,10 +150,11 @@ def parse_tracks(formulas, values, pieces, warnings, first_col=2):
     others = [p for p in pieces if not p["is_marble"] and p["category"] != "accessories"]
     platforms = [p for p in others if p["category"] == "platforms"]
     columns = {first_col + 11 + i: p for i, p in enumerate(platforms)}
-    columns |= {any_marble + 1 + i: p for i, p in enumerate(others[len(platforms):])}
+    columns |= {any_marble + 1 + i: p for i, p in enumerate(others[len(platforms) :])}
 
     for row in range(TRACK_FIRST_ROW, min(values.max_row, TRACK_LAST_ROW) + 1):
-        def text(offset):
+
+        def text(offset, row=row):
             value = clean(values.cell(row, first_col + offset).value)
             return "" if value.startswith("#") else value
 
@@ -159,22 +169,24 @@ def parse_tracks(formulas, values, pieces, warnings, first_col=2):
         if not (contents or marbles or title or code):
             continue
         used = {p["slug"]: p for p in others if p["slug"] in contents}.values()
-        needed.append({
-            "source_row": row,
-            "contributor": text(1),
-            "title": title,
-            "video_url": link(formulas.cell(row, first_col + 3), text(3)),
-            "app_code": code,
-            "launch_url": link(formulas.cell(row, first_col + 5), text(5)),
-            "image_url": link(formulas.cell(row, first_col), None),
-            "notes": text(6),
-            "notes_url": link(formulas.cell(row, first_col + 6), None),
-            "marbles": marbles,
-            "uses_pro": any(p["category"] == "pro-elements" or p["name"] in PRO_HEIGHT for p in used),
-            "uses_power": any(p["category"] == "power-elements" or p["name"] in POWER_HEIGHT for p in used),
-            "uses_skytrax": any(p["category"] == "skytrax-elements" for p in used),
-            "contents": contents,
-        })
+        needed.append(
+            {
+                "source_row": row,
+                "contributor": text(1),
+                "title": title,
+                "video_url": link(formulas.cell(row, first_col + 3), text(3)),
+                "app_code": code,
+                "launch_url": link(formulas.cell(row, first_col + 5), text(5)),
+                "image_url": link(formulas.cell(row, first_col), None),
+                "notes": text(6),
+                "notes_url": link(formulas.cell(row, first_col + 6), None),
+                "marbles": marbles,
+                "uses_pro": any(p["category"] == "pro-elements" or p["name"] in PRO_HEIGHT for p in used),
+                "uses_power": any(p["category"] == "power-elements" or p["name"] in POWER_HEIGHT for p in used),
+                "uses_skytrax": any(p["category"] == "skytrax-elements" for p in used),
+                "contents": contents,
+            }
+        )
     return needed
 
 

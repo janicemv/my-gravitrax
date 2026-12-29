@@ -29,10 +29,7 @@ def upsert(model, key, items):
 def pick_covers(sets):
     """For each set, the piece found in the fewest sets (the latest in the sheet on a tie)."""
     seen_in = Counter(slug for s in sets for slug in s["contents"])
-    return {
-        s["slug"]: min(reversed(s["contents"]), key=seen_in.__getitem__) if s["contents"] else None
-        for s in sets
-    }
+    return {s["slug"]: min(reversed(s["contents"]), key=seen_in.__getitem__) if s["contents"] else None for s in sets}
 
 
 def follow_moved_tracks(items):
@@ -59,33 +56,43 @@ def load(data):
     set_categories = upsert(SetCategory, "slug", data["set_categories"])
 
     covers = pick_covers(data["sets"])
-    sets = upsert(GraviSet, "slug", [
-        {k: v for k, v in s.items() if k != "contents"}
-        | {"category": set_categories[s["category"]], "cover": pieces.get(covers[s["slug"]]), "video_url": safe_url(s["video_url"])}
-        for s in data["sets"]
-    ])
+    sets = upsert(
+        GraviSet,
+        "slug",
+        [
+            {k: v for k, v in s.items() if k != "contents"}
+            | {"category": set_categories[s["category"]], "cover": pieces.get(covers[s["slug"]]), "video_url": safe_url(s["video_url"])}
+            for s in data["sets"]
+        ],
+    )
     SetPiece.objects.filter(gravi_set__in=sets.values()).delete()
     SetPiece.objects.bulk_create(
         SetPiece(gravi_set=sets[s["slug"]], piece=pieces[slug], quantity=count)
-        for s in data["sets"] for slug, count in s["contents"].items()
+        for s in data["sets"]
+        for slug, count in s["contents"].items()
     )
 
     follow_moved_tracks(data["tracks"])
-    tracks = upsert(Track, "source_row", [
-        {k: v for k, v in t.items() if k not in ("contents", "marbles")}
-        | {
-            **{name: safe_url(t[name]) for name in ("video_url", "launch_url", "image_url", "notes_url")},
-            "marbles_needed": t["marbles"],
-            "total_pieces": t["marbles"] + sum(t["contents"].values()),
-        }
-        for t in data["tracks"]
-    ])
+    tracks = upsert(
+        Track,
+        "source_row",
+        [
+            {k: v for k, v in t.items() if k not in ("contents", "marbles")}
+            | {
+                **{name: safe_url(t[name]) for name in ("video_url", "launch_url", "image_url", "notes_url")},
+                "marbles_needed": t["marbles"],
+                "total_pieces": t["marbles"] + sum(t["contents"].values()),
+            }
+            for t in data["tracks"]
+        ],
+    )
     Track.objects.exclude(source_row__in=tracks).delete()
     TrackPiece.objects.all().delete()
     TrackPiece.objects.bulk_create(
         (
             TrackPiece(track=tracks[t["source_row"]], piece=pieces[slug], quantity=count)
-            for t in data["tracks"] for slug, count in t["contents"].items()
+            for t in data["tracks"]
+            for slug, count in t["contents"].items()
         ),
         batch_size=1000,
     )

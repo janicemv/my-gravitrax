@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-base.txt
 gunicorn==27.0.1
 django-anymail==15.3
 psycopg[binary]==3.3.11
