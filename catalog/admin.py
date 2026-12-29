@@ -1,7 +1,7 @@
 from allauth.account.decorators import secure_admin_login
 from django.contrib import admin
 
-from .models import GraviSet, OwnedSet, Piece, SetPiece, Track, TrackPiece
+from .models import GraviSet, GuestActivity, OwnedSet, Piece, SetPiece, Track, TrackPiece
 
 # Send admin sign-in through allauth, so rate limits and two-factor apply there too.
 admin.autodiscover()
@@ -48,3 +48,16 @@ class TrackAdmin(admin.ModelAdmin):
 class OwnedSetAdmin(admin.ModelAdmin):
     list_display = ["user", "gravi_set", "quantity"]
     list_select_related = ["user", "gravi_set"]
+
+
+@admin.register(GuestActivity)
+class GuestActivityAdmin(admin.ModelAdmin):
+    list_display = ["created_at", "visit", "action", "path", "detail"]
+    list_filter = ["action", "created_at"]
+    search_fields = ["visit", "path"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
