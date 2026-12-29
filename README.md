@@ -2,6 +2,8 @@
 
 **Everything here comes from [GraviSheet](https://www.marbletrax.com/), by Chris (Masked Marble).** The sets, pieces, tracks, photos and formulas are the work of Chris and of the people who shared their tracks; each track names its contributor when the spreadsheet does. If you find this useful, support Chris on [Patreon](https://www.patreon.com/cw/MaskedMarble).
 
+**[Open the GraviSheet spreadsheet](https://docs.google.com/spreadsheets/d/1T-hLIBz05q4QMlt7xQ63Y1SrnG_3HYWchF_nLXvYkJg/template/preview)** in Google Sheets to see the original or make your own copy (needs a Google account).
+
 This is an unofficial fan project, not affiliated with or endorsed by Ravensburger, the maker of GraviTrax.
 
 ## What it does
@@ -77,7 +79,7 @@ Then open http://localhost:8000/goddess/ and sign in with your email or username
 
 ## Update the data
 
-Download the spreadsheet as .xlsx and run:
+Make a copy of [GraviSheet](https://docs.google.com/spreadsheets/d/1T-hLIBz05q4QMlt7xQ63Y1SrnG_3HYWchF_nLXvYkJg/template/preview), download it as .xlsx and run:
 
 ```sh
 .venv/bin/python manage.py import_gravisheet "path/to/spreadsheet.xlsx"
