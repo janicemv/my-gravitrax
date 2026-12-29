@@ -111,7 +111,9 @@ for (const form of document.querySelectorAll("[data-autosubmit]")) {
 
 // Filters apply as soon as they change.
 for (const form of document.querySelectorAll("[data-filters]")) {
-  form.addEventListener("change", () => form.requestSubmit());
+  form.addEventListener("change", (event) => {
+    if (!event.target.closest("[data-pieces]")) form.requestSubmit();
+  });
   form.addEventListener("submit", () => {
     for (const field of form.elements) if (field.name && !field.value) field.disabled = true;
   });
@@ -120,6 +122,56 @@ for (const form of document.querySelectorAll("[data-filters]")) {
 window.addEventListener("pageshow", () => {
   for (const field of document.querySelectorAll("[data-filters] :disabled")) field.disabled = false;
 });
+
+// Pieces are picked in a window and only apply with its "Show tracks" button.
+const picker = document.querySelector("[data-pieces]");
+if (picker) {
+  const boxes = [...picker.querySelectorAll('[name="pieces"]')];
+  const search = picker.querySelector("[data-search-pieces]");
+  const count = () => {
+    const picked = boxes.filter((box) => box.checked).length;
+    picker.querySelector("[data-picked-count]").textContent = picked ? `(${picked})` : "";
+    picker.querySelector("[data-clear-pieces]").disabled = !picked;
+  };
+  const find = () => {
+    const text = search.value.trim().toLowerCase();
+    for (const item of picker.querySelectorAll("[data-name]")) item.hidden = !item.dataset.name.toLowerCase().includes(text);
+    for (const section of picker.querySelectorAll("section")) section.hidden = !section.querySelector("[data-name]:not([hidden])");
+    picker.querySelector("[data-no-pieces]").hidden = Boolean(picker.querySelector("section:not([hidden])"));
+  };
+  let applied = false;
+  document.querySelector("[data-open-pieces]").addEventListener("click", () => {
+    applied = false;
+    search.value = "";
+    find();
+    count();
+    picker.showModal();
+  });
+  picker.addEventListener("change", count);
+  search.addEventListener("input", find);
+  // Enter closes the keyboard instead of applying the filter.
+  search.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    search.blur();
+  });
+  picker.querySelector("[data-clear-pieces]").addEventListener("click", () => {
+    for (const box of boxes) box.checked = false;
+    count();
+  });
+  picker.querySelector("[data-close-pieces]").addEventListener("click", () => picker.close());
+  picker.addEventListener("click", (event) => {
+    if (event.target === picker) picker.close();
+  });
+  picker.closest("form").addEventListener("submit", () => {
+    applied = true;
+    picker.close();
+  });
+  // Closing without applying brings back the pieces the list is showing.
+  picker.addEventListener("close", () => {
+    if (!applied) for (const box of boxes) box.checked = box.defaultChecked;
+  });
+}
 
 // Set quantities save by themselves, one request at a time per set.
 for (const form of document.querySelectorAll("[data-stepper]")) {

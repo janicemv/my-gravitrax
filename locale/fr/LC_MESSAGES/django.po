@@ -366,3 +366,37 @@ msgstr "Compte invité"
 
 msgid "Many people share this account, so its password, email and two-step verification can’t be changed."
 msgstr "Ce compte est partagé par de nombreuses personnes : son mot de passe, son adresse e-mail et la validation en deux étapes ne peuvent pas être modifiés."
+
+msgid "Choose pieces"
+msgstr "Choisir des pièces"
+
+#, python-format
+msgid "Remove %(name)s"
+msgstr "Retirer %(name)s"
+
+msgid "Pieces in the track"
+msgstr "Pièces du circuit"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Pick the pieces you want. Only tracks that use all of them are shown."
+msgstr "Choisissez les pièces voulues. Seuls les circuits qui les utilisent toutes s’affichent."
+
+msgid "Search pieces"
+msgstr "Rechercher des pièces"
+
+msgid "No pieces with this name."
+msgstr "Aucune pièce avec ce nom."
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Show tracks"
+msgstr "Voir les circuits"
+
+msgid "No tracks with all these pieces match your filters."
+msgstr "Aucun circuit avec toutes ces pièces ne correspond aux filtres."
+
+msgid "Remove the pieces"
+msgstr "Retirer les pièces"

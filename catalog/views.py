@@ -125,9 +125,25 @@ def set_quantity(request, slug):
     return redirect(f"{reverse('catalog:collection')}#{item.slug}")
 
 
+def piece_choices(request):
+    """Pieces that tracks can be filtered by, and the ones picked in the address.
+
+    Pieces that no track uses are left out. So are marbles, since tracks take any color.
+    """
+    wanted = set(request.GET.getlist("pieces"))
+    choices = list(Piece.objects.filter(in_tracks__quantity__gt=0).distinct().select_related("category").order_by("position"))
+    picked = [piece for piece in choices if piece.slug in wanted]
+    for piece in picked:
+        piece.picked = True
+        # What stays in the address when this one is removed
+        piece.others = [other.slug for other in picked if other != piece]
+    return choices, picked
+
+
 @require_GET
 def track_list(request):
     filters = filters_from(TrackFilterForm(request.GET))
+    pieces, picked = piece_choices(request)
     missing = services.missing_by_track(services.get_inventory(request.user))
     buildable = [pk for pk, count in missing.items() if count == 0]
 
@@ -143,6 +159,8 @@ def track_list(request):
         tracks = tracks.filter(pk__in=buildable)
     if filters["favorites"]:
         tracks = tracks.filter(favorites__user=request.user)
+    if picked:
+        tracks = tracks.filter(pk__in=services.tracks_using_all(picked))
     if filters["sort"] == "small":
         tracks = tracks.order_by("total_pieces", "source_row")
     elif filters["sort"] == "big":
@@ -162,6 +180,8 @@ def track_list(request):
             "tab": "favorites" if filters["favorites"] else "tracks",
             "filters": filters,
             "form": TrackFilterForm,
+            "piece_groups": group_by_category(pieces, lambda p: p.category),
+            "picked": picked,
             "page": page,
             "buildable_total": len(buildable),
             "has_sets": OwnedSet.objects.filter(user=request.user, quantity__gt=0).exists(),

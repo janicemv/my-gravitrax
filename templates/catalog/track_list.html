@@ -9,6 +9,7 @@
   <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search tracks' %}</span><input type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Name, author or code' %}" maxlength="80"></label>
   <label class="select"><span class="sr">{% translate 'Line' %}</span><select name="line">{% for value, label in form.LINES %}<option value="{{ value }}" {% if filters.line == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
   <label class="select"><span class="sr">{% translate 'Sort' %}</span><select name="sort">{% for value, label in form.SORTS %}<option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  {% include "catalog/_piece_filter.html" %}
   <noscript><button class="button" type="submit">{% translate 'Filter' %}</button></noscript>
 </form>
 {% if not has_sets %}<div class="hint"><p>{% translate 'Add the sets you own to see which tracks you can build.' %}</p><a class="button" href="{% url 'catalog:collection' %}">{% translate 'Add my sets' %}</a></div>{% endif %}
@@ -29,7 +30,9 @@
     <div class="track-actions">{% include "catalog/_track_actions.html" with in_list=True %}<a class="button quiet" href="{{ track.get_absolute_url }}">{% translate 'Pieces' %}</a></div>
   </li>
   {% empty %}
-  {% if filters.favorites and not filters.q and not filters.line and not filters.buildable %}
+  {% if picked %}
+  <li class="empty"><p>{% translate 'No tracks with all these pieces match your filters.' %}</p><a class="button" href="{% querystring pieces=None page=None %}">{% translate 'Remove the pieces' %}</a></li>
+  {% elif filters.favorites and not filters.q and not filters.line and not filters.buildable %}
   <li class="empty"><p>{% translate 'No favorites yet. Tap the heart on a track to keep it here.' %}</p><a class="button" href="{% url 'catalog:track_list' %}">{% translate 'All tracks' %}</a></li>
   {% elif filters.favorites %}
   <li class="empty"><p>{% translate 'None of your favorites match these filters.' %}</p><a class="button" href="{% url 'catalog:track_list' %}?favorites=1">{% translate 'All favorites' %}</a></li>
