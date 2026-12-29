@@ -75,7 +75,7 @@ Add your computer's IP address to `.env`, for example `ALLOWED_HOSTS=localhost,1
 .venv/bin/python manage.py createsuperuser
 ```
 
-Then open http://localhost:8000/goddess/ and sign in with your email or username. The address is set in `config/urls.py`.
+Then open http://localhost:8000/admin/ and sign in with your email or username. The address is set in `config/urls.py`.
 
 ## Update the data
 
