@@ -18,6 +18,7 @@ PATHS = {
     "search": '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
     "check": '<path d="m5 12 5 5 9-10"/>',
     "back": '<path d="m14 6-6 6 6 6"/>',
+    "close": '<path d="m6 6 12 12M18 6 6 18"/>',
     "minus": '<path d="M6 12h12"/>',
     "plus": '<path d="M6 12h12M12 6v12"/>',
 }

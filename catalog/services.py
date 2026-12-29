@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
-from django.db.models import F, Sum
+from django.db.models import Count, F, Sum
 
 from .models import OwnedSet, Piece, Track, TrackPiece
 
@@ -47,6 +47,18 @@ def missing_by_track(inventory: Inventory) -> dict[int, int]:
 
 def buildable_count(inventory: Inventory) -> int:
     return sum(1 for value in missing_by_track(inventory).values() if value == 0)
+
+
+def tracks_using_all(pieces):
+    """Ids of the tracks that use every one of these pieces, in any quantity."""
+    return (
+        TrackPiece.objects.filter(piece__in=pieces, quantity__gt=0)
+        .order_by()
+        .values("track")
+        .annotate(found=Count("piece"))
+        .filter(found=len(pieces))
+        .values("track")
+    )
 
 
 def collection_cost(user) -> list[str]:

@@ -224,6 +224,30 @@ class CatalogTests(TestCase):
         page = self.client.get("/?favorites=1&buildable=1").context["page"]
         self.assertEqual([t.source_row for t in page], [6])
 
+    def piece_rows(self, *slugs, **filters):
+        return [t.source_row for t in self.client.get("/", {"pieces": slugs, **filters}).context["page"]]
+
+    def test_piece_filter_shows_tracks_that_use_every_piece(self):
+        self.assertEqual(self.piece_rows("curve"), [6, 7, 8])
+        self.assertEqual(self.piece_rows("curve", "lift"), [8])
+        self.assertEqual(self.piece_rows("lift", "lift"), [8])
+        self.assertContains(self.client.get("/?pieces=lift"), 'value="lift" autocomplete="off" checked')
+
+    def test_piece_filter_combines_with_the_other_filters(self):
+        self.own("base", 1)
+        self.assertEqual(self.piece_rows("curve", buildable=1), [6])
+        self.assertEqual(self.piece_rows("curve", sort="small"), [8, 7, 6])
+        self.favorite(7)
+        self.assertEqual(self.piece_rows("curve", favorites=1), [7])
+        response = self.client.get("/?pieces=lift&favorites=1")
+        self.assertContains(response, 'href="?favorites=1"')
+
+    def test_piece_filter_ignores_pieces_no_track_can_be_found_by(self):
+        everything = self.piece_rows()
+        self.assertEqual(self.piece_rows("red", "bogus", "\x00"), everything)
+        self.assertEqual(self.piece_rows("bogus", "lift"), [8])
+        self.assertNotContains(self.client.get("/"), 'name="pieces" value="red"')
+
     def test_favorite_needs_login_token_and_a_valid_value(self):
         self.assertEqual(self.favorite(6, "x").status_code, 400)
         url = reverse("catalog:set_favorite", args=[Track.objects.get(source_row=6).pk])

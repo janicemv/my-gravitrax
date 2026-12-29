@@ -367,3 +367,37 @@ msgstr "Gastaccount"
 
 msgid "Many people share this account, so its password, email and two-step verification can’t be changed."
 msgstr "Veel mensen delen dit account. Daarom kunnen het wachtwoord, het e-mailadres en de tweestapsverificatie niet worden gewijzigd."
+
+msgid "Choose pieces"
+msgstr "Onderdelen kiezen"
+
+#, python-format
+msgid "Remove %(name)s"
+msgstr "%(name)s verwijderen"
+
+msgid "Pieces in the track"
+msgstr "Onderdelen in de baan"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Pick the pieces you want. Only tracks that use all of them are shown."
+msgstr "Kies de onderdelen die je wilt. Je ziet alleen banen die ze allemaal gebruiken."
+
+msgid "Search pieces"
+msgstr "Onderdelen zoeken"
+
+msgid "No pieces with this name."
+msgstr "Geen onderdelen met deze naam."
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "Show tracks"
+msgstr "Banen tonen"
+
+msgid "No tracks with all these pieces match your filters."
+msgstr "Geen banen met al deze onderdelen passen bij je filters."
+
+msgid "Remove the pieces"
+msgstr "Onderdelen weghalen"

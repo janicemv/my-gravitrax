@@ -22,6 +22,7 @@ My GraviTrax turns the GraviSheet 12.03 spreadsheet into a web app that works on
 - **Contents:** see the pieces that come in each of 95 sets.
 - **My sets:** save how many of each set you own, and see your total pieces and cost.
 - **Tracks:** browse 501 tracks, search them, and show only the ones you can build with your sets. Each track page lists the pieces you are missing.
+- **Filter by piece:** pick pieces, such as a cannon and a loop, and see only the tracks that use all of them.
 - **Track codes and videos:** copy a track's code or open it in the GraviTrax app, and watch its video when there is one.
 - **Favorites:** keep the tracks you like in one list.
 - **Accounts:** each person has their own sets and favorites, with optional two-step verification.

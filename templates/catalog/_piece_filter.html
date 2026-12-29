@@ -1,0 +1,25 @@
+{% load static i18n icons %}<div class="picked">
+  <button class="button quiet" type="button" data-open-pieces>{% icon "sets" %}{% translate 'Choose pieces' %}</button>
+  {% for piece in picked %}<a class="chip" href="{% querystring pieces=piece.others page=None %}" aria-label="{% blocktranslate with name=piece.name %}Remove {{ name }}{% endblocktranslate %}">{% if piece.image_path %}<img src="{% static piece.image_path %}" alt="" width="32" height="32">{% endif %}{{ piece.name }}{% icon "close" %}</a>{% endfor %}
+</div>
+<dialog class="picker" data-pieces aria-labelledby="pieces-title">
+  <div class="picker-head">
+    <h2 id="pieces-title">{% translate 'Pieces in the track' %}</h2>
+    <button class="button quiet icon-only" type="button" data-close-pieces aria-label="{% translate 'Close' %}">{% icon "close" %}</button>
+    <p>{% translate 'Pick the pieces you want. Only tracks that use all of them are shown.' %}</p>
+    <label class="search">{% icon "search" %}<span class="sr">{% translate 'Search pieces' %}</span><input type="search" data-search-pieces placeholder="{% translate 'Search pieces' %}" maxlength="80" autocomplete="off"></label>
+  </div>
+  <div class="picker-body">
+    {% for category, pieces in piece_groups %}
+    <section><h3>{% translate category.name %}</h3><ul>
+      {% for piece in pieces %}<li data-name="{{ piece.name }}"><label class="pick"><input type="checkbox" name="pieces" value="{{ piece.slug }}" autocomplete="off" {% if piece.picked %}checked{% endif %}><span class="thumb">{% if piece.image_path %}<img src="{% static piece.image_path %}" alt="" loading="lazy" width="64" height="64">{% endif %}</span><span>{{ piece.name }}</span>{% icon "check" %}</label></li>
+      {% endfor %}
+    </ul></section>
+    {% endfor %}
+    <p data-no-pieces hidden>{% translate 'No pieces with this name.' %}</p>
+  </div>
+  <div class="picker-foot">
+    <button class="button quiet" type="button" data-clear-pieces>{% translate 'Clear' %}</button>
+    <button class="button" type="submit">{% translate 'Show tracks' %} <span data-picked-count></span></button>
+  </div>
+</dialog>

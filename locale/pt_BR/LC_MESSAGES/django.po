@@ -366,3 +366,37 @@ msgstr "Conta de teste"
 
 msgid "Many people share this account, so its password, email and two-step verification can’t be changed."
 msgstr "Muitas pessoas usam esta conta, por isso a senha, o e-mail e a verificação em duas etapas não podem ser alterados."
+
+msgid "Choose pieces"
+msgstr "Escolher peças"
+
+#, python-format
+msgid "Remove %(name)s"
+msgstr "Remover %(name)s"
+
+msgid "Pieces in the track"
+msgstr "Peças na track"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Pick the pieces you want. Only tracks that use all of them are shown."
+msgstr "Escolha as peças que você quer. Só aparecem as tracks que usam todas elas."
+
+msgid "Search pieces"
+msgstr "Buscar peças"
+
+msgid "No pieces with this name."
+msgstr "Nenhuma peça com esse nome."
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "Show tracks"
+msgstr "Ver tracks"
+
+msgid "No tracks with all these pieces match your filters."
+msgstr "Nenhuma track com todas essas peças combina com os filtros."
+
+msgid "Remove the pieces"
+msgstr "Tirar as peças"
